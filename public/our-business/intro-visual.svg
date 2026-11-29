@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Abstract illustration of understanding needs and delivering solutions">
+  <defs>
+    <linearGradient id="iwbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f4f9fd"/>
+      <stop offset="1" stop-color="#e6f1f9"/>
+    </linearGradient>
+    <linearGradient id="iwcard" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#f4f9fd"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#iwbg)"/>
+
+  <!-- magnifier over document -->
+  <g transform="translate(400 290)">
+    <rect x="-170" y="-140" width="240" height="300" rx="16" fill="url(#iwcard)" stroke="#cfe2f0" stroke-width="3"/>
+    <rect x="-140" y="-105" width="120" height="12" rx="6" fill="#0b63a5" opacity="0.75"/>
+    <rect x="-140" y="-80" width="180" height="9" rx="4.5" fill="#9dbfd9"/>
+    <rect x="-140" y="-60" width="160" height="9" rx="4.5" fill="#9dbfd9"/>
+    <rect x="-140" y="-40" width="175" height="9" rx="4.5" fill="#9dbfd9"/>
+    <rect x="-140" y="-10" width="140" height="9" rx="4.5" fill="#9dbfd9"/>
+    <rect x="-140" y="30" width="165" height="9" rx="4.5" fill="#9dbfd9"/>
+    <!-- highlighted line -->
+    <rect x="-146" y="60" width="192" height="34" rx="10" fill="#35c3ef" opacity="0.18"/>
+    <rect x="-140" y="70" width="150" height="9" rx="4.5" fill="#0b63a5"/>
+    <!-- magnifier -->
+    <circle cx="120" cy="60" r="72" fill="#ffffff" opacity="0.9" stroke="#0b63a5" stroke-width="10"/>
+    <circle cx="120" cy="60" r="72" fill="none" stroke="#35c3ef" stroke-width="3" stroke-opacity="0.5"/>
+    <path d="M172 118 L230 178" stroke="#0b63a5" stroke-width="16" stroke-linecap="round"/>
+    <path d="M172 118 L230 178" stroke="#35c3ef" stroke-width="6" stroke-linecap="round" opacity="0.6"/>
+  </g>
+
+  <!-- orbiting requirement chips -->
+  <g font-family="system-ui, sans-serif">
+    <rect x="90" y="110" width="180" height="50" rx="25" fill="#ffffff" stroke="#dbe7f2" stroke-width="2"/>
+    <text x="180" y="141" text-anchor="middle" font-size="14" font-weight="600" fill="#123a5e">Learner Needs</text>
+    <rect x="530" y="110" width="190" height="50" rx="25" fill="#ffffff" stroke="#dbe7f2" stroke-width="2"/>
+    <text x="625" y="141" text-anchor="middle" font-size="14" font-weight="600" fill="#123a5e">Org Requirements</text>
+    <rect x="110" y="440" width="200" height="50" rx="25" fill="#ffffff" stroke="#dbe7f2" stroke-width="2"/>
+    <text x="210" y="471" text-anchor="middle" font-size="14" font-weight="600" fill="#123a5e">Quality Focus</text>
+    <rect x="490" y="440" width="200" height="50" rx="25" fill="#ffffff" stroke="#dbe7f2" stroke-width="2"/>
+    <text x="590" y="471" text-anchor="middle" font-size="14" font-weight="600" fill="#123a5e">Continuous Improvement</text>
+  </g>
+
+  <!-- connectors -->
+  <g stroke="#35c3ef" stroke-width="3" stroke-opacity="0.5" fill="none">
+    <path d="M270 160 Q340 220 350 250"/>
+    <path d="M530 160 Q460 220 450 250"/>
+    <path d="M250 465 Q330 420 350 390"/>
+    <path d="M550 465 Q470 420 450 390"/>
+  </g>
+  <g fill="#35c3ef">
+    <circle cx="350" cy="250" r="8"/><circle cx="450" cy="250" r="8"/>
+    <circle cx="350" cy="390" r="8"/><circle cx="450" cy="390" r="8"/>
+  </g>
+</svg>

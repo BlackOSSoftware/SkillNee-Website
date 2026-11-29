@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-label="Abstract illustration of business training, consultancy and career support">
+  <defs>
+    <linearGradient id="obh-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0a2540"/>
+      <stop offset="0.55" stop-color="#0e3a5c"/>
+      <stop offset="1" stop-color="#0b4a6e"/>
+    </linearGradient>
+    <linearGradient id="obh-card" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#123a5e"/>
+      <stop offset="1" stop-color="#0d2c46"/>
+    </linearGradient>
+    <linearGradient id="obh-card2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#164e75"/>
+      <stop offset="1" stop-color="#0f3a5c"/>
+    </linearGradient>
+    <linearGradient id="obh-beam" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#35c3ef" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#35c3ef" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#7dd3fc" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="obh-glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#35c3ef" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#35c3ef" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1200" height="800" fill="url(#obh-bg)"/>
+  <circle cx="980" cy="160" r="280" fill="url(#obh-glow)"/>
+  <circle cx="160" cy="680" r="300" fill="url(#obh-glow)" opacity="0.55"/>
+
+  <!-- dotted grid -->
+  <g fill="#7dd3fc" opacity="0.13">
+    <circle cx="140" cy="150" r="3"/><circle cx="230" cy="150" r="3"/><circle cx="320" cy="150" r="3"/><circle cx="410" cy="150" r="3"/><circle cx="500" cy="150" r="3"/><circle cx="590" cy="150" r="3"/><circle cx="680" cy="150" r="3"/><circle cx="770" cy="150" r="3"/><circle cx="860" cy="150" r="3"/><circle cx="950" cy="150" r="3"/><circle cx="1040" cy="150" r="3"/>
+    <circle cx="140" cy="240" r="3"/><circle cx="230" cy="240" r="3"/><circle cx="320" cy="240" r="3"/><circle cx="410" cy="240" r="3"/><circle cx="500" cy="240" r="3"/><circle cx="590" cy="240" r="3"/><circle cx="680" cy="240" r="3"/><circle cx="770" cy="240" r="3"/><circle cx="860" cy="240" r="3"/><circle cx="950" cy="240" r="3"/><circle cx="1040" cy="240" r="3"/>
+    <circle cx="140" cy="330" r="3"/><circle cx="230" cy="330" r="3"/><circle cx="320" cy="330" r="3"/><circle cx="410" cy="330" r="3"/><circle cx="500" cy="330" r="3"/><circle cx="590" cy="330" r="3"/><circle cx="680" cy="330" r="3"/><circle cx="770" cy="330" r="3"/><circle cx="860" cy="330" r="3"/><circle cx="950" cy="330" r="3"/><circle cx="1040" cy="330" r="3"/>
+  </g>
+
+  <!-- central hub: three pillars -->
+  <g transform="translate(600 400)">
+    <!-- connecting triangle -->
+    <path d="M0 -170 L160 90 L-160 90 Z" fill="none" stroke="#35c3ef" stroke-width="3" stroke-opacity="0.4" stroke-dasharray="8 10"/>
+
+    <!-- pillar 1: Training -->
+    <g transform="translate(0 -170)">
+      <circle r="72" fill="url(#obh-card2)" stroke="#35c3ef" stroke-width="3" stroke-opacity="0.6"/>
+      <circle r="52" fill="none" stroke="#7dd3fc" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="4 8"/>
+      <!-- graduation cap -->
+      <path d="M-30 -8 L0 -26 L30 -8 L0 10 Z" fill="#7dd3fc"/>
+      <path d="M-18 -2 L-18 14 Q-18 22 0 22 Q18 22 18 14 L18 -2" fill="none" stroke="#7dd3fc" stroke-width="5" stroke-linecap="round"/>
+      <line x1="0" y1="-26" x2="0" y2="-40" stroke="#7dd3fc" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="0" cy="-44" r="6" fill="#a5f3fc"/>
+    </g>
+
+    <!-- pillar 2: Consultancy -->
+    <g transform="translate(160 90)">
+      <circle r="72" fill="url(#obh-card2)" stroke="#35c3ef" stroke-width="3" stroke-opacity="0.6"/>
+      <circle r="52" fill="none" stroke="#7dd3fc" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="4 8"/>
+      <!-- briefcase -->
+      <rect x="-34" y="-14" width="68" height="46" rx="8" fill="#7dd3fc"/>
+      <rect x="-34" y="-14" width="68" height="16" rx="8" fill="#a5f3fc"/>
+      <rect x="-12" y="-26" width="24" height="14" rx="6" fill="none" stroke="#7dd3fc" stroke-width="5"/>
+      <rect x="-34" y="8" width="68" height="8" fill="#0a4a70" opacity="0.6"/>
+      <path d="M0 8 l6 8 l14 -16" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+
+    <!-- pillar 3: Career -->
+    <g transform="translate(-160 90)">
+      <circle r="72" fill="url(#obh-card2)" stroke="#35c3ef" stroke-width="3" stroke-opacity="0.6"/>
+      <circle r="52" fill="none" stroke="#7dd3fc" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="4 8"/>
+      <!-- rising arrow / rocket -->
+      <path d="M-24 18 L-6 -18 L6 -18 L24 18" fill="none" stroke="#7dd3fc" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M-6 -18 L0 -34 L6 -18" fill="none" stroke="#a5f3fc" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      <line x1="0" y1="18" x2="0" y2="30" stroke="#7dd3fc" stroke-width="6" stroke-linecap="round"/>
+      <path d="M-16 30 l16 10 l16 -10" fill="none" stroke="#a5f3fc" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </g>
+
+  <!-- center badge -->
+  <g transform="translate(600 400)">
+    <circle r="58" fill="#0b63a5" stroke="#35c3ef" stroke-width="4" stroke-opacity="0.7"/>
+    <circle r="44" fill="none" stroke="#7dd3fc" stroke-width="2" stroke-opacity="0.5" stroke-dasharray="4 8"/>
+    <text x="0" y="-4" text-anchor="middle" font-family="system-ui, sans-serif" font-size="30" font-weight="800" fill="#ffffff">SB</text>
+    <text x="0" y="22" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="#a5f3fc" letter-spacing="2">SOLUTION</text>
+  </g>
+
+  <!-- floating labels -->
+  <g font-family="system-ui, sans-serif" font-weight="600">
+    <rect x="120" y="140" width="230" height="62" rx="16" fill="url(#obh-card)" stroke="#35c3ef" stroke-opacity="0.45"/>
+    <circle cx="156" cy="171" r="15" fill="#35c3ef" opacity="0.9"/>
+    <path d="M149 171 l5 5 l10 -11" fill="none" stroke="#0a2540" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="182" y="167" fill="#e0f2fe" font-size="16">Online Training</text>
+    <text x="182" y="186" fill="#7dd3fc" font-size="11" font-weight="400">Structured programs</text>
+
+    <rect x="850" y="140" width="230" height="62" rx="16" fill="url(#obh-card)" stroke="#35c3ef" stroke-opacity="0.45"/>
+    <circle cx="886" cy="171" r="15" fill="#7dd3fc" opacity="0.9"/>
+    <path d="M879 171 l5 5 l10 -11" fill="none" stroke="#0a2540" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="912" y="167" fill="#e0f2fe" font-size="16">Consultancy</text>
+    <text x="912" y="186" fill="#7dd3fc" font-size="11" font-weight="400">Industry expertise</text>
+
+    <rect x="120" y="600" width="230" height="62" rx="16" fill="url(#obh-card)" stroke="#35c3ef" stroke-opacity="0.45"/>
+    <circle cx="156" cy="631" r="15" fill="#a5f3fc" opacity="0.9"/>
+    <path d="M149 631 l5 5 l10 -11" fill="none" stroke="#0a2540" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="182" y="627" fill="#e0f2fe" font-size="16">Career Support</text>
+    <text x="182" y="646" fill="#7dd3fc" font-size="11" font-weight="400">Placement assistance</text>
+
+    <rect x="850" y="600" width="230" height="62" rx="16" fill="url(#obh-card)" stroke="#35c3ef" stroke-opacity="0.45"/>
+    <circle cx="886" cy="631" r="15" fill="#35c3ef" opacity="0.9"/>
+    <path d="M879 631 l5 5 l10 -11" fill="none" stroke="#0a2540" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="912" y="627" fill="#e0f2fe" font-size="16">Quality Focus</text>
+    <text x="912" y="646" fill="#7dd3fc" font-size="11" font-weight="400">ISO-aligned practices</text>
+  </g>
+
+  <!-- orbit ring -->
+  <ellipse cx="600" cy="400" rx="540" ry="340" fill="none" stroke="#35c3ef" stroke-opacity="0.12" stroke-width="2" stroke-dasharray="4 14"/>
+</svg>

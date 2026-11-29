@@ -5,32 +5,6 @@ import { Container, Section } from '@/components/ui/section';
 import { Card } from '@/components/ui/card';
 
 const PAGES: Record<string, { title: string; description: string; sections: { heading: string; body: string[] }[] }> = {
-  'why-skillbee': {
-    title: 'Why SkillBee',
-    description: 'What makes SkillBee different for learners and professionals.',
-    sections: [
-      {
-        heading: 'Skill-first learning',
-        body: [
-          'SkillBee focuses on practical, job-ready skills rather than theory alone. Every course is designed around real-world outcomes.',
-          'Our curriculum is built with industry input so learners graduate with skills employers actually need.',
-        ],
-      },
-      {
-        heading: 'Learn your way',
-        body: [
-          'Choose prerecorded courses to learn at your own pace, or join live sessions for guided, interactive learning.',
-          'Free courses let you explore before you commit.',
-        ],
-      },
-      {
-        heading: 'Trusted instructors',
-        body: [
-          'Courses are taught by experienced professionals who bring real project experience into the classroom.',
-        ],
-      },
-    ],
-  },
   company: {
     title: 'Company',
     description: 'Learn more about the SkillBee company.',
@@ -46,56 +20,6 @@ const PAGES: Record<string, { title: string; description: string; sections: { he
         heading: 'Our mission',
         body: [
           'To make skill-based learning simple, affordable and effective for everyone.',
-        ],
-      },
-    ],
-  },
-  'our-business': {
-    title: 'Our Business',
-    description: 'How SkillBee works and what we offer.',
-    sections: [
-      {
-        heading: 'What we do',
-        body: [
-          'SkillBee offers online courses across multiple categories — free, prerecorded and live session formats.',
-          'We work with instructors to deliver structured programs and with learners to help them grow their careers.',
-        ],
-      },
-      {
-        heading: 'How it works',
-        body: [
-          'Browse categories, pick a course, enroll or apply, and start learning instantly.',
-        ],
-      },
-    ],
-  },
-  career: {
-    title: 'Career',
-    description: 'Grow your career with SkillBee.',
-    sections: [
-      {
-        heading: 'For learners',
-        body: [
-          'Upskill for your current role or prepare for a new one with structured courses and certifications.',
-        ],
-      },
-      {
-        heading: 'For instructors',
-        body: [
-          'Share your expertise by teaching on SkillBee and reaching learners across India.',
-        ],
-      },
-    ],
-  },
-  testimonials: {
-    title: 'Testimonials',
-    description: 'What learners say about SkillBee.',
-    sections: [
-      {
-        heading: 'Learner stories',
-        body: [
-          'Hear from students and professionals who have grown their skills with SkillBee courses.',
-          'Testimonials and reviews will be showcased here as they are published.',
         ],
       },
     ],

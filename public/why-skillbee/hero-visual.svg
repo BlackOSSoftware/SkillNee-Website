@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-label="Abstract illustration of professional growth and learning">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0a2540"/>
+      <stop offset="0.55" stop-color="#0e3a5c"/>
+      <stop offset="1" stop-color="#0b4a6e"/>
+    </linearGradient>
+    <linearGradient id="beam" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#35c3ef" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#35c3ef" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#7dd3fc" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="card1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#123a5e"/>
+      <stop offset="1" stop-color="#0d2c46"/>
+    </linearGradient>
+    <linearGradient id="card2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#164e75"/>
+      <stop offset="1" stop-color="#0f3a5c"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#35c3ef" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#35c3ef" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1200" height="800" fill="url(#bg)"/>
+
+  <!-- ambient glows -->
+  <circle cx="950" cy="180" r="260" fill="url(#glow)"/>
+  <circle cx="180" cy="660" r="300" fill="url(#glow)" opacity="0.6"/>
+
+  <!-- dotted grid -->
+  <g fill="#7dd3fc" opacity="0.14">
+    <circle cx="120" cy="140" r="3"/><circle cx="200" cy="140" r="3"/><circle cx="280" cy="140" r="3"/><circle cx="360" cy="140" r="3"/><circle cx="440" cy="140" r="3"/><circle cx="520" cy="140" r="3"/><circle cx="600" cy="140" r="3"/><circle cx="680" cy="140" r="3"/><circle cx="760" cy="140" r="3"/><circle cx="840" cy="140" r="3"/><circle cx="920" cy="140" r="3"/><circle cx="1000" cy="140" r="3"/><circle cx="1080" cy="140" r="3"/>
+    <circle cx="120" cy="220" r="3"/><circle cx="200" cy="220" r="3"/><circle cx="280" cy="220" r="3"/><circle cx="360" cy="220" r="3"/><circle cx="440" cy="220" r="3"/><circle cx="520" cy="220" r="3"/><circle cx="600" cy="220" r="3"/><circle cx="680" cy="220" r="3"/><circle cx="760" cy="220" r="3"/><circle cx="840" cy="220" r="3"/><circle cx="920" cy="220" r="3"/><circle cx="1000" cy="220" r="3"/><circle cx="1080" cy="220" r="3"/>
+    <circle cx="120" cy="300" r="3"/><circle cx="200" cy="300" r="3"/><circle cx="280" cy="300" r="3"/><circle cx="360" cy="300" r="3"/><circle cx="440" cy="300" r="3"/><circle cx="520" cy="300" r="3"/><circle cx="600" cy="300" r="3"/><circle cx="680" cy="300" r="3"/><circle cx="760" cy="300" r="3"/><circle cx="840" cy="300" r="3"/><circle cx="920" cy="300" r="3"/><circle cx="1000" cy="300" r="3"/><circle cx="1080" cy="300" r="3"/>
+  </g>
+
+  <!-- rising beam -->
+  <path d="M120 720 L520 300 L700 300 L300 720 Z" fill="url(#beam)" opacity="0.5"/>
+
+  <!-- ascending steps / growth bars -->
+  <g>
+    <rect x="140" y="560" width="90" height="160" rx="10" fill="url(#card1)" stroke="#35c3ef" stroke-opacity="0.35"/>
+    <rect x="250" y="480" width="90" height="240" rx="10" fill="url(#card1)" stroke="#35c3ef" stroke-opacity="0.35"/>
+    <rect x="360" y="400" width="90" height="320" rx="10" fill="url(#card2)" stroke="#7dd3fc" stroke-opacity="0.5"/>
+    <rect x="470" y="320" width="90" height="400" rx="10" fill="url(#card2)" stroke="#7dd3fc" stroke-opacity="0.6"/>
+    <rect x="580" y="240" width="90" height="480" rx="10" fill="#1d5f8a" stroke="#a5f3fc" stroke-opacity="0.7"/>
+  </g>
+
+  <!-- trend line -->
+  <path d="M185 540 L295 460 L405 380 L515 300 L625 220" fill="none" stroke="#7dd3fc" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="625" cy="220" r="14" fill="#a5f3fc"/>
+  <circle cx="625" cy="220" r="26" fill="none" stroke="#a5f3fc" stroke-opacity="0.4" stroke-width="3"/>
+
+  <!-- floating skill chips -->
+  <g font-family="system-ui, sans-serif" font-weight="600">
+    <rect x="760" y="180" width="220" height="64" rx="16" fill="url(#card2)" stroke="#35c3ef" stroke-opacity="0.5"/>
+    <circle cx="800" cy="212" r="16" fill="#35c3ef" opacity="0.9"/>
+    <path d="M794 212 l5 5 l9 -11" fill="none" stroke="#0a2540" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="828" y="208" fill="#e0f2fe" font-size="17">Practical Skills</text>
+    <text x="828" y="228" fill="#7dd3fc" font-size="12" font-weight="400">Industry-ready training</text>
+
+    <rect x="800" y="330" width="240" height="64" rx="16" fill="url(#card1)" stroke="#7dd3fc" stroke-opacity="0.4"/>
+    <circle cx="840" cy="362" r="16" fill="#7dd3fc" opacity="0.9"/>
+    <path d="M834 362 l5 5 l9 -11" fill="none" stroke="#0a2540" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="868" y="358" fill="#e0f2fe" font-size="17">Career Growth</text>
+    <text x="868" y="378" fill="#7dd3fc" font-size="12" font-weight="400">Guidance that moves forward</text>
+
+    <rect x="740" y="480" width="230" height="64" rx="16" fill="url(#card2)" stroke="#35c3ef" stroke-opacity="0.5"/>
+    <circle cx="780" cy="512" r="16" fill="#35c3ef" opacity="0.9"/>
+    <path d="M774 512 l5 5 l9 -11" fill="none" stroke="#0a2540" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="808" y="508" fill="#e0f2fe" font-size="17">Real Opportunities</text>
+    <text x="808" y="528" fill="#7dd3fc" font-size="12" font-weight="400">Placements &amp; mentorship</text>
+  </g>
+
+  <!-- orbit ring -->
+  <ellipse cx="600" cy="400" rx="520" ry="330" fill="none" stroke="#35c3ef" stroke-opacity="0.12" stroke-width="2" stroke-dasharray="4 14"/>
+</svg>

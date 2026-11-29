@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-label="Abstract illustration of trust, transparency and collaboration">
+  <defs>
+    <linearGradient id="tbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0a2540"/>
+      <stop offset="0.55" stop-color="#0e3a5c"/>
+      <stop offset="1" stop-color="#0b4a6e"/>
+    </linearGradient>
+    <linearGradient id="tshield" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#164e75"/>
+      <stop offset="1" stop-color="#0b63a5"/>
+    </linearGradient>
+    <radialGradient id="tglow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#35c3ef" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#35c3ef" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1200" height="800" fill="url(#tbg)"/>
+  <circle cx="600" cy="400" r="330" fill="url(#tglow)"/>
+
+  <!-- handshake arcs -->
+  <g fill="none" stroke="#35c3ef" stroke-width="3" stroke-opacity="0.4">
+    <path d="M180 300 Q600 120 1020 300"/>
+    <path d="M180 500 Q600 680 1020 500"/>
+    <path d="M300 200 Q600 80 900 200" stroke-opacity="0.25"/>
+    <path d="M300 600 Q600 720 900 600" stroke-opacity="0.25"/>
+  </g>
+
+  <!-- shield -->
+  <g transform="translate(600 400)">
+    <path d="M0 -190 C110 -150 170 -140 170 -140 L170 40 C170 130 100 180 0 215 C-100 180 -170 130 -170 40 L-170 -140 C-170 -140 -110 -150 0 -190 Z"
+          fill="url(#tshield)" stroke="#7dd3fc" stroke-width="4" stroke-opacity="0.7"/>
+    <path d="M0 -150 C90 -118 138 -110 138 -110 L138 36 C138 108 82 148 0 176 C-82 148 -138 108 -138 36 L-138 -110 C-138 -110 -90 -118 0 -150 Z"
+          fill="none" stroke="#35c3ef" stroke-width="2" stroke-opacity="0.4" stroke-dasharray="6 10"/>
+    <path d="M-70 10 L-20 62 L80 -52" fill="none" stroke="#ffffff" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M-70 10 L-20 62 L80 -52" fill="none" stroke="#a5f3fc" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/>
+  </g>
+
+  <!-- orbiting trust nodes -->
+  <g>
+    <circle cx="600" cy="120" r="46" fill="#123a5e" stroke="#35c3ef" stroke-width="3" stroke-opacity="0.6"/>
+    <path d="M588 120 l8 8 l16 -18" fill="none" stroke="#7dd3fc" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="600" y="196" text-anchor="middle" font-family="system-ui, sans-serif" font-size="17" font-weight="600" fill="#e0f2fe">Transparency</text>
+
+    <circle cx="1080" cy="400" r="46" fill="#123a5e" stroke="#35c3ef" stroke-width="3" stroke-opacity="0.6"/>
+    <path d="M1068 392 l8 8 l16 -18" fill="none" stroke="#7dd3fc" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="1080" y="476" text-anchor="middle" font-family="system-ui, sans-serif" font-size="17" font-weight="600" fill="#e0f2fe">Consistency</text>
+
+    <circle cx="600" cy="680" r="46" fill="#123a5e" stroke="#35c3ef" stroke-width="3" stroke-opacity="0.6"/>
+    <path d="M588 680 l8 8 l16 -18" fill="none" stroke="#7dd3fc" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="600" y="756" text-anchor="middle" font-family="system-ui, sans-serif" font-size="17" font-weight="600" fill="#e0f2fe">Respect</text>
+
+    <circle cx="120" cy="400" r="46" fill="#123a5e" stroke="#35c3ef" stroke-width="3" stroke-opacity="0.6"/>
+    <path d="M108 392 l8 8 l16 -18" fill="none" stroke="#7dd3fc" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="120" y="476" text-anchor="middle" font-family="system-ui, sans-serif" font-size="17" font-weight="600" fill="#e0f2fe">Integrity</text>
+  </g>
+
+  <!-- connecting dots -->
+  <g fill="#35c3ef" opacity="0.7">
+    <circle cx="420" cy="240" r="6"/><circle cx="780" cy="240" r="6"/>
+    <circle cx="420" cy="560" r="6"/><circle cx="780" cy="560" r="6"/>
+    <circle cx="330" cy="400" r="6"/><circle cx="870" cy="400" r="6"/>
+  </g>
+</svg>

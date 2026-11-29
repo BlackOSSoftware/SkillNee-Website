@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="Abstract illustration of HR recruitment and candidate coordination">
+  <defs>
+    <linearGradient id="jh-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f4f9fd"/>
+      <stop offset="1" stop-color="#e6f1f9"/>
+    </linearGradient>
+    <linearGradient id="jh-card" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#f4f9fd"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#jh-bg)"/>
+
+  <!-- people nodes -->
+  <g>
+    <circle cx="180" cy="140" r="42" fill="url(#jh-card)" stroke="#0b63a5" stroke-width="3"/>
+    <circle cx="180" cy="122" r="15" fill="#0b63a5" opacity="0.85"/>
+    <path d="M162 158 q18 -22 36 0" fill="#0b63a5" opacity="0.85"/>
+    <text x="180" y="215" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="600" fill="#123a5e">Candidates</text>
+
+    <circle cx="620" cy="140" r="42" fill="url(#jh-card)" stroke="#0b63a5" stroke-width="3"/>
+    <circle cx="620" cy="122" r="15" fill="#0b63a5" opacity="0.85"/>
+    <path d="M602 158 q18 -22 36 0" fill="#0b63a5" opacity="0.85"/>
+    <text x="620" y="215" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="600" fill="#123a5e">HR Team</text>
+
+    <circle cx="400" cy="330" r="52" fill="#0b63a5"/>
+    <circle cx="400" cy="330" r="52" fill="none" stroke="#35c3ef" stroke-width="4" stroke-opacity="0.6"/>
+    <circle cx="400" cy="308" r="18" fill="#ffffff" opacity="0.9"/>
+    <path d="M372 372 q28 -34 56 0" fill="#ffffff" opacity="0.9"/>
+    <text x="400" y="420" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="600" fill="#123a5e">Coordination</text>
+  </g>
+
+  <!-- connection lines -->
+  <g stroke="#35c3ef" stroke-width="3" fill="none" stroke-opacity="0.6">
+    <path d="M222 160 Q310 220 360 290"/>
+    <path d="M578 160 Q490 220 440 290"/>
+    <path d="M180 190 Q300 260 400 350" stroke-dasharray="6 10"/>
+    <path d="M620 190 Q500 260 400 350" stroke-dasharray="6 10"/>
+  </g>
+
+  <!-- checklist card -->
+  <g transform="translate(400 90)">
+    <rect x="-130" y="-40" width="260" height="80" rx="14" fill="url(#jh-card)" stroke="#cfe2f0" stroke-width="3"/>
+    <g>
+      <rect x="-105" y="-18" width="20" height="20" rx="6" fill="#35c3ef"/>
+      <path d="M-99 -8 l4 4 l8 -9" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="-72" y="-14" width="120" height="8" rx="4" fill="#9dbfd9"/>
+    </g>
+    <g>
+      <rect x="-105" y="12" width="20" height="20" rx="6" fill="#35c3ef"/>
+      <path d="M-99 22 l4 4 l8 -9" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="-72" y="16" width="90" height="8" rx="4" fill="#9dbfd9"/>
+    </g>
+  </g>
+
+  <!-- chips -->
+  <g font-family="system-ui, sans-serif">
+    <rect x="60" y="300" width="160" height="44" rx="22" fill="#ffffff" stroke="#dbe7f2" stroke-width="2"/>
+    <text x="140" y="328" text-anchor="middle" font-size="13" font-weight="600" fill="#123a5e">Sourcing</text>
+    <rect x="580" y="300" width="160" height="44" rx="22" fill="#ffffff" stroke="#dbe7f2" stroke-width="2"/>
+    <text x="660" y="328" text-anchor="middle" font-size="13" font-weight="600" fill="#123a5e">Follow-ups</text>
+    <rect x="290" y="430" width="220" height="44" rx="22" fill="#ffffff" stroke="#dbe7f2" stroke-width="2"/>
+    <text x="400" y="458" text-anchor="middle" font-size="13" font-weight="600" fill="#123a5e">Records &amp; Coordination</text>
+  </g>
+</svg>

@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-label="Abstract illustration of careers, teamwork and professional growth at SkillBee">
+  <defs>
+    <linearGradient id="cv-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0a2540"/>
+      <stop offset="0.55" stop-color="#0e3a5c"/>
+      <stop offset="1" stop-color="#123f63"/>
+    </linearGradient>
+    <linearGradient id="cv-card" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#123a5e"/>
+      <stop offset="1" stop-color="#0d2c46"/>
+    </linearGradient>
+    <linearGradient id="cv-card2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#164e75"/>
+      <stop offset="1" stop-color="#0f3a5c"/>
+    </linearGradient>
+    <radialGradient id="cv-glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#35c3ef" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#35c3ef" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1200" height="800" fill="url(#cv-bg)"/>
+  <circle cx="600" cy="380" r="360" fill="url(#cv-glow)"/>
+  <circle cx="180" cy="140" r="220" fill="url(#cv-glow)" opacity="0.5"/>
+  <circle cx="1020" cy="660" r="240" fill="url(#cv-glow)" opacity="0.5"/>
+
+  <!-- dotted grid -->
+  <g fill="#7dd3fc" opacity="0.12">
+    <circle cx="150" cy="160" r="3"/><circle cx="240" cy="160" r="3"/><circle cx="330" cy="160" r="3"/><circle cx="420" cy="160" r="3"/><circle cx="510" cy="160" r="3"/><circle cx="600" cy="160" r="3"/><circle cx="690" cy="160" r="3"/><circle cx="780" cy="160" r="3"/><circle cx="870" cy="160" r="3"/><circle cx="960" cy="160" r="3"/><circle cx="1050" cy="160" r="3"/>
+    <circle cx="150" cy="250" r="3"/><circle cx="240" cy="250" r="3"/><circle cx="330" cy="250" r="3"/><circle cx="420" cy="250" r="3"/><circle cx="510" cy="250" r="3"/><circle cx="600" cy="250" r="3"/><circle cx="690" cy="250" r="3"/><circle cx="780" cy="250" r="3"/><circle cx="870" cy="250" r="3"/><circle cx="960" cy="250" r="3"/><circle cx="1050" cy="250" r="3"/>
+    <circle cx="150" cy="340" r="3"/><circle cx="240" cy="340" r="3"/><circle cx="330" cy="340" r="3"/><circle cx="420" cy="340" r="3"/><circle cx="510" cy="340" r="3"/><circle cx="600" cy="340" r="3"/><circle cx="690" cy="340" r="3"/><circle cx="780" cy="340" r="3"/><circle cx="870" cy="340" r="3"/><circle cx="960" cy="340" r="3"/><circle cx="1050" cy="340" r="3"/>
+  </g>
+
+  <!-- central people cluster -->
+  <g transform="translate(600 400)">
+    <!-- back person -->
+    <g transform="translate(-140 60)" opacity="0.75">
+      <circle cx="0" cy="-60" r="34" fill="#164e75" stroke="#35c3ef" stroke-width="3" stroke-opacity="0.5"/>
+      <path d="M-52 80 Q-52 10 -20 0 Q0 -14 20 0 Q52 10 52 80 Z" fill="#164e75" stroke="#35c3ef" stroke-width="3" stroke-opacity="0.5"/>
+    </g>
+    <!-- right person -->
+    <g transform="translate(140 60)" opacity="0.75">
+      <circle cx="0" cy="-60" r="34" fill="#164e75" stroke="#35c3ef" stroke-width="3" stroke-opacity="0.5"/>
+      <path d="M-52 80 Q-52 10 -20 0 Q0 -14 20 0 Q52 10 52 80 Z" fill="#164e75" stroke="#35c3ef" stroke-width="3" stroke-opacity="0.5"/>
+    </g>
+    <!-- front center person -->
+    <g>
+      <circle cx="0" cy="-70" r="44" fill="#0b63a5" stroke="#7dd3fc" stroke-width="4"/>
+      <path d="M-64 90 Q-64 0 -28 -12 Q0 -28 28 -12 Q64 0 64 90 Z" fill="#0b63a5" stroke="#7dd3fc" stroke-width="4"/>
+      <!-- tie accent -->
+      <path d="M0 -12 L-8 30 L0 44 L8 30 Z" fill="#35c3ef"/>
+    </g>
+    <!-- connection lines -->
+    <g stroke="#35c3ef" stroke-width="3" stroke-opacity="0.5" fill="none">
+      <path d="M-100 -10 Q-60 -50 -30 -30"/>
+      <path d="M100 -10 Q60 -50 30 -30"/>
+      <path d="M-100 20 Q-50 60 0 50"/>
+      <path d="M100 20 Q50 60 0 50"/>
+    </g>
+  </g>
+
+  <!-- rising career arrow -->
+  <g transform="translate(600 400) rotate(-35)">
+    <path d="M-260 -160 L-40 -160 L-40 -200 L240 -200 L240 -160 L20 -160" fill="none" stroke="#35c3ef" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" opacity="0.8"/>
+    <path d="M240 -200 L190 -160 L240 -120" fill="none" stroke="#a5f3fc" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+  </g>
+
+  <!-- floating chips -->
+  <g font-family="system-ui, sans-serif" font-weight="600">
+    <rect x="110" y="150" width="240" height="64" rx="16" fill="url(#cv-card)" stroke="#35c3ef" stroke-opacity="0.45"/>
+    <circle cx="146" cy="182" r="16" fill="#35c3ef" opacity="0.9"/>
+    <path d="M138 182 l6 6 l12 -13" fill="none" stroke="#0a2540" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="174" y="178" fill="#e0f2fe" font-size="16">Open Positions</text>
+    <text x="174" y="198" fill="#7dd3fc" font-size="11" font-weight="400">Clinical Research · HR</text>
+
+    <rect x="850" y="150" width="240" height="64" rx="16" fill="url(#cv-card)" stroke="#35c3ef" stroke-opacity="0.45"/>
+    <circle cx="886" cy="182" r="16" fill="#7dd3fc" opacity="0.9"/>
+    <path d="M878 182 l6 6 l12 -13" fill="none" stroke="#0a2540" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="914" y="178" fill="#e0f2fe" font-size="16">Share Expertise</text>
+    <text x="914" y="198" fill="#7dd3fc" font-size="11" font-weight="400">Train &amp; mentor</text>
+
+    <rect x="110" y="590" width="240" height="64" rx="16" fill="url(#cv-card)" stroke="#35c3ef" stroke-opacity="0.45"/>
+    <circle cx="146" cy="622" r="16" fill="#a5f3fc" opacity="0.9"/>
+    <path d="M138 622 l6 6 l12 -13" fill="none" stroke="#0a2540" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="174" y="618" fill="#e0f2fe" font-size="16">Make an Impact</text>
+    <text x="174" y="638" fill="#7dd3fc" font-size="11" font-weight="400">Shape careers</text>
+
+    <rect x="850" y="590" width="240" height="64" rx="16" fill="url(#cv-card)" stroke="#35c3ef" stroke-opacity="0.45"/>
+    <circle cx="886" cy="622" r="16" fill="#35c3ef" opacity="0.9"/>
+    <path d="M878 622 l6 6 l12 -13" fill="none" stroke="#0a2540" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="914" y="618" fill="#e0f2fe" font-size="16">Grow Together</text>
+    <text x="914" y="638" fill="#7dd3fc" font-size="11" font-weight="400">Continuous development</text>
+  </g>
+
+  <!-- orbit ring -->
+  <ellipse cx="600" cy="400" rx="560" ry="350" fill="none" stroke="#35c3ef" stroke-opacity="0.12" stroke-width="2" stroke-dasharray="4 14"/>
+</svg>

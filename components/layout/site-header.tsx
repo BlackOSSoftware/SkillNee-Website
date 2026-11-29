@@ -3,7 +3,7 @@
 import { ArrowRight, ChevronDown, LogIn, Menu, X } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Logo } from '@/components/brand/logo';
 import { ButtonLink } from '@/components/ui/button';
 import { Container } from '@/components/ui/section';
@@ -32,6 +32,13 @@ export function SiteHeader({
 }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const [openMenu, setOpenMenu] = useState<string | null>(null);
+
+  // Close any hover dropdown after client-side navigation — the pointer is
+  // often still over the nav item, so pure CSS :hover would keep it open.
+  useEffect(() => {
+    setOpenMenu(null);
+  }, [pathname]);
 
   const navItems = PRIMARY_NAV.map((item) =>
     item.href === '/services'
@@ -60,13 +67,24 @@ export function SiteHeader({
               active ? 'bg-primary/10 text-primary' : 'text-ink hover:bg-surface-2'
             );
             if (item.children?.length) {
+              const menuOpen = openMenu === item.href;
               return (
-                <div key={item.href} className="group relative">
+                <div
+                  key={item.href}
+                  className="relative"
+                  onMouseEnter={() => setOpenMenu(item.href)}
+                  onMouseLeave={() => setOpenMenu((current) => (current === item.href ? null : current))}
+                >
                   <Link href={item.href} aria-current={active ? 'page' : undefined} className={linkClass}>
                     {item.label}
-                    <ChevronDown className="size-3.5 opacity-70" aria-hidden />
+                    <ChevronDown className={cn('size-3.5 opacity-70 transition-transform duration-200', menuOpen && 'rotate-180')} aria-hidden />
                   </Link>
-                  <div className="invisible absolute left-0 top-full z-50 translate-y-1 pt-2 opacity-0 transition duration-200 ease-out group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100">
+                  <div
+                    className={cn(
+                      'absolute left-0 top-full z-50 translate-y-1 pt-2 transition duration-200 ease-out',
+                      menuOpen ? 'visible translate-y-0 opacity-100' : 'invisible opacity-0'
+                    )}
+                  >
                     <div
                       className={cn(
                         'rounded-2xl border border-line/80 bg-white p-2 shadow-pop',

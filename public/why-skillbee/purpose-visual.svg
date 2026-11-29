@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-label="Abstract illustration of purpose, direction and meaningful impact">
+  <defs>
+    <linearGradient id="pbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f4f9fd"/>
+      <stop offset="1" stop-color="#e6f1f9"/>
+    </linearGradient>
+    <linearGradient id="parrow" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#0b63a5"/>
+      <stop offset="1" stop-color="#35c3ef"/>
+    </linearGradient>
+    <linearGradient id="ptarget" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b63a5"/>
+      <stop offset="1" stop-color="#0e7490"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="800" fill="url(#pbg)"/>
+
+  <!-- compass rose -->
+  <g transform="translate(600 400)" opacity="0.9">
+    <circle r="230" fill="none" stroke="#0b63a5" stroke-width="2" stroke-opacity="0.15"/>
+    <circle r="180" fill="none" stroke="#0b63a5" stroke-width="2" stroke-opacity="0.2" stroke-dasharray="4 10"/>
+    <circle r="120" fill="none" stroke="#35c3ef" stroke-width="2" stroke-opacity="0.3"/>
+    <path d="M0 -230 L18 -18 L0 0 L-18 -18 Z" fill="#0b63a5" opacity="0.5"/>
+    <path d="M0 230 L18 18 L0 0 L-18 18 Z" fill="#35c3ef" opacity="0.5"/>
+    <path d="M-230 0 L-18 -18 L0 0 L-18 18 Z" fill="#0b63a5" opacity="0.35"/>
+    <path d="M230 0 L18 -18 L0 0 L18 18 Z" fill="#35c3ef" opacity="0.35"/>
+  </g>
+
+  <!-- target -->
+  <g transform="translate(600 400)">
+    <circle r="105" fill="none" stroke="#0b63a5" stroke-width="14" stroke-opacity="0.9"/>
+    <circle r="72" fill="none" stroke="#35c3ef" stroke-width="14" stroke-opacity="0.9"/>
+    <circle r="40" fill="url(#ptarget)"/>
+    <circle r="14" fill="#ffffff"/>
+  </g>
+
+  <!-- purpose arrow -->
+  <g transform="translate(600 400) rotate(-32)">
+    <rect x="-260" y="-16" width="380" height="32" rx="16" fill="url(#parrow)"/>
+    <path d="M120 -34 L190 0 L120 34 Z" fill="url(#parrow)"/>
+  </g>
+
+  <!-- milestone dots along arrow -->
+  <g fill="#0b63a5">
+    <circle cx="430" cy="330" r="10"/>
+    <circle cx="500" cy="300" r="10" fill="#35c3ef"/>
+    <circle cx="570" cy="272" r="10"/>
+  </g>
+
+  <!-- side cards -->
+  <g font-family="system-ui, sans-serif">
+    <rect x="90" y="140" width="300" height="120" rx="18" fill="#ffffff" stroke="#dbe9f5" stroke-width="2"/>
+    <circle cx="140" cy="200" r="24" fill="#0b63a5" opacity="0.12"/>
+    <path d="M132 200 l6 6 l12 -14" fill="none" stroke="#0b63a5" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="180" y="192" font-size="19" font-weight="600" fill="#123a5e">Understand</text>
+    <text x="180" y="216" font-size="13" fill="#5b7a99">Learner &amp; org needs first</text>
+
+    <rect x="810" y="140" width="300" height="120" rx="18" fill="#ffffff" stroke="#dbe9f5" stroke-width="2"/>
+    <circle cx="860" cy="200" r="24" fill="#35c3ef" opacity="0.18"/>
+    <path d="M852 200 l6 6 l12 -14" fill="none" stroke="#0b63a5" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="900" y="192" font-size="19" font-weight="600" fill="#123a5e">Connect</text>
+    <text x="900" y="216" font-size="13" fill="#5b7a99">Relevant training &amp; guidance</text>
+
+    <rect x="90" y="540" width="300" height="120" rx="18" fill="#ffffff" stroke="#dbe9f5" stroke-width="2"/>
+    <circle cx="140" cy="600" r="24" fill="#0b63a5" opacity="0.12"/>
+    <path d="M132 600 l6 6 l12 -14" fill="none" stroke="#0b63a5" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="180" y="592" font-size="19" font-weight="600" fill="#123a5e">Grow</text>
+    <text x="180" y="616" font-size="13" fill="#5b7a99">Meaningful, lasting relationships</text>
+
+    <rect x="810" y="540" width="300" height="120" rx="18" fill="#ffffff" stroke="#dbe9f5" stroke-width="2"/>
+    <circle cx="860" cy="600" r="24" fill="#35c3ef" opacity="0.18"/>
+    <path d="M852 600 l6 6 l12 -14" fill="none" stroke="#0b63a5" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="900" y="592" font-size="19" font-weight="600" fill="#123a5e">Deliver</text>
+    <text x="900" y="616" font-size="13" fill="#5b7a99">Real value, every engagement</text>
+  </g>
+
+  <!-- sparkles -->
+  <g fill="#35c3ef">
+    <path d="M180 380 l6 14 l14 6 l-14 6 l-6 14 l-6 -14 l-14 -6 l14 -6 z" opacity="0.7"/>
+    <path d="M1020 380 l6 14 l14 6 l-14 6 l-6 14 l-6 -14 l-14 -6 l14 -6 z" opacity="0.7"/>
+    <path d="M600 120 l5 12 l12 5 l-12 5 l-5 12 l-5 -12 l-12 -5 l12 -5 z" opacity="0.6"/>
+  </g>
+</svg>

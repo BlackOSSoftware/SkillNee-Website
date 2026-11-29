@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="Abstract illustration of organizations hiring skilled professionals">
+  <defs>
+    <linearGradient id="hf-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f0f7fc"/>
+      <stop offset="1" stop-color="#e0eef8"/>
+    </linearGradient>
+    <linearGradient id="hf-card" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#f2f9fd"/>
+    </linearGradient>
+    <linearGradient id="hf-bldg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0b63a5"/>
+      <stop offset="1" stop-color="#0e7490"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#hf-bg)"/>
+
+  <!-- buildings -->
+  <g transform="translate(400 300)">
+    <rect x="-220" y="-60" width="120" height="160" rx="10" fill="url(#hf-bldg)" opacity="0.85"/>
+    <g fill="#ffffff" opacity="0.5">
+      <rect x="-200" y="-40" width="20" height="20" rx="3"/><rect x="-170" y="-40" width="20" height="20" rx="3"/><rect x="-140" y="-40" width="20" height="20" rx="3"/>
+      <rect x="-200" y="-10" width="20" height="20" rx="3"/><rect x="-170" y="-10" width="20" height="20" rx="3"/><rect x="-140" y="-10" width="20" height="20" rx="3"/>
+      <rect x="-200" y="20" width="20" height="20" rx="3"/><rect x="-170" y="20" width="20" height="20" rx="3"/><rect x="-140" y="20" width="20" height="20" rx="3"/>
+      <rect x="-200" y="50" width="20" height="20" rx="3"/><rect x="-170" y="50" width="20" height="20" rx="3"/><rect x="-140" y="50" width="20" height="20" rx="3"/>
+    </g>
+    <rect x="-60" y="-120" width="140" height="220" rx="10" fill="url(#hf-bldg)"/>
+    <g fill="#ffffff" opacity="0.55">
+      <rect x="-38" y="-100" width="22" height="22" rx="3"/><rect x="-8" y="-100" width="22" height="22" rx="3"/>
+      <rect x="-38" y="-68" width="22" height="22" rx="3"/><rect x="-8" y="-68" width="22" height="22" rx="3"/>
+      <rect x="-38" y="-36" width="22" height="22" rx="3"/><rect x="-8" y="-36" width="22" height="22" rx="3"/>
+      <rect x="-38" y="-4" width="22" height="22" rx="3"/><rect x="-8" y="-4" width="22" height="22" rx="3"/>
+      <rect x="-38" y="28" width="22" height="22" rx="3"/><rect x="-8" y="28" width="22" height="22" rx="3"/>
+      <rect x="-38" y="60" width="22" height="22" rx="3"/><rect x="-8" y="60" width="22" height="22" rx="3"/>
+    </g>
+    <rect x="120" y="-40" width="110" height="140" rx="10" fill="url(#hf-bldg)" opacity="0.85"/>
+    <g fill="#ffffff" opacity="0.5">
+      <rect x="140" y="-20" width="20" height="20" rx="3"/><rect x="170" y="-20" width="20" height="20" rx="3"/>
+      <rect x="140" y="10" width="20" height="20" rx="3"/><rect x="170" y="10" width="20" height="20" rx="3"/>
+      <rect x="140" y="40" width="20" height="20" rx="3"/><rect x="170" y="40" width="20" height="20" rx="3"/>
+      <rect x="140" y="70" width="20" height="20" rx="3"/><rect x="170" y="70" width="20" height="20" rx="3"/>
+    </g>
+    <!-- ground -->
+    <rect x="-260" y="100" width="560" height="14" rx="7" fill="#cfe2f0"/>
+  </g>
+
+  <!-- connecting people -->
+  <g transform="translate(400 110)">
+    <circle cx="-90" cy="0" r="26" fill="url(#hf-card)" stroke="#0b63a5" stroke-width="3"/>
+    <circle cx="-90" cy="-8" r="10" fill="#0b63a5" opacity="0.85"/>
+    <path d="M-104 12 q14 -14 28 0" fill="#0b63a5" opacity="0.85"/>
+    <circle cx="0" cy="0" r="30" fill="#0b63a5"/>
+    <circle cx="0" cy="-9" r="11" fill="#ffffff" opacity="0.9"/>
+    <path d="M-14 14 q14 -16 28 0" fill="#ffffff" opacity="0.9"/>
+    <circle cx="90" cy="0" r="26" fill="url(#hf-card)" stroke="#0b63a5" stroke-width="3"/>
+    <circle cx="90" cy="-8" r="10" fill="#0b63a5" opacity="0.85"/>
+    <path d="M76 12 q14 -14 28 0" fill="#0b63a5" opacity="0.85"/>
+    <g stroke="#35c3ef" stroke-width="3" fill="none" stroke-opacity="0.7">
+      <path d="M-60 0 L-32 0"/>
+      <path d="M32 0 L60 0"/>
+    </g>
+  </g>
+
+  <!-- handshake center -->
+  <g transform="translate(400 110)">
+    <circle r="58" fill="none" stroke="#35c3ef" stroke-width="3" stroke-opacity="0.5" stroke-dasharray="6 10"/>
+    <path d="M-24 -6 L-6 12 L26 -18" fill="none" stroke="#0b63a5" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- chips -->
+  <g font-family="system-ui, sans-serif">
+    <rect x="80" y="80" width="200" height="48" rx="24" fill="#ffffff" stroke="#dbe7f2" stroke-width="2"/>
+    <text x="180" y="110" text-anchor="middle" font-size="14" font-weight="600" fill="#123a5e">Talent Connect</text>
+    <rect x="520" y="80" width="200" height="48" rx="24" fill="#ffffff" stroke="#dbe7f2" stroke-width="2"/>
+    <text x="620" y="110" text-anchor="middle" font-size="14" font-weight="600" fill="#123a5e">Recruitment Needs</text>
+    <rect x="250" y="400" width="300" height="48" rx="24" fill="#ffffff" stroke="#dbe7f2" stroke-width="2"/>
+    <text x="400" y="430" text-anchor="middle" font-size="14" font-weight="600" fill="#123a5e">Pharma · Clinical Research · Devices</text>
+  </g>
+</svg>
