@@ -26,7 +26,7 @@ function AnnouncementItem({
 
   return (
     <div className="flex min-w-0 flex-1 items-center gap-3 sm:gap-4">
-      <span className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-sky-400/15 px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-sky-300 ring-1 ring-inset ring-sky-300/25">
+      <span className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-[#8db9f0]/15 px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-[#a9c8f5] ring-1 ring-inset ring-[#a9c8f5]/25">
         <Megaphone className="size-3.5" aria-hidden />
         <span className="hidden sm:inline">Announcement</span>
       </span>
@@ -79,7 +79,7 @@ export function AnnouncementBar({ announcements }: { announcements: Announcement
   return (
     <div className="relative overflow-hidden border-b border-white/5 bg-gradient-to-r from-navy via-navy-2 to-navy text-white">
       <div
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_120%_at_50%_-20%,rgb(45_156_219/0.18),transparent_70%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_120%_at_50%_-20%,rgb(141_185_240/0.20),transparent_70%)]"
         aria-hidden
       />
       <div className="relative mx-auto flex min-h-12 max-w-7xl items-center gap-4 px-4 py-2 sm:px-6 lg:px-8">

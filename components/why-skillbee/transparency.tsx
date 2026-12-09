@@ -1,5 +1,5 @@
 import { Reveal } from '@/components/motion/reveal';
-import { Container, Section } from '@/components/ui/section';
+import { Container, Eyebrow, Section } from '@/components/ui/section';
 import { Handshake, MessagesSquare, ShieldCheck } from 'lucide-react';
 
 const PILLARS = [
@@ -41,10 +41,7 @@ export function Transparency() {
 
         <div>
           <Reveal>
-            <p className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.22em] text-brand-soft">
-              <span className="h-px w-8 bg-brand-soft/70" aria-hidden />
-              Our Approach
-            </p>
+            <Eyebrow tone="brand">Our Approach</Eyebrow>
             <h2 className="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl">
               Built on Trust. Strengthened by Collaboration.
             </h2>

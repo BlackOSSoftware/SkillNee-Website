@@ -9,10 +9,17 @@ import { PageHeader } from '@/components/ui/page-header';
 import { Container, Section } from '@/components/ui/section';
 import { formatDuration, formatPrice, LEVEL_LABELS, TYPE_LABELS } from '@/components/ui/api-course-card';
 import { getCourseBySlug, getCourseCurriculum } from '@/lib/courses';
+import { studentLoginUrl, studentRegisterUrl } from '@/lib/auth';
 import { mediaUrl } from '@/lib/media';
+import { SeoJsonLd } from '@/components/seo/json-ld';
+import { resolveSeo, seoToMetadata } from '@/lib/seo';
 
 export async function generateMetadata(props: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await props.params;
+  const seo = await resolveSeo(`/courses/${slug}`);
+  if (seo?.found && seo.type === 'course') {
+    return seoToMetadata(seo);
+  }
   const course = await getCourseBySlug(slug);
   if (!course) return { title: 'Course not found' };
   return {
@@ -23,7 +30,11 @@ export async function generateMetadata(props: { params: Promise<{ slug: string }
 
 export default async function CourseDetailsPage(props: { params: Promise<{ slug: string }> }) {
   const { slug } = await props.params;
-  const [course, curriculum] = await Promise.all([getCourseBySlug(slug), getCourseCurriculum(slug)]);
+  const [course, curriculum, seo] = await Promise.all([
+    getCourseBySlug(slug),
+    getCourseCurriculum(slug),
+    resolveSeo(`/courses/${slug}`),
+  ]);
   if (!course) notFound();
 
   const image = mediaUrl(course.thumbnail);
@@ -35,8 +46,15 @@ export default async function CourseDetailsPage(props: { params: Promise<{ slug:
   const reviews = course.reviews ?? [];
   const topics = curriculum?.topics ?? [];
 
+  // After login/signup on the student app, send the user back to this course
+  // page inside the student dashboard (relative path — same app as auth pages).
+  const nextParam = encodeURIComponent(`/courses/${slug}`);
+  const loginHref = `${studentLoginUrl}?next=${nextParam}`;
+  const registerHref = `${studentRegisterUrl}?next=${nextParam}`;
+
   return (
     <>
+      <SeoJsonLd seo={seo} />
       <PageHeader
         title={course.title}
         description={course.shortDescription}
@@ -163,10 +181,21 @@ export default async function CourseDetailsPage(props: { params: Promise<{ slug:
               <h3 className="text-lg font-semibold text-ink">Enrollment</h3>
               <p className="mt-2 text-2xl font-semibold text-ink">{formatPrice(course)}</p>
               <div className="mt-5 space-y-3">
-                <ButtonLink href="/register" className="w-full">
-                  {course.actionLabel || 'Enroll now'}
-                </ButtonLink>
-                <ButtonLink href="/login" variant="secondary" className="w-full">
+                {course.courseType === 'LIVE_SESSION' || course.courseType === 'PRE_RECORDED' ? (
+                  <ButtonLink href={`/form/?courseId=${encodeURIComponent(course.id)}`} className="w-full">
+                    Apply Now
+                  </ButtonLink>
+                ) : (
+                  <ButtonLink href={registerHref} target="_blank" rel="noopener noreferrer" className="w-full">
+                    {course.actionLabel || 'Enroll now'}
+                  </ButtonLink>
+                )}
+                {course.courseType === 'PRE_RECORDED' ? (
+                  <ButtonLink href={registerHref} target="_blank" rel="noopener noreferrer" variant="secondary" className="w-full">
+                    Buy Now
+                  </ButtonLink>
+                ) : null}
+                <ButtonLink href={loginHref} variant="secondary" className="w-full">
                   Log in to continue
                 </ButtonLink>
               </div>

@@ -4,27 +4,7 @@ import { PageHeader } from '@/components/ui/page-header';
 import { Container, Section } from '@/components/ui/section';
 import { Card } from '@/components/ui/card';
 
-const PAGES: Record<string, { title: string; description: string; sections: { heading: string; body: string[] }[] }> = {
-  company: {
-    title: 'Company',
-    description: 'Learn more about the SkillBee company.',
-    sections: [
-      {
-        heading: 'Who we are',
-        body: [
-          'SkillBee is a learning platform helping students and professionals build practical, in-demand skills.',
-          'We believe quality education should be accessible, structured and career-focused.',
-        ],
-      },
-      {
-        heading: 'Our mission',
-        body: [
-          'To make skill-based learning simple, affordable and effective for everyone.',
-        ],
-      },
-    ],
-  },
-};
+const PAGES: Record<string, { title: string; description: string; sections: { heading: string; body: string[] }[] }> = {};
 
 type Params = Promise<{ slug: string }>;
 

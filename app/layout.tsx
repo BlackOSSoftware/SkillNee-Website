@@ -7,6 +7,7 @@ import { SiteHeader } from '@/components/layout/site-header';
 import { SiteTopBar } from '@/components/layout/site-top-bar';
 import { getPublicAnnouncements } from '@/lib/announcements';
 import { getPublicCategories } from '@/lib/courses';
+import { getNavbarServices } from '@/lib/services';
 import { getPublicSiteSettings } from '@/lib/site-settings';
 import './globals.css';
 
@@ -28,17 +29,18 @@ export const metadata: Metadata = {
 };
 
 export default async function RootLayout({ children }: { children: ReactNode }) {
-  const [siteSettings, categories, announcements] = await Promise.all([
+  const [siteSettings, categories, announcements, navbarServices] = await Promise.all([
     getPublicSiteSettings(),
     getPublicCategories(),
     getPublicAnnouncements(),
+    getNavbarServices(),
   ]);
   return (
     <html lang="en" className={`${inter.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col bg-canvas font-sans text-ink">
         <SiteTopBar settings={siteSettings} />
         <AnnouncementBar key={announcements.map((item) => item.id).join('|')} announcements={announcements} />
-        <SiteHeader categories={categories} />
+        <SiteHeader categories={categories} services={navbarServices} />
         <main className="flex-1">{children}</main>
         <SiteFooter settings={siteSettings} categories={categories} />
       </body>

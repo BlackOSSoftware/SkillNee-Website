@@ -1,7 +1,7 @@
 import { ArrowRight, Phone } from 'lucide-react';
 import { ButtonLink } from '@/components/ui/button';
 import { Reveal } from '@/components/motion/reveal';
-import { Container } from '@/components/ui/section';
+import { Container, Eyebrow } from '@/components/ui/section';
 
 export function WhySkillBeeHero() {
   return (
@@ -12,10 +12,7 @@ export function WhySkillBeeHero() {
       <Container className="relative grid items-center gap-12 py-16 sm:py-20 lg:grid-cols-[1.05fr_0.95fr] lg:py-24">
         <div>
           <Reveal>
-            <p className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.22em] text-brand-soft">
-              <span className="h-px w-8 bg-brand-soft/70" aria-hidden />
-              Why SkillBee
-            </p>
+            <Eyebrow tone="brand">Why SkillBee</Eyebrow>
             <h1 className="mt-5 text-4xl font-semibold leading-[1.1] tracking-tight sm:text-5xl">
               Building Skills. Creating Opportunities. Empowering Futures.
             </h1>

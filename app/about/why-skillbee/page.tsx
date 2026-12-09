@@ -10,7 +10,7 @@ import { Transparency } from '@/components/why-skillbee/transparency';
 import { WhySkillBeeCta } from '@/components/why-skillbee/cta';
 import { CompanyStats } from '@/components/why-skillbee/company-stats';
 import { Reveal } from '@/components/motion/reveal';
-import { Container, Section } from '@/components/ui/section';
+import { Container, Eyebrow, Section } from '@/components/ui/section';
 
 export const metadata: Metadata = {
   title: 'Why Choose SkillBee Solution | Professional Training & Consultancy',
@@ -42,9 +42,7 @@ export default function WhySkillBeePage() {
       <Section className="bg-navy">
         <Container>
           <Reveal className="mx-auto max-w-3xl text-center">
-            <p className="text-xs font-bold uppercase tracking-[0.22em] text-brand-soft">
-              Our Journey in Numbers
-            </p>
+            <Eyebrow tone="brand" className="text-center">Our Journey in Numbers</Eyebrow>
             <h2 className="mt-4 text-3xl font-semibold tracking-tight text-white sm:text-4xl">
               Our Journey in Numbers.
             </h2>

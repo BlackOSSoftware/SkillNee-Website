@@ -2,31 +2,68 @@
 
 :root {
   color-scheme: light;
-  --canvas: #f5f6fa;
+
+  /* ── SkillBee brand palette ────────────────────────────────
+     Primary   Powder Blue        #8DB9F0
+     Secondary Soft Lavender White #E9E8F8
+     Accent    Warm Sunset Peach  #F5B69E
+  ─────────────────────────────────────────────────────────── */
+  --canvas: #f6f5fb;
   --surface: #ffffff;
-  --surface-2: #f1f2f8;
-  --line: #d2d6e4;
+  --surface-2: #f0eef9;
+  --line: #e2dff0;
   --field: #ffffff;
-  --field-border: #c2c7d8;
-  --field-border-hover: #a4abc2;
-  --ink: #171a29;
-  --ink-muted: #3d4260;
-  --ink-subtle: #5f6480;
-  --primary: #0b6391;
-  --primary-hover: #08496e;
-  --primary-fg: #ffffff;
-  --brand: #0d9ecb;
-  --brand-soft: #2ea9d6;
-  --accent: #3a4cb5;
-  --success: #0f5634;
-  --warning: #744600;
-  --danger: #9a2a3c;
-  --info: #234a9e;
-  --navy: #0b1f3a;
-  --navy-2: #10294f;
-  --overlay: rgb(24 28 44 / 0.42);
-  --shadow-card: 0 1px 2px rgb(45 49 66 / 0.05), 0 10px 26px -12px rgb(45 49 66 / 0.14);
-  --shadow-pop: 0 16px 36px -12px rgb(45 49 66 / 0.26), 0 2px 6px -2px rgb(45 49 66 / 0.08);
+  --field-border: #d4d0e6;
+  --field-border-hover: #b6b0d4;
+  --ink: #1f2340;
+  --ink-muted: #4c5170;
+  --ink-subtle: #6e7392;
+  --primary: #8db9f0;
+  --primary-hover: #6f9cdc;
+  --primary-fg: #16233f;
+  --brand: #8db9f0;
+  --brand-soft: #a9c8f5;
+  --accent: #f5b69e;
+  --success: #0e6b45;
+  --warning: #7a5200;
+  --danger: #9e2b40;
+  --info: #3d5a99;
+  --navy: #1c2340;
+  --navy-2: #252c52;
+  --overlay: rgb(27 32 55 / 0.45);
+  --shadow-card: 0 1px 2px rgb(38 40 66 / 0.05), 0 10px 26px -12px rgb(38 40 66 / 0.14);
+  --shadow-pop: 0 16px 36px -12px rgb(38 40 66 / 0.26), 0 2px 6px -2px rgb(38 40 66 / 0.08);
+}
+
+/* Dark theme — same brand identity on deep indigo surfaces.
+   Powder Blue stays the interaction color; Peach stays the accent. */
+.dark {
+  color-scheme: dark;
+  --canvas: #0f1220;
+  --surface: #161a2e;
+  --surface-2: #1d2240;
+  --line: #2b3154;
+  --field: #12152a;
+  --field-border: #333b5e;
+  --field-border-hover: #4a548a;
+  --ink: #eef0fa;
+  --ink-muted: #b9bee0;
+  --ink-subtle: #8e94b8;
+  --primary: #8db9f0;
+  --primary-hover: #a9c8f5;
+  --primary-fg: #16233f;
+  --brand: #8db9f0;
+  --brand-soft: #a9c8f5;
+  --accent: #f5b69e;
+  --success: #5fce9a;
+  --warning: #e8b96e;
+  --danger: #ef8b98;
+  --info: #85b5f2;
+  --navy: #0a0d1a;
+  --navy-2: #11152a;
+  --overlay: rgb(4 6 12 / 0.6);
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.3), 0 10px 26px -12px rgb(0 0 0 / 0.5);
+  --shadow-pop: 0 16px 36px -12px rgb(0 0 0 / 0.6), 0 2px 6px -2px rgb(0 0 0 / 0.4);
 }
 
 @theme inline {
@@ -58,6 +95,48 @@
   --shadow-card: var(--shadow-card);
   --shadow-pop: var(--shadow-pop);
 }
+
+/* Sanitized rich-text content rendered inside service sections */
+.prose-service {
+  font-size: 1rem;
+  line-height: 1.75;
+}
+.prose-service p {
+  margin: 0 0 1rem;
+}
+.prose-service h2,
+.prose-service h3,
+.prose-service h4 {
+  color: var(--ink);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin: 1.75rem 0 0.75rem;
+}
+.prose-service h2 { font-size: 1.5rem; }
+.prose-service h3 { font-size: 1.25rem; }
+.prose-service h4 { font-size: 1.1rem; }
+.prose-service ul,
+.prose-service ol {
+  margin: 0 0 1rem;
+  padding-left: 1.5rem;
+}
+.prose-service ul { list-style: disc; }
+.prose-service ol { list-style: decimal; }
+.prose-service li { margin: 0.25rem 0; }
+.prose-service a {
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.prose-service blockquote {
+  border-left: 3px solid var(--primary);
+  padding-left: 1rem;
+  margin: 1rem 0;
+  font-style: italic;
+  color: var(--ink-muted);
+}
+.prose-service strong { font-weight: 600; color: var(--ink); }
+.prose-service hr { border: 0; border-top: 1px solid var(--line); margin: 1.5rem 0; }
 
 body {
   background: var(--canvas);

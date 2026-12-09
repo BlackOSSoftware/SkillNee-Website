@@ -1,6 +1,6 @@
 import { GraduationCap, MapPin } from 'lucide-react';
 import { Reveal } from '@/components/motion/reveal';
-import { Container } from '@/components/ui/section';
+import { Container, Eyebrow } from '@/components/ui/section';
 
 export function TestimonialHero() {
   return (
@@ -15,10 +15,7 @@ export function TestimonialHero() {
             <span className="mx-2" aria-hidden>/</span>
             <span className="text-white/80">Testimonial</span>
           </nav>
-          <p className="mt-6 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.22em] text-brand-soft">
-            <span className="h-px w-8 bg-brand-soft/70" aria-hidden />
-            Student &amp; Customer Experiences
-          </p>
+          <Eyebrow tone="brand" className="mt-6">Student &amp; Customer Experiences</Eyebrow>
           <h1 className="mt-5 max-w-3xl text-4xl font-semibold leading-[1.1] tracking-tight sm:text-5xl">
             Real Experiences. Genuine Feedback. Meaningful Learning.
           </h1>

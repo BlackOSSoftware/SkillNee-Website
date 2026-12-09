@@ -2,11 +2,18 @@ import type { Metadata } from 'next';
 import { CourseCatalog } from '@/components/catalog/course-catalog';
 import { PageHeader } from '@/components/ui/page-header';
 import { getPublicCategories, type CourseListParams } from '@/lib/courses';
+import { SeoJsonLd } from '@/components/seo/json-ld';
+import { resolveSeo, seoToMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
+const FALLBACK_METADATA: Metadata = {
   title: 'All Courses',
   description: 'Browse all SkillBee courses — free, recorded and live sessions.',
 };
+
+export async function generateMetadata(): Promise<Metadata> {
+  const seo = await resolveSeo('/courses');
+  return seoToMetadata(seo, FALLBACK_METADATA);
+}
 
 type SearchParams = Promise<Record<string, string | string[] | undefined>>;
 
@@ -15,6 +22,7 @@ function first(value: string | string[] | undefined) {
 }
 
 export default async function CoursesPage({ searchParams }: { searchParams: SearchParams }) {
+  const seo = await resolveSeo('/courses');
   const sp = await searchParams;
   const params: CourseListParams = {
     search: first(sp.search) || undefined,
@@ -28,6 +36,7 @@ export default async function CoursesPage({ searchParams }: { searchParams: Sear
 
   return (
     <>
+      <SeoJsonLd seo={seo} />
       <PageHeader
         title="All Courses"
         description="Explore every SkillBee course — filter by category, level or type."

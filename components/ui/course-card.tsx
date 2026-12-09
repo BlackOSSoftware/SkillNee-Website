@@ -1,5 +1,6 @@
 import { ArrowRight, BookOpen, Clock, Layers } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
+import Link from 'next/link';
 import { Badge } from '@/components/ui/badge';
 import { ButtonLink } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
@@ -28,8 +29,9 @@ export function CourseCard({
   className,
 }: CourseCardProps) {
   return (
-    <Card className={cn('group flex h-full flex-col overflow-hidden transition-shadow hover:shadow-pop', className)}>
-      <div className="relative aspect-video overflow-hidden bg-linear-to-br from-sky-500/15 via-violet-500/15 to-teal-500/15">
+    <Card className={cn('group relative flex h-full flex-col overflow-hidden transition-shadow hover:shadow-pop', className)}>
+      <Link href={href} aria-label={`View ${title}`} className="absolute inset-0 z-[1] rounded-xl" />
+      <div className="relative aspect-video overflow-hidden bg-linear-to-br from-[#8db9f0]/25 via-[#e9e8f8] to-[#f5b69e]/30">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgb(255_255_255/0.7),transparent_55%)]" />
         <div className="absolute left-4 top-4">
           <Badge tone="primary">{category}</Badge>
@@ -60,7 +62,7 @@ export function CourseCard({
           </div>
         ) : null}
 
-        <div className="mt-5 pt-1">
+        <div className="relative z-10 mt-5 pt-1">
           <ButtonLink href={href} variant="secondary" size="sm">
             View details
             <ArrowRight className="size-4" aria-hidden />

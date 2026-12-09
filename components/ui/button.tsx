@@ -10,10 +10,10 @@ const base =
 
 const variants: Record<Variant, string> = {
   primary:
-    'bg-linear-to-r from-[#35c3ef] to-primary text-primary-fg shadow-[0_8px_18px_-10px_rgb(11_99_145/0.75)] hover:from-[#22b4e3] hover:to-primary-hover',
+    'bg-linear-to-r from-[#a9c8f5] to-primary text-primary-fg shadow-[0_8px_18px_-10px_rgb(141_185_240/0.55)] hover:from-[#c4d9f8] hover:to-primary-hover',
   secondary: 'border border-field-border bg-surface text-ink shadow-sm hover:border-field-border-hover hover:bg-surface-2',
   ghost: 'text-ink-muted hover:bg-surface-2 hover:text-ink',
-  light: 'bg-white text-[#123a6b] shadow-sm hover:bg-white/90',
+  light: 'bg-white text-[#1e2a4a] shadow-sm hover:bg-white/90',
   'outline-light': 'border border-white/30 bg-white/10 text-white hover:bg-white/15',
 };
 

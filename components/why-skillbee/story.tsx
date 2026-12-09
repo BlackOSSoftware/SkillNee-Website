@@ -32,7 +32,7 @@ export function OurStory() {
           </div>
           <Reveal delay={0.1} className="mt-8">
             <Card className="border-line/70 bg-surface-2/50 p-5">
-              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-ink-subtle">
+              <p className="text-sm font-medium text-ink-subtle">
                 Registered under the Registration Act, 1958, Government of India
               </p>
               <p className="mt-1 text-sm font-medium text-ink">
@@ -74,7 +74,7 @@ export function OurStory() {
                   <item.icon className="size-5" aria-hidden />
                 </span>
                 <div>
-                  <p className="text-xs font-semibold uppercase tracking-[0.12em] text-ink-subtle">{item.label}</p>
+                  <p className="text-sm font-medium text-ink-subtle">{item.label}</p>
                   <p className="mt-1 text-sm font-medium leading-6 text-ink">{item.value}</p>
                 </div>
               </Card>

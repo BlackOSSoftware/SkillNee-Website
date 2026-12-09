@@ -36,7 +36,7 @@ export function MissionVision() {
                 To deliver industry-relevant training and professional consultancy through
                 experienced specialists, practical knowledge and a quality-focused approach.
               </p>
-              <p className="mt-4 text-xs font-semibold uppercase tracking-[0.14em] text-ink-subtle">
+              <p className="mt-4 text-sm font-medium text-ink-subtle">
                 We aim to
               </p>
               <ul className="mt-3 flex-1 space-y-2.5">

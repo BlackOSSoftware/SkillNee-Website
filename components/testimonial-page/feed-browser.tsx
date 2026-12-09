@@ -60,7 +60,7 @@ function SummaryBar({ summary }: { summary: TestimonialsSummary }) {
             <Star className="size-5" aria-hidden />
           </span>
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.12em] text-ink-subtle">
+            <p className="text-sm font-medium text-ink-subtle">
               {item.label}
             </p>
             <p className="mt-0.5 text-xl font-bold text-ink">{item.value}</p>

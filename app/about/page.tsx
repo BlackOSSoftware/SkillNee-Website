@@ -9,16 +9,25 @@ import { ServicesOverview } from '@/components/about/services';
 import { OurAim, WhoWeAre } from '@/components/about/who-we-are';
 import { Reveal } from '@/components/motion/reveal';
 import { Container, Section } from '@/components/ui/section';
+import { SeoJsonLd } from '@/components/seo/json-ld';
+import { resolveSeo, seoToMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
+const FALLBACK_METADATA: Metadata = {
   title: 'About Us',
   description:
     'SkillBee Solution — professional training, consultancy and career development organization across pharmaceutical, clinical research and medical device industries.',
 };
 
-export default function AboutPage() {
+export async function generateMetadata(): Promise<Metadata> {
+  const seo = await resolveSeo('/about');
+  return seoToMetadata(seo, FALLBACK_METADATA);
+}
+
+export default async function AboutPage() {
+  const seo = await resolveSeo('/about');
   return (
     <>
+      <SeoJsonLd seo={seo} />
       <AboutHero />
       <WhoWeAre />
       <OurAim />

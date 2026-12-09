@@ -104,7 +104,7 @@ function JobDetails({ job }: { job: Job }) {
       <div className="space-y-6">
         {job.knowledge ? (
           <div>
-            <h4 className="text-sm font-semibold uppercase tracking-[0.12em] text-ink-subtle">
+            <h4 className="text-sm font-semibold text-ink-subtle">
               Key Knowledge Areas
             </h4>
             <ul className="mt-3 space-y-2">
@@ -119,7 +119,7 @@ function JobDetails({ job }: { job: Job }) {
         ) : null}
 
         <div>
-          <h4 className="text-sm font-semibold uppercase tracking-[0.12em] text-ink-subtle">
+          <h4 className="text-sm font-semibold text-ink-subtle">
             Educational Qualifications
           </h4>
           <p className="mt-2 text-sm leading-6 text-ink-muted">
@@ -138,7 +138,7 @@ function JobDetails({ job }: { job: Job }) {
         </div>
 
         <div>
-          <h4 className="text-sm font-semibold uppercase tracking-[0.12em] text-ink-subtle">
+          <h4 className="text-sm font-semibold text-ink-subtle">
             Key Responsibilities
           </h4>
           <ul className="mt-3 space-y-2">
@@ -152,7 +152,7 @@ function JobDetails({ job }: { job: Job }) {
         </div>
 
         <div className="rounded-2xl border border-line/70 bg-surface-2/50 p-5">
-          <h4 className="text-sm font-semibold uppercase tracking-[0.12em] text-ink-subtle">
+          <h4 className="text-sm font-semibold text-ink-subtle">
             Application Contact
           </h4>
           <p className="mt-2 text-sm font-medium text-ink">{job.contact.name}</p>
@@ -208,7 +208,7 @@ export function OpenPositions() {
                     className="flex w-full items-start justify-between gap-4 px-6 py-5 text-left transition-colors hover:bg-surface-2/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary/40 sm:px-8"
                   >
                     <div className="min-w-0">
-                      <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-primary">
+                      <p className="flex items-center gap-2 text-sm font-medium text-primary">
                         <MapPin className="size-3.5" aria-hidden />
                         {job.department}
                       </p>

@@ -82,7 +82,7 @@ export function CompanyStats() {
           <p className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
             {loaded && stats ? <Counter value={stats[item.key]} started={inView} /> : <span className="inline-block h-9 w-16 animate-pulse rounded-md bg-white/15" aria-hidden />}
           </p>
-          <p className="mt-2 text-xs font-medium uppercase tracking-[0.14em] text-white/60">{item.label}</p>
+          <p className="mt-2 text-sm font-medium text-white/60">{item.label}</p>
         </div>
       ))}
     </div>

@@ -1,7 +1,7 @@
 import { ArrowRight, Building2 } from 'lucide-react';
 import { Reveal } from '@/components/motion/reveal';
 import { ButtonLink } from '@/components/ui/button';
-import { Container, Section } from '@/components/ui/section';
+import { Container, Eyebrow, Section } from '@/components/ui/section';
 
 export function HiringFromUs() {
   return (
@@ -11,10 +11,12 @@ export function HiringFromUs() {
           <div className="relative overflow-hidden rounded-3xl border border-line/70 bg-gradient-to-br from-surface-2/70 to-surface shadow-card">
             <div className="grid items-center gap-10 p-8 sm:p-12 lg:grid-cols-[1.1fr_0.9fr]">
               <div>
-                <p className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.22em] text-primary">
-                  <Building2 className="size-4" aria-hidden />
-                  For Organizations
-                </p>
+                <Eyebrow>
+                  <span className="inline-flex items-center gap-2">
+                    <Building2 className="size-4" aria-hidden />
+                    For Organizations
+                  </span>
+                </Eyebrow>
                 <h2 className="mt-4 text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
                   Looking for Skilled Professionals?
                 </h2>

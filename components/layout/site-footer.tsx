@@ -78,7 +78,7 @@ function FooterColumn({
   return (
     <Reveal delay={delay}>
       <nav aria-label={title}>
-        <h3 className="text-xs font-bold uppercase tracking-[0.18em] text-brand-soft">{title}</h3>
+        <h3 className="text-sm font-semibold text-brand-soft">{title}</h3>
         <ul className="mt-5 space-y-3">
           {links.map((link) => (
             <li key={link.href}>
@@ -104,7 +104,7 @@ function FooterContact({ settings, delay }: { settings: PublicSiteSettings | nul
   return (
     <Reveal delay={delay}>
       <div>
-        <h3 className="text-xs font-bold uppercase tracking-[0.18em] text-brand-soft">Contact Us</h3>
+        <h3 className="text-sm font-semibold text-brand-soft">Contact Us</h3>
         <ul className="mt-5 space-y-4 text-sm">
           {address ? (
             <li className="flex items-start gap-3 text-white/65">

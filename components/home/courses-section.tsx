@@ -1,6 +1,6 @@
 import { EmptyState } from '@/components/ui/states';
 import { Reveal } from '@/components/motion/reveal';
-import { Container, Section } from '@/components/ui/section';
+import { Container, Eyebrow, Section } from '@/components/ui/section';
 import { CourseGrid } from '@/components/courses/course-grid';
 import { HowToApplyButton } from '@/components/courses/how-to-apply-button';
 import { getPublicCourses, type CourseCardData } from '@/lib/courses';
@@ -31,10 +31,7 @@ export async function CoursesSection() {
       <Container>
         <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <Reveal className="max-w-2xl">
-            <p className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-primary">
-              <span className="h-px w-8 bg-primary/60" aria-hidden />
-              Our Courses
-            </p>
+            <Eyebrow>Our Courses</Eyebrow>
             <h2 className="mt-4 text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
               Explore Our Professional Courses
             </h2>

@@ -44,5 +44,6 @@ export const FOOTER_NAV: NavItem[] = [
 
 export const LEGAL_NAV: NavItem[] = [
   { label: 'Privacy Policy', href: '/privacy-policy' },
-  { label: 'Terms & Conditions', href: '/terms' },
+  { label: 'Refund & Returns Policy', href: '/refund-and-returns' },
+  { label: 'Terms & Conditions', href: '/terms-and-conditions' },
 ];

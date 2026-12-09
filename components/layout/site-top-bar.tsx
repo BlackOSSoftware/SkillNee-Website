@@ -55,10 +55,10 @@ export function SiteTopBar({ settings }: { settings: PublicSiteSettings | null }
 
   const items: ContactItem[] = [];
   if (contact?.phone) {
-    items.push({ key: 'phone', icon: Phone, label: contact.phone, href: telHref(contact.phone), tone: 'text-sky-300' });
+    items.push({ key: 'phone', icon: Phone, label: contact.phone, href: telHref(contact.phone), tone: 'text-[#a9c8f5]' });
   }
   if (contact?.alternatePhone) {
-    items.push({ key: 'alternate-phone', icon: Phone, label: contact.alternatePhone, href: telHref(contact.alternatePhone), tone: 'text-sky-300' });
+    items.push({ key: 'alternate-phone', icon: Phone, label: contact.alternatePhone, href: telHref(contact.alternatePhone), tone: 'text-[#a9c8f5]' });
   }
   if (contact?.email) {
     items.push({ key: 'email', icon: Mail, label: contact.email, href: `mailto:${contact.email}`, tone: 'text-amber-300' });
@@ -79,8 +79,8 @@ export function SiteTopBar({ settings }: { settings: PublicSiteSettings | null }
   }
 
   return (
-    <div className="border-b border-white/5 bg-navy text-white/80">
-      <Container className="flex flex-col gap-2 py-2 text-xs sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+    <div className="hidden border-b border-white/5 bg-navy text-white/80 md:block">
+      <Container className="flex items-center justify-between gap-4 py-2 text-xs">
         {items.length > 0 ? (
           <ul className="flex flex-wrap items-center gap-x-4 gap-y-1">
             {items.map((item) => {
@@ -96,7 +96,7 @@ export function SiteTopBar({ settings }: { settings: PublicSiteSettings | null }
                   {item.href ? (
                     <a
                       href={item.href}
-                      className="inline-flex min-w-0 items-center gap-1.5 rounded transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300/60"
+                      className="inline-flex min-w-0 items-center gap-1.5 rounded transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#a9c8f5]/60"
                     >
                       {content}
                     </a>
@@ -124,7 +124,7 @@ export function SiteTopBar({ settings }: { settings: PublicSiteSettings | null }
                     aria-label={SOCIAL_LABELS[key]}
                     className={cn(
                       'inline-flex size-8 items-center justify-center rounded-lg text-white/70 transition-colors',
-                      'hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300/60'
+                      'hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#a9c8f5]/60'
                     )}
                   >
                     <Icon size={16} color={SOCIAL_COLORS[key]} aria-hidden />

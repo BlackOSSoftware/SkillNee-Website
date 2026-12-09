@@ -35,7 +35,7 @@ export function RecruitmentContact() {
           {CONTACTS.map((contact, i) => (
             <Reveal key={contact.email} delay={0.07 * i}>
               <Card className="h-full p-6">
-                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-ink-subtle">
+                <p className="text-sm font-medium text-ink-subtle">
                   {contact.role}
                 </p>
                 <p className="mt-2 text-sm font-medium text-ink">{contact.name}</p>

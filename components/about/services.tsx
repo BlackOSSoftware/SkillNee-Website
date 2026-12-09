@@ -38,7 +38,7 @@ export function ServicesOverview() {
                   </div>
                   <p className="mt-4 text-sm leading-6 text-ink-muted">{service.description}</p>
                   <div className="mt-5">
-                    <p className="text-xs font-bold uppercase tracking-wider text-ink-subtle">
+                    <p className="text-sm font-medium text-ink-subtle">
                       {service.highlightLabel}
                     </p>
                     <ul className="mt-3 grid gap-2 sm:grid-cols-2">

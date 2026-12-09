@@ -1,4 +1,5 @@
-import { ArrowRight, Clock, Layers, Star } from 'lucide-react';
+import { Clock, Layers, Star } from 'lucide-react';
+import Link from 'next/link';
 import { Badge } from '@/components/ui/badge';
 import { ButtonLink } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
@@ -46,8 +47,13 @@ export function ApiCourseCard({ course, className }: { course: CourseCardData; c
   const reviews = course.rating?.approvedReviewCount ?? course.rating?.totalApprovedReviews ?? 0;
 
   return (
-    <Card className={cn('group flex h-full flex-col overflow-hidden transition-shadow hover:shadow-pop', className)}>
-      <div className="relative aspect-video overflow-hidden bg-linear-to-br from-sky-500/15 via-violet-500/15 to-teal-500/15">
+    <Card className={cn('group relative flex h-full flex-col overflow-hidden transition-shadow hover:shadow-pop', className)}>
+      <Link
+        href={`/courses/${course.slug}`}
+        aria-label={`View ${course.title}`}
+        className="absolute inset-0 z-[1] rounded-xl"
+      />
+      <div className="relative aspect-video overflow-hidden bg-linear-to-br from-[#8db9f0]/25 via-[#e9e8f8] to-[#f5b69e]/30">
         {image ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img src={image} alt={course.title} className="absolute inset-0 h-full w-full object-cover transition-transform duration-300 group-hover:scale-105" loading="lazy" />
@@ -84,12 +90,24 @@ export function ApiCourseCard({ course, className }: { course: CourseCardData; c
           ) : null}
         </div>
 
-        <div className="mt-5 flex items-center justify-between gap-3 pt-1">
+        <div className="mt-5 flex flex-wrap items-center justify-between gap-3 pt-1">
           <span className="text-sm font-semibold text-ink">{formatPrice(course)}</span>
-          <ButtonLink href={`/courses/${course.slug}`} variant="secondary" size="sm">
-            {course.actionLabel || 'View details'}
-            <ArrowRight className="size-4" aria-hidden />
-          </ButtonLink>
+          <div className="relative z-10 flex flex-wrap items-center gap-2">
+            {course.courseType === 'PRE_RECORDED' ? (
+              <ButtonLink href={`/courses/${course.slug}`} variant="secondary" size="sm">
+                Buy Now
+              </ButtonLink>
+            ) : null}
+            {course.courseType === 'FREE' ? (
+              <ButtonLink href={`/courses/${course.slug}`} variant="primary" size="sm">
+                Enroll Now
+              </ButtonLink>
+            ) : (
+              <ButtonLink href={`/form/?courseId=${encodeURIComponent(course.id)}`} variant="primary" size="sm">
+                {course.actionLabel === 'Buy Now' ? 'Apply Now' : course.actionLabel || 'Apply Now'}
+              </ButtonLink>
+            )}
+          </div>
         </div>
       </div>
     </Card>

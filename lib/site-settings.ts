@@ -1,5 +1,14 @@
 import { env } from './env';
 
+export interface OfficeAddress {
+  name?: string;
+  address?: string;
+  city?: string;
+  state?: string;
+  country?: string;
+  postalCode?: string;
+}
+
 export interface SiteContact {
   companyName?: string;
   email?: string;
@@ -14,6 +23,7 @@ export interface SiteContact {
   gstin?: string;
   isoCertification?: string;
   businessHours?: string;
+  secondOffice?: OfficeAddress;
 }
 
 export interface SocialLinks {

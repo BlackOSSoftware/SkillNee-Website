@@ -2,7 +2,7 @@ import { ArrowRight } from 'lucide-react';
 import Image from 'next/image';
 import { Reveal } from '@/components/motion/reveal';
 import { ButtonLink } from '@/components/ui/button';
-import { Container, Section } from '@/components/ui/section';
+import { Container, Eyebrow, Section } from '@/components/ui/section';
 
 const ABOUT_IMAGE = '/about/training.webp';
 
@@ -11,10 +11,7 @@ export function AboutSection() {
     <Section className="bg-canvas">
       <Container className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
         <Reveal>
-          <p className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-primary">
-            <span className="h-px w-8 bg-primary/60" aria-hidden />
-            About Us
-          </p>
+          <Eyebrow>About Us</Eyebrow>
           <h2 className="mt-4 text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
             Why Skillbee Solution
           </h2>

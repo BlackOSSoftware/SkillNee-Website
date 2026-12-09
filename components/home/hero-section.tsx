@@ -27,7 +27,7 @@ export function HeroSection() {
   const reduceMotion = useReducedMotion();
 
   return (
-    <section className="relative flex min-h-[92vh] items-center overflow-hidden bg-[#061a33] text-white">
+    <section className="relative flex min-h-[92vh] items-center overflow-hidden bg-[#0d1226] text-white">
       <Image
         src={HERO_IMAGE}
         alt=""
@@ -37,15 +37,15 @@ export function HeroSection() {
         className="object-cover object-center"
       />
       <div
-        className="absolute inset-0 bg-gradient-to-r from-[#04101f]/95 via-[#0a2a52]/78 to-[#0a2a52]/35"
+        className="absolute inset-0 bg-gradient-to-r from-[#090d1d]/95 via-[#1a2140]/78 to-[#1a2140]/35"
         aria-hidden
       />
       <div
-        className="absolute inset-0 bg-gradient-to-t from-[#04101f]/80 via-transparent to-[#04101f]/25"
+        className="absolute inset-0 bg-gradient-to-t from-[#090d1d]/80 via-transparent to-[#090d1d]/25"
         aria-hidden
       />
       <div
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(55%_90%_at_75%_30%,rgb(56_189_248/0.14),transparent_65%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(55%_90%_at_75%_30%,rgb(141_185_240/0.16),transparent_65%)]"
         aria-hidden
       />
 
@@ -58,9 +58,8 @@ export function HeroSection() {
         >
           <motion.p
             variants={item}
-            className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.22em] text-sky-300"
+            className="text-sm font-semibold text-[#a9c8f5]"
           >
-            <span className="h-px w-8 bg-sky-400/70" aria-hidden />
             SkillBee: Global Solution
           </motion.p>
 
@@ -76,7 +75,7 @@ export function HeroSection() {
             className="mt-5 text-4xl font-bold leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl"
           >
             Offering Effective &amp; Engaging{' '}
-            <span className="bg-linear-to-r from-sky-300 to-cyan-200 bg-clip-text text-transparent">
+            <span className="bg-linear-to-r from-[#a9c8f5] to-[#f5b69e] bg-clip-text text-transparent">
               Remote Learning
             </span>{' '}
             Solutions
