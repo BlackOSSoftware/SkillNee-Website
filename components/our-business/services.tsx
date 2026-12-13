@@ -30,8 +30,8 @@ const SERVICES: Service[] = [
       'Certification according to the applicable program and its requirements',
     ],
     cta: { label: 'Explore Courses', href: '/courses' },
-    visual: '/our-business/service-training.svg',
-    visualAlt: 'Abstract illustration of online training and certification',
+    visual: '/our-business/service-training.jpg',
+    visualAlt: 'Professional online training and certification session',
   },
   {
     icon: Briefcase,
@@ -46,8 +46,8 @@ const SERVICES: Service[] = [
       'Quality and compliance-related project support',
     ],
     cta: { label: 'Discuss Your Requirements', href: '/contact' },
-    visual: '/our-business/service-consultancy.svg',
-    visualAlt: 'Abstract illustration of industry consultancy and advisory',
+    visual: '/our-business/service-consultancy.jpg',
+    visualAlt: 'Industry consultancy and advisory professionals in a meeting',
   },
   {
     icon: Award,
@@ -62,8 +62,8 @@ const SERVICES: Service[] = [
       'Professional opportunity connections',
     ],
     cta: { label: 'Connect With Us', href: '/contact' },
-    visual: '/our-business/service-placement.svg',
-    visualAlt: 'Abstract illustration of career guidance and job placement support',
+    visual: '/our-business/service-placement.jpg',
+    visualAlt: 'Career guidance and professional job placement support',
   },
 ];
 
@@ -80,7 +80,7 @@ export function Services() {
           />
         </Reveal>
 
-        <div className="mt-12 grid gap-6 lg:grid-cols-3">
+        <div className="mt-8 grid gap-6 lg:grid-cols-3">
           {SERVICES.map((service, i) => (
             <Reveal key={service.title} delay={0.08 * i}>
               <Card className="group flex h-full flex-col overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:shadow-pop">

@@ -194,14 +194,14 @@ export function SiteFooter({
 
       <Container className="relative">
         {/* Brand + columns */}
-        <div className="grid gap-12 py-14 sm:grid-cols-2 lg:grid-cols-[1.3fr_0.9fr_1fr_1.1fr] lg:gap-10 lg:py-16">
+        <div className="grid gap-12 py-12 sm:grid-cols-2 lg:grid-cols-[1.3fr_0.9fr_1fr_1.1fr] lg:gap-10 lg:py-14">
           <Reveal>
             <div className="max-w-sm">
               <Link href="/" className="inline-flex items-center gap-3 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-soft/60" aria-label="SkillBee home">
                 <BrandMark size={44} />
                 <span className="leading-tight">
                   <span className="block text-xl font-bold tracking-tight text-white">SkillBee</span>
-                  <span className="block text-xs font-medium text-white/50">Learning platform</span>
+                  <span className="block text-xs font-medium text-white/60">Learning platform</span>
                 </span>
               </Link>
               <p className="mt-5 text-sm leading-6 text-white/60">
@@ -242,7 +242,7 @@ export function SiteFooter({
         </Reveal>
 
         {/* Bottom bar */}
-        <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-white/10 py-6 text-xs text-white/45 sm:flex-row">
+        <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-white/10 py-6 text-xs text-white/60 sm:flex-row">
           <p>
             © {year} SkillBee. All Rights Reserved | Powered by IndiFuture Technologies
           </p>

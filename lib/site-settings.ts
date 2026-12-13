@@ -48,15 +48,27 @@ interface ApiEnvelope<T> {
 
 /** GET /site-settings — public contact/social projection (cached 5 min server-side). */
 export async function getPublicSiteSettings(): Promise<PublicSiteSettings | null> {
-  try {
-    const res = await fetch(`${env.apiBaseUrl}/site-settings`, {
-      next: { revalidate: 300 },
+  const load = (noStore: boolean) =>
+    fetch(`${env.apiBaseUrl}/site-settings`, {
+      ...(noStore ? { cache: 'no-store' as const } : { next: { revalidate: 300 } }),
       headers: { Accept: 'application/json' },
     });
+  try {
+    let res = await load(false);
+    // Backend may still be starting on first load — retry once uncached so a
+    // transient failure isn't pinned in the 5-minute cache.
+    if (!res.ok) res = await load(true);
     if (!res.ok) return null;
     const json = (await res.json()) as ApiEnvelope<PublicSiteSettings>;
     return json.data ?? null;
   } catch {
-    return null;
+    try {
+      const res = await load(true);
+      if (!res.ok) return null;
+      const json = (await res.json()) as ApiEnvelope<PublicSiteSettings>;
+      return json.data ?? null;
+    } catch {
+      return null;
+    }
   }
 }

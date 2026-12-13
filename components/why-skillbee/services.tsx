@@ -40,10 +40,10 @@ export function Services() {
             description="From classroom to consultancy — one partner for skills, guidance and opportunity."
           />
         </Reveal>
-        <div className="mt-12 grid gap-6 lg:grid-cols-3">
+        <div className="mt-8 grid gap-6 lg:grid-cols-3">
           {SERVICES.map((service, i) => (
             <Reveal key={service.title} delay={0.08 * i}>
-              <Card className="group flex h-full flex-col p-7 transition-all duration-300 hover:-translate-y-1 hover:shadow-pop">
+              <Card className="group flex h-full flex-col p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-pop">
                 <span className="flex size-12 items-center justify-center rounded-xl bg-primary/10 text-primary transition-transform duration-300 group-hover:scale-110">
                   <service.icon className="size-6" aria-hidden />
                 </span>

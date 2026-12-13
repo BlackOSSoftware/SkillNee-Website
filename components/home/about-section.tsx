@@ -9,7 +9,7 @@ const ABOUT_IMAGE = '/about/training.webp';
 export function AboutSection() {
   return (
     <Section className="bg-canvas">
-      <Container className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+      <Container className="grid items-center gap-10 lg:grid-cols-2 lg:gap-12">
         <Reveal>
           <Eyebrow>About Us</Eyebrow>
           <h2 className="mt-4 text-3xl font-semibold tracking-tight text-ink sm:text-4xl">

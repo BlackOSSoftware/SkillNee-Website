@@ -80,14 +80,14 @@ export default async function ServicesPage({ searchParams }: { searchParams: Sea
           />
         </div>
         <div className="pointer-events-none absolute -top-32 right-0 h-96 w-96 rounded-full bg-brand/20 blur-3xl" aria-hidden />
-        <Container className="relative grid items-center gap-12 py-20 sm:py-24 lg:grid-cols-[1.1fr_0.9fr] lg:py-28">
+        <Container className="relative grid items-center gap-12 py-10 sm:py-12 lg:grid-cols-[1.1fr_0.9fr] lg:py-14">
           <Reveal>
             <Eyebrow tone="brand">What we do</Eyebrow>
-            <h1 className="mt-5 text-4xl font-semibold leading-[1.08] tracking-tight text-balance sm:text-5xl lg:text-6xl">
+            <h1 className="mt-5 text-4xl font-bold leading-[1.08] tracking-tight text-balance sm:text-5xl lg:text-6xl">
               {heroHeading}
             </h1>
-            <p className="mt-7 max-w-xl text-base leading-8 text-white/70 sm:text-lg">{heroDescription}</p>
-            <div className="mt-9 flex flex-wrap gap-3">
+            <p className="mt-6 max-w-xl text-base leading-8 text-white/70 sm:text-lg">{heroDescription}</p>
+            <div className="mt-7 flex flex-wrap gap-3">
               <ButtonLink href="#services-directory" size="lg">
                 Explore services
                 <ArrowRight className="size-4" aria-hidden />
@@ -102,8 +102,8 @@ export default async function ServicesPage({ searchParams }: { searchParams: Sea
               <div className="overflow-hidden rounded-2xl border border-white/10 shadow-pop">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src="/our-business/hero-visual.svg"
-                  alt="SkillBee services"
+                  src="/services/hero-visual.jpg"
+                  alt="SkillBee professional training and consultancy team"
                   className="h-64 w-full object-cover sm:h-80 lg:h-96"
                   loading="eager"
                 />

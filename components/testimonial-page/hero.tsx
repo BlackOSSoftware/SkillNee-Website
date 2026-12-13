@@ -8,7 +8,7 @@ export function TestimonialHero() {
       <div className="pointer-events-none absolute -top-32 right-0 h-96 w-96 rounded-full bg-brand/20 blur-3xl" aria-hidden />
       <div className="pointer-events-none absolute -bottom-40 -left-24 h-96 w-96 rounded-full bg-accent/20 blur-3xl" aria-hidden />
 
-      <Container className="relative py-16 sm:py-20 lg:py-24">
+      <Container className="relative py-10 sm:py-12 lg:py-14">
         <Reveal>
           <nav aria-label="Breadcrumb" className="text-xs text-white/50">
             <a href="/" className="transition-colors hover:text-white">Home</a>
@@ -16,7 +16,7 @@ export function TestimonialHero() {
             <span className="text-white/80">Testimonial</span>
           </nav>
           <Eyebrow tone="brand" className="mt-6">Student &amp; Customer Experiences</Eyebrow>
-          <h1 className="mt-5 max-w-3xl text-4xl font-semibold leading-[1.1] tracking-tight sm:text-5xl">
+          <h1 className="mt-5 max-w-3xl text-4xl font-bold leading-[1.1] tracking-tight sm:text-5xl">
             Real Experiences. Genuine Feedback. Meaningful Learning.
           </h1>
           <p className="mt-6 max-w-2xl text-base leading-7 text-white/70 sm:text-lg sm:leading-8">

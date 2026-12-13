@@ -34,8 +34,8 @@ export function CompanyStory() {
             <div className="overflow-hidden rounded-3xl border border-line/70 shadow-card">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/our-business/intro-visual.svg"
-                alt="Abstract illustration of SkillBee's learner-first approach"
+                src="/company/story-visual.jpg"
+                alt="SkillBee's learner-first consulting approach in action"
                 width={800}
                 height={600}
                 className="h-full w-full object-cover"

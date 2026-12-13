@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Inter } from 'next/font/google';
+import { Plus_Jakarta_Sans } from 'next/font/google';
 import type { ReactNode } from 'react';
 import { AnnouncementBar } from '@/components/layout/announcement-bar';
 import { SiteFooter } from '@/components/layout/site-footer';
@@ -11,10 +11,10 @@ import { getNavbarServices } from '@/lib/services';
 import { getPublicSiteSettings } from '@/lib/site-settings';
 import './globals.css';
 
-const inter = Inter({
-  variable: '--font-inter',
+const plusJakartaSans = Plus_Jakarta_Sans({
+  variable: '--font-plus-jakarta',
   subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
+  weight: ['400', '500', '600', '700', '800'],
 });
 
 export const metadata: Metadata = {
@@ -36,7 +36,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
     getNavbarServices(),
   ]);
   return (
-    <html lang="en" className={`${inter.variable} h-full antialiased`}>
+    <html lang="en" className={`${plusJakartaSans.variable} h-full scroll-smooth antialiased`}>
       <body className="flex min-h-full flex-col bg-canvas font-sans text-ink">
         <SiteTopBar settings={siteSettings} />
         <AnnouncementBar key={announcements.map((item) => item.id).join('|')} announcements={announcements} />

@@ -45,10 +45,10 @@ export function CompanyPillars() {
             description="Each area of SkillBee Solution is built to support the others — so learners gain skills, businesses gain expertise and careers move forward."
           />
         </Reveal>
-        <div className="mt-12 grid gap-6 md:grid-cols-3">
+        <div className="mt-8 grid gap-6 md:grid-cols-3">
           {PILLARS.map((pillar, i) => (
             <Reveal key={pillar.title} delay={i * 0.1}>
-              <article className="flex h-full flex-col rounded-3xl border border-line/70 bg-white p-7 shadow-card transition-shadow duration-300 hover:shadow-pop">
+              <article className="flex h-full flex-col rounded-3xl border border-line/70 bg-white p-6 shadow-card transition-shadow duration-300 hover:shadow-pop">
                 <span className="flex size-12 items-center justify-center rounded-2xl bg-brand/10 text-brand">
                   <pillar.icon className="size-6" aria-hidden />
                 </span>

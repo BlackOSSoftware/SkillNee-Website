@@ -75,7 +75,7 @@ export function Difference() {
             description="Six principles that shape every training program, consultancy engagement and career conversation."
           />
         </Reveal>
-        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {DIFFERENCE.map((item, i) => (
             <Reveal key={item.title} delay={0.06 * i}>
               <Card className="group h-full p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-pop">
@@ -104,7 +104,7 @@ export function CoreValues() {
             title="The Principles Behind Everything We Do."
           />
         </Reveal>
-        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {VALUES.map((value, i) => (
             <Reveal key={value.title} delay={0.05 * i}>
               <Card className="h-full p-5 transition-all duration-300 hover:-translate-y-1 hover:border-primary/30 hover:shadow-pop">

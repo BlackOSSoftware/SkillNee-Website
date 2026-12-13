@@ -121,7 +121,7 @@ export function FeedBrowser({ initial }: { initial: TestimonialsFeed | null }) {
         {summary ? <SummaryBar summary={summary} /> : null}
 
         {/* Filters */}
-        <div className="mt-10 flex flex-wrap items-center gap-2" role="tablist" aria-label="Review source filter">
+        <div className="mt-8 flex flex-wrap items-center gap-2" role="tablist" aria-label="Review source filter">
           {FILTERS.map((f) => (
             <button
               key={f.value}
@@ -143,7 +143,7 @@ export function FeedBrowser({ initial }: { initial: TestimonialsFeed | null }) {
 
         {/* States */}
         {error ? (
-          <div className="mt-10 flex flex-col items-center gap-4 rounded-2xl border border-dashed border-line bg-surface-2/40 px-6 py-14 text-center">
+          <div className="mt-8 flex flex-col items-center gap-4 rounded-2xl border border-dashed border-line bg-surface-2/40 px-6 py-14 text-center">
             <p className="text-sm text-ink-muted">{error}</p>
             <Button variant="secondary" onClick={retry}>
               <RefreshCw className="size-4" aria-hidden />
@@ -151,13 +151,13 @@ export function FeedBrowser({ initial }: { initial: TestimonialsFeed | null }) {
             </Button>
           </div>
         ) : loading && reviews.length === 0 ? (
-          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3" aria-busy="true" aria-label="Loading reviews">
+          <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3" aria-busy="true" aria-label="Loading reviews">
             {Array.from({ length: 6 }).map((_, i) => (
               <ReviewCardSkeleton key={i} />
             ))}
           </div>
         ) : reviews.length === 0 ? (
-          <div className="mt-10 rounded-2xl border border-dashed border-line bg-surface-2/40 px-6 py-14 text-center">
+          <div className="mt-8 rounded-2xl border border-dashed border-line bg-surface-2/40 px-6 py-14 text-center">
             <p className="text-sm text-ink-muted">
               {filter === 'google'
                 ? 'No Google reviews are available yet.'
@@ -168,7 +168,7 @@ export function FeedBrowser({ initial }: { initial: TestimonialsFeed | null }) {
           </div>
         ) : (
           <>
-            <motion.div layout className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            <motion.div layout className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               <AnimatePresence mode="popLayout">
                 {reviews.map((review, i) => (
                   <ReviewCardAnimated key={`${review.source}-${review.id}`} review={review} index={i % 6} />
@@ -177,7 +177,7 @@ export function FeedBrowser({ initial }: { initial: TestimonialsFeed | null }) {
             </motion.div>
 
             {hasMore ? (
-              <div className="mt-10 flex justify-center">
+              <div className="mt-8 flex justify-center">
                 <Button variant="secondary" size="lg" onClick={loadMore} disabled={loadingMore}>
                   {loadingMore ? (
                     <Loader2 className="size-4 animate-spin" aria-hidden />

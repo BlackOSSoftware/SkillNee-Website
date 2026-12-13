@@ -33,18 +33,19 @@ export function TestimonialCard({ testimonial, className }: { testimonial: Testi
       ) : null}
 
       {testimonial.comment ? (
-        <p className="mt-2 flex-1 text-sm leading-6 text-ink-muted">&ldquo;{testimonial.comment}&rdquo;</p>
+        <p className="mt-2 flex-1 text-sm leading-6 text-ink">&ldquo;{testimonial.comment}&rdquo;</p>
       ) : (
-        <p className="mt-2 flex-1 text-sm leading-6 text-ink-muted">Rated this course {testimonial.rating} out of 5.</p>
+        <p className="mt-2 flex-1 text-sm leading-6 text-ink">Rated this course {testimonial.rating} out of 5.</p>
       )}
 
       {testimonial.course ? (
         <Link
           href={`/courses/${testimonial.course.slug}`}
-          className="mt-4 inline-flex w-fit items-center gap-1.5 rounded-full bg-primary/5 px-3 py-1 text-xs font-medium text-primary transition-colors hover:bg-primary/10"
+          className="mt-4 inline-flex w-fit max-w-full items-center gap-1.5 rounded-lg border border-primary/25 bg-primary/10 px-3 py-1.5 text-sm transition-colors hover:border-primary/40 hover:bg-primary/15"
         >
-          <BookOpen className="size-3.5" aria-hidden />
-          Course: {testimonial.course.title}
+          <BookOpen className="size-4 shrink-0 text-primary-strong" aria-hidden />
+          <span className="font-medium text-ink-muted">Course:</span>
+          <span className="truncate font-bold text-ink">{testimonial.course.title}</span>
         </Link>
       ) : null}
 

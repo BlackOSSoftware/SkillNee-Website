@@ -23,7 +23,7 @@ export function BenefitsSection() {
           title="Learning benefits"
           description="Placeholder benefit cards are used to preview the homepage section layout."
         />
-        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {benefits.map((benefit) => (
             <Card key={benefit.title} className="p-5 transition-shadow hover:shadow-pop">
               <IconTile icon={benefit.icon} tone={benefit.tone} size="md" />

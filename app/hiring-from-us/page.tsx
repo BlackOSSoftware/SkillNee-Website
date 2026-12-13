@@ -53,7 +53,7 @@ export default function HiringFromUsPage() {
             />
           </Reveal>
 
-          <div className="mt-12 grid gap-5 sm:grid-cols-3">
+          <div className="mt-8 grid gap-5 sm:grid-cols-3">
             {POINTS.map((point, i) => (
               <Reveal key={point.title} delay={0.07 * i}>
                 <Card className="h-full p-6">
@@ -65,8 +65,8 @@ export default function HiringFromUsPage() {
             ))}
           </div>
 
-          <Reveal delay={0.2} className="mt-12">
-            <Card className="flex flex-col items-start justify-between gap-6 p-8 sm:flex-row sm:items-center">
+          <Reveal delay={0.2} className="mt-8">
+            <Card className="flex flex-col items-start justify-between gap-6 p-6 sm:flex-row sm:items-center">
               <div>
                 <h2 className="text-xl font-semibold tracking-tight text-ink">
                   Share Your Hiring Requirements

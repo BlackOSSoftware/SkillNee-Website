@@ -31,8 +31,8 @@ export function OurPurpose() {
               <div className="overflow-hidden rounded-3xl border border-line/70 shadow-card">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src="/why-skillbee/purpose-visual.svg"
-                  alt="Abstract illustration of purpose, direction and meaningful impact"
+                  src="/why-skillbee/purpose-visual.jpg"
+                  alt="A professional planning meaningful career impact and direction"
                   width={1200}
                   height={800}
                   className="h-full w-full object-cover"

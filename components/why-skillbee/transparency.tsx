@@ -29,8 +29,8 @@ export function Transparency() {
             <div className="overflow-hidden rounded-3xl border border-white/10 shadow-pop">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/why-skillbee/transparency-visual.svg"
-                alt="Abstract illustration of trust, transparency and collaboration"
+                src="/why-skillbee/transparency-visual.jpg"
+                alt="Professionals building trust through transparent collaboration"
                 width={1200}
                 height={800}
                 className="h-full w-full object-cover"

@@ -13,7 +13,7 @@ export function StudentPlacementSection() {
           </h2>
         </Reveal>
 
-        <Reveal delay={0.15} className="mt-10">
+        <Reveal delay={0.15} className="mt-8">
           <CompanyLogoMarquee companies={PLACEMENT_COMPANIES} />
         </Reveal>
       </Container>

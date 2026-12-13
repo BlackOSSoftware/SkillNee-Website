@@ -2,19 +2,20 @@ import Link from 'next/link';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { Reveal } from '@/components/motion/reveal';
 import { mediaUrl } from '@/lib/media';
+import { serviceHeroImage } from '@/lib/service-images';
 import type { PublicServiceCard } from '@/lib/services';
 import { ServiceIcon } from './service-icon';
 
 /** Large editorial split row for featured services — alternating image/content. */
 export function ServiceFeaturedRow({ service, index = 0 }: { service: PublicServiceCard; index?: number }) {
-  const image = mediaUrl(service.heroImage);
+  const image = mediaUrl(serviceHeroImage(service.heroImage, service.slug));
   const flip = index % 2 === 1;
 
   return (
     <Reveal>
       <Link
         href={`/services/${service.slug}`}
-        className="group grid items-center gap-8 border-t border-line py-12 transition-colors first:border-t-0 hover:bg-surface-2/40 lg:grid-cols-2 lg:gap-16 lg:py-16"
+        className="group grid items-center gap-8 border-t border-line py-10 transition-colors first:border-t-0 hover:bg-surface-2/40 lg:grid-cols-2 lg:gap-12 lg:py-12"
       >
         <div className={`relative ${flip ? 'lg:order-2' : ''}`}>
           {image ? (

@@ -53,10 +53,10 @@ export function Industries() {
             description="Focused learning and consultancy across the industries that power modern healthcare and technology."
           />
         </Reveal>
-        <div className="mt-12 grid gap-6 sm:grid-cols-2">
+        <div className="mt-8 grid gap-6 sm:grid-cols-2">
           {INDUSTRIES.map((industry, i) => (
             <Reveal key={industry.name} delay={0.07 * i}>
-              <Card className="group relative h-full overflow-hidden p-7 transition-all duration-300 hover:-translate-y-1 hover:shadow-pop">
+              <Card className="group relative h-full overflow-hidden p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-pop">
                 <div className={`pointer-events-none absolute -right-10 -top-10 h-36 w-36 rounded-full bg-gradient-to-br ${industry.accent} blur-2xl opacity-60 transition-opacity duration-300 group-hover:opacity-100`} aria-hidden />
                 <div className="relative">
                   <span className={`inline-flex size-14 items-center justify-center rounded-2xl bg-gradient-to-br ${industry.accent}`}>

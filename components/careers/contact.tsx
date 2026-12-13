@@ -31,7 +31,7 @@ export function RecruitmentContact() {
           />
         </Reveal>
 
-        <div className="mx-auto mt-12 grid max-w-4xl gap-5 sm:grid-cols-2">
+        <div className="mx-auto mt-8 grid max-w-4xl gap-5 sm:grid-cols-2">
           {CONTACTS.map((contact, i) => (
             <Reveal key={contact.email} delay={0.07 * i}>
               <Card className="h-full p-6">

@@ -16,7 +16,7 @@ export function CompanyNumbers() {
             SkillBee Solution.
           </p>
         </Reveal>
-        <Reveal delay={0.15} className="mt-12">
+        <Reveal delay={0.15} className="mt-8">
           <CompanyStats />
         </Reveal>
       </Container>

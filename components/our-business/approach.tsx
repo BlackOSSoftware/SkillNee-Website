@@ -38,7 +38,7 @@ export function Approach() {
           />
         </Reveal>
 
-        <div className="relative mt-14">
+        <div className="relative mt-8">
           {/* connector line — desktop */}
           <div className="absolute left-0 right-0 top-7 hidden border-t-2 border-dashed border-primary/25 lg:block" aria-hidden />
 

@@ -29,7 +29,7 @@ export function InstructorsSection() {
             Meet instructors
           </ButtonLink>
         </div>
-        <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {instructors.map((instructor) => (
             <InstructorCard key={instructor.name} {...instructor} />
           ))}
@@ -49,7 +49,7 @@ export function TestimonialsSection() {
           title="Learner stories"
           description="Placeholder testimonial cards preview the homepage layout."
         />
-        <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {testimonials.map((testimonial) => (
             <TestimonialCard key={testimonial.name} {...testimonial} />
           ))}

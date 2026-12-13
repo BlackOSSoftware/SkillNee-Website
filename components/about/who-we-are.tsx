@@ -88,7 +88,7 @@ export function OurAim() {
         <div className="grid items-center gap-10 lg:grid-cols-[0.9fr_1.1fr]">
           <Reveal>
             <div className="relative">
-              <div className="rounded-3xl bg-navy p-8 text-white sm:p-10">
+              <div className="rounded-3xl bg-navy p-6 text-white sm:p-8">
                 <Target className="size-10 text-brand-soft" aria-hidden />
                 <p className="mt-5 text-2xl font-semibold leading-snug sm:text-3xl">
                   Connecting the Right Candidates with the Right Companies.

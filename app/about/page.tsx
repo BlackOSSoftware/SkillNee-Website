@@ -43,7 +43,7 @@ export default async function AboutPage() {
               The principles that guide our relationships, decisions and commitment to quality.
             </p>
           </Reveal>
-          <Reveal delay={0.12} className="mt-12">
+          <Reveal delay={0.12} className="mt-8">
             <CoreValues />
           </Reveal>
         </Container>

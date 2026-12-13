@@ -49,16 +49,30 @@ function extractList(payload: unknown): RawAnnouncement[] {
 }
 
 export async function getPublicAnnouncements(): Promise<Announcement[]> {
-  try {
-    const response = await fetch(`${env.apiBaseUrl}/public/announcements`, {
-      next: { revalidate: 300 },
+  const load = (noStore: boolean) =>
+    fetch(`${env.apiBaseUrl}/public/announcements`, {
+      ...(noStore ? { cache: 'no-store' as const } : { next: { revalidate: 300 } }),
     });
-    if (!response.ok) return [];
+  const parse = async (response: Response): Promise<Announcement[]> => {
     const payload: unknown = await response.json();
     return extractList(payload)
       .map((raw, index) => normalizeAnnouncement(raw, index))
       .filter((item): item is Announcement => item !== null);
+  };
+  try {
+    let response = await load(false);
+    // Backend may still be starting on first load — retry once uncached so a
+    // transient failure isn't pinned in the 5-minute cache.
+    if (!response.ok) response = await load(true);
+    if (!response.ok) return [];
+    return await parse(response);
   } catch {
-    return [];
+    try {
+      const response = await load(true);
+      if (!response.ok) return [];
+      return await parse(response);
+    } catch {
+      return [];
+    }
   }
 }

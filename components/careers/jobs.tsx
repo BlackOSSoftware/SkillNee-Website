@@ -34,8 +34,8 @@ const JOBS: Job[] = [
     department: 'Training & Education',
     summary:
       'We are looking for an Assistant Lecturer with a strong understanding of Clinical Research and Clinical Trial practices. The ideal candidate should have relevant academic knowledge and practical exposure to clinical activities, along with the ability to explain complex industry concepts in a structured and engaging manner.',
-    visual: '/careers/job-clinical.svg',
-    visualAlt: 'Abstract illustration of clinical research training and laboratory concepts',
+    visual: '/careers/job-clinical.jpg',
+    visualAlt: 'Clinical research and laboratory training environment',
     knowledge: [
       'Introduction to the Clinical Research Industry and fundamentals of Clinical Trials.',
       'Good Clinical Practice and Clinical Trial Guidelines: ICH-GCP E6 (R2), Indian GCP and Schedule Y.',
@@ -69,8 +69,8 @@ const JOBS: Job[] = [
     department: 'Human Resources & Recruitment',
     summary:
       'We are seeking a motivated Junior HR professional with an understanding of recruitment processes and candidate coordination. The role involves supporting recruitment activities, identifying suitable candidates and assisting candidates throughout the recruitment process.',
-    visual: '/careers/job-hr.svg',
-    visualAlt: 'Abstract illustration of HR recruitment and candidate coordination',
+    visual: '/careers/job-hr.jpg',
+    visualAlt: 'HR recruitment and candidate coordination in a professional office',
     qualifications: ['MBA', 'M.Sc.', 'B.Pharm', 'Graduation in any stream'],
     responsibilities: [
       'Support candidate recruitment activities.',
@@ -194,7 +194,7 @@ export function OpenPositions() {
           />
         </Reveal>
 
-        <div className="mx-auto mt-12 max-w-4xl space-y-5">
+        <div className="mx-auto mt-8 max-w-4xl space-y-5">
           {JOBS.map((job, i) => {
             const isOpen = openId === job.id;
             return (

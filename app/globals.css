@@ -15,10 +15,11 @@
   --field: #ffffff;
   --field-border: #d4d0e6;
   --field-border-hover: #b6b0d4;
-  --ink: #1f2340;
-  --ink-muted: #4c5170;
-  --ink-subtle: #6e7392;
+  --ink: #111827;
+  --ink-muted: #374151;
+  --ink-subtle: #475569;
   --primary: #8db9f0;
+  --primary-strong: #2563eb;
   --primary-hover: #6f9cdc;
   --primary-fg: #16233f;
   --brand: #8db9f0;
@@ -46,10 +47,11 @@
   --field: #12152a;
   --field-border: #333b5e;
   --field-border-hover: #4a548a;
-  --ink: #eef0fa;
-  --ink-muted: #b9bee0;
-  --ink-subtle: #8e94b8;
+  --ink: #f1f5f9;
+  --ink-muted: #cbd5e1;
+  --ink-subtle: #94a3b8;
   --primary: #8db9f0;
+  --primary-strong: #93c5fd;
   --primary-hover: #a9c8f5;
   --primary-fg: #16233f;
   --brand: #8db9f0;
@@ -67,7 +69,7 @@
 }
 
 @theme inline {
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
 
   --color-canvas: var(--canvas);
   --color-surface: var(--surface);
@@ -80,6 +82,7 @@
   --color-ink-muted: var(--ink-muted);
   --color-ink-subtle: var(--ink-subtle);
   --color-primary: var(--primary);
+  --color-primary-strong: var(--primary-strong);
   --color-primary-hover: var(--primary-hover);
   --color-primary-fg: var(--primary-fg);
   --color-brand: var(--brand);
@@ -144,13 +147,41 @@ body {
 }
 
 h1,
-h2,
+h2 {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+/* Re-assert bold weight at higher specificity so utility classes like
+   font-semibold on section headings don't soften them. */
+h1[class],
+h2[class] {
+  font-weight: 700;
+}
+
 h3 {
   font-weight: 600;
+  letter-spacing: -0.01em;
 }
 
 ::selection {
   background: color-mix(in srgb, var(--primary) 22%, transparent);
+}
+
+/* Brand-blue text must stay readable on light surfaces.
+   The soft powder blue (--primary) is kept for backgrounds, borders and
+   decorative fills, but brand-blue text is rendered in the deeper
+   --primary-strong so eyebrows, links, highlights and labels never look
+   washed out. This covers the solid utility plus its hover/focus/group-hover
+   variants. Opacity modifiers (text-primary/NN) and text-primary-fg /
+   text-primary-hover remain untouched. */
+@layer utilities {
+  .text-primary,
+  .hover\:text-primary:hover,
+  .focus\:text-primary:focus,
+  .group:hover .group-hover\:text-primary {
+    color: var(--primary-strong) !important;
+  }
 }
 
 @keyframes announcement-in {

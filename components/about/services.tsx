@@ -24,12 +24,12 @@ export function ServicesOverview() {
           </p>
         </Reveal>
 
-        <div className="mt-12 grid gap-6 lg:grid-cols-2">
+        <div className="mt-8 grid gap-6 lg:grid-cols-2">
           {ABOUT_SERVICES.map((service, i) => {
             const Icon = ICONS[service.icon];
             return (
               <Reveal key={service.title} delay={(i % 2) * 0.1} className="h-full">
-                <Card className="flex h-full flex-col p-7 transition-all duration-300 hover:-translate-y-1 hover:shadow-pop">
+                <Card className="flex h-full flex-col p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-pop">
                   <div className="flex items-center gap-4">
                     <span className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
                       <Icon className="size-6" aria-hidden />

@@ -2,7 +2,7 @@ import type { HTMLAttributes, ReactNode } from 'react';
 import { cn } from '@/lib/cn';
 
 export function Section({ className, ...rest }: HTMLAttributes<HTMLElement>) {
-  return <section className={cn('py-16 sm:py-20 lg:py-24', className)} {...rest} />;
+  return <section className={cn('py-10 sm:py-12 lg:py-14', className)} {...rest} />;
 }
 
 export function Container({ className, ...rest }: HTMLAttributes<HTMLDivElement>) {
@@ -48,7 +48,7 @@ export function SectionHeading({ eyebrow, title, description, align = 'left', cl
   return (
     <div className={cn('max-w-3xl', centered && 'mx-auto text-center', className)}>
       {eyebrow ? <Eyebrow className={cn(centered && 'text-center')}>{eyebrow}</Eyebrow> : null}
-      <h2 className="mt-3 text-3xl font-semibold tracking-tight text-balance text-ink sm:text-4xl">{title}</h2>
+      <h2 className="mt-3 text-3xl font-bold tracking-tight text-balance text-ink sm:text-4xl">{title}</h2>
       {description ? <div className={cn('mt-4 text-base leading-7 text-ink-muted', centered && 'mx-auto max-w-2xl')}>{description}</div> : null}
     </div>
   );

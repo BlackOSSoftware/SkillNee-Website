@@ -25,9 +25,9 @@ export function MissionVision() {
           />
         </Reveal>
 
-        <div className="mt-12 grid gap-6 lg:grid-cols-2">
+        <div className="mt-8 grid gap-6 lg:grid-cols-2">
           <Reveal>
-            <Card className="flex h-full flex-col border-primary/20 bg-gradient-to-br from-primary/[0.04] to-transparent p-7">
+            <Card className="flex h-full flex-col border-primary/20 bg-gradient-to-br from-primary/[0.04] to-transparent p-6">
               <span className="flex size-12 items-center justify-center rounded-2xl bg-primary/10 text-primary">
                 <Target className="size-6" aria-hidden />
               </span>
@@ -54,7 +54,7 @@ export function MissionVision() {
           </Reveal>
 
           <Reveal delay={0.12}>
-            <Card className="flex h-full flex-col border-accent/25 bg-gradient-to-br from-accent/[0.05] to-transparent p-7">
+            <Card className="flex h-full flex-col border-accent/25 bg-gradient-to-br from-accent/[0.05] to-transparent p-6">
               <span className="flex size-12 items-center justify-center rounded-2xl bg-accent/10 text-accent">
                 <Eye className="size-6" aria-hidden />
               </span>

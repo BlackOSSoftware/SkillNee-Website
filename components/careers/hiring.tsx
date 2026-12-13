@@ -9,7 +9,7 @@ export function HiringFromUs() {
       <Container>
         <Reveal>
           <div className="relative overflow-hidden rounded-3xl border border-line/70 bg-gradient-to-br from-surface-2/70 to-surface shadow-card">
-            <div className="grid items-center gap-10 p-8 sm:p-12 lg:grid-cols-[1.1fr_0.9fr]">
+            <div className="grid items-center gap-10 p-6 sm:p-8 lg:grid-cols-[1.1fr_0.9fr]">
               <div>
                 <Eyebrow>
                   <span className="inline-flex items-center gap-2">
@@ -37,8 +37,8 @@ export function HiringFromUs() {
                 <div className="overflow-hidden rounded-2xl border border-line/70 shadow-card">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
-                    src="/careers/hiring-visual.svg"
-                    alt="Abstract illustration of organizations connecting with skilled professionals"
+                    src="/careers/hiring-visual.jpg"
+                    alt="Organizations connecting with skilled professionals"
                     width={800}
                     height={500}
                     loading="lazy"

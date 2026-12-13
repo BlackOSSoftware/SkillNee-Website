@@ -32,7 +32,7 @@ export function OurMission() {
           <h2 className="text-3xl font-semibold tracking-tight text-ink sm:text-4xl">Our Mission</h2>
         </Reveal>
 
-        <div className="mt-12 grid gap-6 md:grid-cols-3">
+        <div className="mt-8 grid gap-6 md:grid-cols-3">
           {missionAreas.map((area, i) => {
             const Icon = area.icon;
             return (

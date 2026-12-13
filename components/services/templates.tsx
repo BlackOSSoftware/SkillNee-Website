@@ -4,6 +4,7 @@ import { ButtonLink } from '@/components/ui/button';
 import { Reveal } from '@/components/motion/reveal';
 import { Container, Eyebrow, Section } from '@/components/ui/section';
 import { mediaUrl } from '@/lib/media';
+import { serviceHeroImage } from '@/lib/service-images';
 import type { PublicServiceCard, PublicServiceDetail } from '@/lib/services';
 import { ServiceSectionRenderer } from './section-renderer';
 import { ServiceIcon } from './service-icon';
@@ -15,6 +16,11 @@ function HeroImage({ src, alt, className }: { src: string; alt: string; classNam
     // eslint-disable-next-line @next/next/no-img-element
     <img src={url} alt={alt} className={className} loading="eager" />
   );
+}
+
+/** Resolve the effective hero image: CMS value first, local fallback second. */
+function heroImg(service: PublicServiceDetail): string {
+  return mediaUrl(serviceHeroImage(service.heroImage, service.slug));
 }
 
 function CtaButtons({
@@ -50,10 +56,10 @@ function CorporateHero({ service }: { service: PublicServiceDetail }) {
     <section className="relative overflow-hidden bg-navy text-white">
       <div className="pointer-events-none absolute -top-32 right-0 h-96 w-96 rounded-full bg-brand/20 blur-3xl" aria-hidden />
       <div className="pointer-events-none absolute -bottom-40 -left-24 h-96 w-96 rounded-full bg-accent/20 blur-3xl" aria-hidden />
-      <Container className="relative grid items-center gap-12 py-16 sm:py-20 lg:grid-cols-[1.05fr_0.95fr] lg:py-24">
+      <Container className="relative grid items-center gap-12 py-10 sm:py-12 lg:grid-cols-[1.05fr_0.95fr] lg:py-14">
         <Reveal>
           {service.heroSubtitle ? <Eyebrow tone="brand">{service.heroSubtitle}</Eyebrow> : null}
-          <h1 className="mt-5 text-4xl font-semibold leading-[1.1] tracking-tight text-balance sm:text-5xl">{service.title}</h1>
+          <h1 className="mt-5 text-4xl font-bold leading-[1.1] tracking-tight text-balance sm:text-5xl">{service.title}</h1>
           {service.heroDescription ? (
             <p className="mt-6 max-w-xl whitespace-pre-line text-base leading-7 text-white/70 sm:text-lg sm:leading-8">
               {service.heroDescription}
@@ -67,9 +73,9 @@ function CorporateHero({ service }: { service: PublicServiceDetail }) {
           <div className="relative">
             <div className="overflow-hidden rounded-3xl border border-white/10 shadow-pop">
               <HeroImage
-                src={service.heroImage}
+                src={heroImg(service)}
                 alt={service.heroImageAlt || service.title}
-                className="h-full min-h-64 w-full object-cover"
+                className="h-64 w-full object-cover sm:h-80 lg:h-96"
               />
             </div>
             {service.category ? (
@@ -92,10 +98,10 @@ function HealthcareHero({ service }: { service: PublicServiceDetail }) {
         <div className="absolute inset-0" style={{ backgroundImage: 'radial-gradient(circle at 1px 1px, rgb(141 185 240 / 0.14) 1px, transparent 0)', backgroundSize: '28px 28px' }} />
       </div>
       <div className="pointer-events-none absolute -top-24 right-10 h-72 w-72 rounded-full bg-[#8db9f0]/10 blur-3xl" aria-hidden />
-      <Container className="relative grid items-center gap-12 py-16 sm:py-20 lg:grid-cols-[1.05fr_0.95fr] lg:py-24">
+      <Container className="relative grid items-center gap-12 py-10 sm:py-12 lg:grid-cols-[1.05fr_0.95fr] lg:py-14">
         <Reveal>
           {service.heroSubtitle ? <Eyebrow tone="primary">{service.heroSubtitle}</Eyebrow> : null}
-          <h1 className="mt-6 text-4xl font-semibold leading-[1.08] tracking-tight text-balance text-ink sm:text-5xl">{service.title}</h1>
+          <h1 className="mt-6 text-4xl font-bold leading-[1.08] tracking-tight text-balance text-ink sm:text-5xl">{service.title}</h1>
           {service.heroDescription ? (
             <p className="mt-6 max-w-xl whitespace-pre-line text-base leading-7 text-ink-muted sm:text-lg">
               {service.heroDescription}
@@ -107,11 +113,11 @@ function HealthcareHero({ service }: { service: PublicServiceDetail }) {
             <CtaButtons primary={service.primaryCTA} secondary={service.secondaryCTA} onDark={false} />
           </div>
         </Reveal>
-        {service.heroImage ? (
+        {heroImg(service) ? (
           <Reveal delay={0.15}>
             <div className="relative">
               <div className="overflow-hidden rounded-2xl border border-line/70 shadow-card">
-                <HeroImage src={service.heroImage} alt={service.heroImageAlt || service.title} className="h-64 w-full object-cover sm:h-80 lg:h-96" />
+                <HeroImage src={heroImg(service)} alt={service.heroImageAlt || service.title} className="h-64 w-full object-cover sm:h-80 lg:h-96" />
               </div>
               {service.category ? (
                 <div className="absolute -bottom-4 left-6 rounded-lg border border-line/70 bg-white px-4 py-2.5 shadow-card">
@@ -129,11 +135,11 @@ function HealthcareHero({ service }: { service: PublicServiceDetail }) {
 function ConsultingHero({ service }: { service: PublicServiceDetail }) {
   return (
     <section className="border-b border-line bg-white">
-      <Container className="py-16 sm:py-20 lg:py-24">
+      <Container className="py-10 sm:py-12 lg:py-14">
         <div className="grid items-end gap-10 lg:grid-cols-[1.2fr_0.8fr]">
           <Reveal>
             {service.heroSubtitle ? <Eyebrow>{service.heroSubtitle}</Eyebrow> : null}
-            <h1 className="mt-4 text-4xl font-semibold leading-[1.05] tracking-tight text-balance text-ink sm:text-5xl lg:text-6xl">
+            <h1 className="mt-4 text-4xl font-bold leading-[1.05] tracking-tight text-balance text-ink sm:text-5xl lg:text-6xl">
               {service.title}
             </h1>
             {service.heroDescription ? (
@@ -150,9 +156,9 @@ function ConsultingHero({ service }: { service: PublicServiceDetail }) {
               {service.category ? (
                 <p className="text-sm font-medium text-ink-subtle">{service.category.name}</p>
               ) : null}
-              {service.heroImage ? (
+              {heroImg(service) ? (
                 <div className="mt-4 overflow-hidden rounded-2xl border border-line/70 shadow-card">
-                  <HeroImage src={service.heroImage} alt={service.heroImageAlt || service.title} className="h-48 w-full object-cover" />
+                  <HeroImage src={heroImg(service)} alt={service.heroImageAlt || service.title} className="h-48 w-full object-cover" />
                 </div>
               ) : null}
             </div>
@@ -166,10 +172,10 @@ function ConsultingHero({ service }: { service: PublicServiceDetail }) {
 function MinimalHero({ service }: { service: PublicServiceDetail }) {
   return (
     <section className="bg-white">
-      <Container className="py-20 sm:py-28 lg:py-32">
+      <Container className="py-10 sm:py-12 lg:py-14">
         <Reveal className="mx-auto max-w-3xl text-center">
           {service.heroSubtitle ? <Eyebrow className="text-center">{service.heroSubtitle}</Eyebrow> : null}
-          <h1 className="mt-6 text-4xl font-semibold leading-[1.05] tracking-tight text-balance text-ink sm:text-6xl">{service.title}</h1>
+          <h1 className="mt-6 text-4xl font-bold leading-[1.05] tracking-tight text-balance text-ink sm:text-6xl">{service.title}</h1>
           {service.heroDescription ? (
             <p className="mx-auto mt-8 max-w-2xl whitespace-pre-line text-base leading-8 text-ink-muted sm:text-lg">
               {service.heroDescription}
@@ -179,10 +185,10 @@ function MinimalHero({ service }: { service: PublicServiceDetail }) {
           ) : null}
           <CtaButtons primary={service.primaryCTA} secondary={service.secondaryCTA} onDark={false} />
         </Reveal>
-        {service.heroImage ? (
+        {heroImg(service) ? (
           <Reveal delay={0.15} className="mx-auto mt-16 max-w-4xl">
             <HeroImage
-              src={service.heroImage}
+              src={heroImg(service)}
               alt={service.heroImageAlt || service.title}
               className="h-72 w-full rounded-3xl object-cover sm:h-96"
             />
@@ -198,10 +204,10 @@ function ProcessHero({ service }: { service: PublicServiceDetail }) {
   return (
     <section className="relative overflow-hidden bg-navy text-white">
       <div className="pointer-events-none absolute -top-32 right-0 h-96 w-96 rounded-full bg-brand/20 blur-3xl" aria-hidden />
-      <Container className="relative grid items-center gap-12 py-16 sm:py-20 lg:grid-cols-[1fr_0.9fr] lg:py-24">
+      <Container className="relative grid items-center gap-12 py-10 sm:py-12 lg:grid-cols-[1fr_0.9fr] lg:py-14">
         <Reveal>
           {service.heroSubtitle ? <Eyebrow tone="brand">{service.heroSubtitle}</Eyebrow> : null}
-          <h1 className="mt-5 text-4xl font-semibold leading-[1.1] tracking-tight text-balance sm:text-5xl">{service.title}</h1>
+          <h1 className="mt-5 text-4xl font-bold leading-[1.1] tracking-tight text-balance sm:text-5xl">{service.title}</h1>
           {service.heroDescription ? (
             <p className="mt-6 max-w-xl whitespace-pre-line text-base leading-7 text-white/70 sm:text-lg">
               {service.heroDescription}
@@ -226,9 +232,9 @@ function ProcessHero({ service }: { service: PublicServiceDetail }) {
                 </li>
               ))}
             </ol>
-          ) : service.heroImage ? (
+          ) : heroImg(service) ? (
             <div className="overflow-hidden rounded-3xl border border-white/10 shadow-pop">
-              <HeroImage src={service.heroImage} alt={service.heroImageAlt || service.title} className="h-72 w-full object-cover" />
+              <HeroImage src={heroImg(service)} alt={service.heroImageAlt || service.title} className="h-72 w-full object-cover" />
             </div>
           ) : null}
         </Reveal>
@@ -260,9 +266,9 @@ function RelatedServices({ related }: { related: PublicServiceCard[] }) {
                 href={`/services/${r.slug}`}
                 className="group flex h-full flex-col overflow-hidden rounded-2xl border border-line/70 bg-white shadow-card transition-shadow hover:shadow-pop"
               >
-                {r.heroImage ? (
+                {mediaUrl(serviceHeroImage(r.heroImage, r.slug)) ? (
                   // eslint-disable-next-line @next/next/no-img-element
-                  <img src={mediaUrl(r.heroImage)} alt={r.heroImageAlt || r.title} className="aspect-video w-full object-cover" loading="lazy" />
+                  <img src={mediaUrl(serviceHeroImage(r.heroImage, r.slug))} alt={r.heroImageAlt || r.title} className="aspect-video w-full object-cover" loading="lazy" />
                 ) : (
                   <div className="flex aspect-video items-center justify-center bg-surface-2">
                     <ServiceIcon name="briefcase" className="size-8 text-ink-subtle" />
@@ -347,7 +353,7 @@ export function ServiceTemplateRenderer({
     <>
       {hero}
       {sections.map((section) => (
-        <ServiceSectionRenderer key={section._id ?? `${section.type}-${section.order}`} section={section} />
+        <ServiceSectionRenderer key={section._id ?? `${section.type}-${section.order}`} section={section} serviceSlug={service.slug} />
       ))}
       <RelatedServices related={related} />
       <FinalCta service={service} />

@@ -45,7 +45,7 @@ export async function CoursesSection() {
           </Reveal>
         </div>
 
-        <div className="mt-10">
+        <div className="mt-8">
           {courses.length ? (
             <CourseGrid courses={courses} />
           ) : (

@@ -22,7 +22,7 @@ export function PageHeader({ title, description, breadcrumbs, actions, className
 
   return (
     <section className={cn('border-b border-line bg-surface', className)}>
-      <Container className="py-10 sm:py-14">
+      <Container className="py-8 sm:py-10">
         <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1.5 text-sm text-ink-subtle">
           {items.map((item, index) => {
             const isLast = index === items.length - 1;
@@ -44,7 +44,7 @@ export function PageHeader({ title, description, breadcrumbs, actions, className
                     {content}
                   </span>
                 )}
-                {!isLast ? <ChevronRight className="size-4 text-ink-subtle/70" aria-hidden /> : null}
+                {!isLast ? <ChevronRight className="size-4 text-ink-subtle" aria-hidden /> : null}
               </span>
             );
           })}
@@ -52,7 +52,7 @@ export function PageHeader({ title, description, breadcrumbs, actions, className
 
         <div className="mt-5 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div className="max-w-3xl">
-            <h1 className="text-3xl font-semibold tracking-tight text-balance text-ink sm:text-4xl">{title}</h1>
+            <h1 className="text-3xl font-bold tracking-tight text-balance text-ink sm:text-4xl">{title}</h1>
             {description ? <p className="mt-3 text-base leading-7 text-ink-muted">{description}</p> : null}
           </div>
           {actions ? <div className="flex shrink-0 flex-wrap items-center gap-2">{actions}</div> : null}

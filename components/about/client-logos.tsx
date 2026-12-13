@@ -19,7 +19,7 @@ export function ClientLogos() {
         </Reveal>
 
         <Reveal delay={0.12}>
-          <ul className="mt-12 flex flex-wrap items-center justify-center gap-x-10 gap-y-8 sm:gap-x-14">
+          <ul className="mt-8 flex flex-wrap items-center justify-center gap-x-10 gap-y-8 sm:gap-x-14">
             {ABOUT_CLIENTS.map((client) => (
               <li
                 key={client.name}

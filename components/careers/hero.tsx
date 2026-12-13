@@ -9,11 +9,11 @@ export function CareersHero() {
       <div className="pointer-events-none absolute -top-32 right-0 h-96 w-96 rounded-full bg-brand/20 blur-3xl" aria-hidden />
       <div className="pointer-events-none absolute -bottom-40 -left-24 h-96 w-96 rounded-full bg-accent/20 blur-3xl" aria-hidden />
 
-      <Container className="relative grid items-center gap-12 py-16 sm:py-20 lg:grid-cols-[1.05fr_0.95fr] lg:py-24">
+      <Container className="relative grid items-center gap-12 py-10 sm:py-12 lg:grid-cols-[1.05fr_0.95fr] lg:py-14">
         <div>
           <Reveal>
             <Eyebrow tone="brand">Careers at SkillBee</Eyebrow>
-            <h1 className="mt-5 text-4xl font-semibold leading-[1.1] tracking-tight sm:text-5xl">
+            <h1 className="mt-5 text-4xl font-bold leading-[1.1] tracking-tight sm:text-5xl">
               Build Your Career. Share Your Expertise. Make an Impact.
             </h1>
             <p className="mt-6 max-w-xl text-base leading-7 text-white/70 sm:text-lg sm:leading-8">
@@ -43,8 +43,8 @@ export function CareersHero() {
             <div className="overflow-hidden rounded-3xl border border-white/10 shadow-pop">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/careers/hero-visual.svg"
-                alt="Abstract illustration of a professional team growing together at SkillBee"
+                src="/careers/hero-visual.jpg"
+                alt="A growing professional team at SkillBee"
                 width={1200}
                 height={800}
                 className="h-full w-full object-cover"

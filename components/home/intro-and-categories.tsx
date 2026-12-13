@@ -55,7 +55,7 @@ export function CategoriesSection() {
           title="Browse learning categories"
           description="Placeholder category cards are used to preview the public website layout."
         />
-        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {categories.map((category) => (
             <Card key={category.title} className="group p-5 transition-shadow hover:shadow-pop">
               <div className="flex items-start gap-4">

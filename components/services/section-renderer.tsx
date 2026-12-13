@@ -3,6 +3,8 @@ import { ArrowRight, Check } from 'lucide-react';
 import { ButtonLink } from '@/components/ui/button';
 import { Reveal } from '@/components/motion/reveal';
 import { Container, Eyebrow, Section } from '@/components/ui/section';
+import { mediaUrl } from '@/lib/media';
+import { serviceSectionImage } from '@/lib/service-images';
 import type { PublicServiceSection } from '@/lib/services';
 import { itemDescription, itemTitle, ServiceIcon } from './service-icon';
 
@@ -48,20 +50,21 @@ function SectionShell({
             ) : null}
           </Reveal>
         ) : null}
-        <div className={!hideHeading && (section.heading || section.subtitle || section.description) ? 'mt-10' : ''}>{children}</div>
+        <div className={!hideHeading && (section.heading || section.subtitle || section.description) ? 'mt-8' : ''}>{children}</div>
       </Container>
     </Section>
   );
 }
 
-function TextImage({ section }: { section: PublicServiceSection }) {
+function TextImage({ section, serviceSlug }: { section: PublicServiceSection; serviceSlug?: string }) {
   const imageFirst = section.imagePosition === 'left';
-  const image = section.image ? (
+  const imageSrc = mediaUrl(serviceSectionImage(section.image, serviceSlug ?? ''));
+  const image = imageSrc ? (
     // eslint-disable-next-line @next/next/no-img-element
     <img
-      src={section.image}
+      src={imageSrc}
       alt={section.imageAlt || section.heading || 'Service section image'}
-      className="h-full w-full rounded-3xl border border-line/60 object-cover shadow-card"
+      className="aspect-[4/3] w-full rounded-3xl border border-line/60 object-cover shadow-card"
       loading="lazy"
     />
   ) : null;
@@ -214,7 +217,7 @@ function Columns({ section, dark }: { section: PublicServiceSection; dark: boole
 
 function Checklist({ section, dark }: { section: PublicServiceSection; dark: boolean }) {
   return (
-    <div className={`rounded-3xl border p-7 sm:p-9 ${dark ? 'border-white/10 bg-white/5' : 'border-line/70 bg-surface shadow-card'}`}>
+    <div className={`rounded-3xl border p-6 sm:p-8 ${dark ? 'border-white/10 bg-white/5' : 'border-line/70 bg-surface shadow-card'}`}>
       <ul className="grid gap-3 sm:grid-cols-2">
         {section.items.map((item, i) => (
           <li key={i} className={`flex items-center gap-3 text-sm font-medium ${dark ? 'text-white/85' : 'text-ink'}`}>
@@ -233,7 +236,7 @@ function CtaBlock({ section, dark }: { section: PublicServiceSection; dark: bool
   const cta = section.cta;
   if (!cta?.text && !cta?.url) return null;
   return (
-    <div className={`rounded-3xl border p-8 text-center sm:p-12 ${dark ? 'border-white/10 bg-white/5' : 'border-line/70 bg-gradient-to-br from-primary/5 to-accent/5'}`}>
+    <div className={`rounded-3xl border p-6 text-center sm:p-8 ${dark ? 'border-white/10 bg-white/5' : 'border-line/70 bg-gradient-to-br from-primary/5 to-accent/5'}`}>
       {section.heading ? <h3 className={`text-2xl font-semibold ${dark ? 'text-white' : 'text-ink'}`}>{section.heading}</h3> : null}
       {section.description ? <p className={`mx-auto mt-3 max-w-xl text-sm leading-6 ${dark ? 'text-white/65' : 'text-ink-muted'}`}>{section.description}</p> : null}
       {cta?.text && cta?.url ? (
@@ -301,14 +304,14 @@ function CustomBlock({ section, dark }: { section: PublicServiceSection; dark: b
   );
 }
 
-export function ServiceSectionRenderer({ section }: { section: PublicServiceSection }) {
+export function ServiceSectionRenderer({ section, serviceSlug }: { section: PublicServiceSection; serviceSlug?: string }) {
   if (section.visible === false) return null;
   const dark = section.background === 'navy';
 
   let body: React.ReactNode = null;
   switch (section.type) {
     case 'text-image':
-      body = <TextImage section={section} />;
+      body = <TextImage section={section} serviceSlug={serviceSlug} />;
       break;
     case 'features':
       body = <FeaturesGrid section={section} dark={dark} />;

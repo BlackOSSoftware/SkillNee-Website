@@ -47,8 +47,8 @@ export function OurStory() {
             <div className="overflow-hidden rounded-3xl border border-line/70 shadow-card">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/why-skillbee/story-visual.svg"
-                alt="Abstract illustration of learners, mentors and training connected in a network"
+                src="/why-skillbee/story-visual.jpg"
+                alt="Students and mentors learning together in a training environment"
                 width={1200}
                 height={800}
                 className="h-full w-full object-cover"
@@ -65,7 +65,7 @@ export function OurStory() {
         </Reveal>
       </Container>
 
-      <Container className="mt-14">
+      <Container className="mt-8">
         <Reveal>
           <div className="grid gap-4 sm:grid-cols-3">
             {INFO_ITEMS.map((item) => (

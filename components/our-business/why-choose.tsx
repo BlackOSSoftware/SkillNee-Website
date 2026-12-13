@@ -38,7 +38,7 @@ export function WhyChoose() {
             title="A Practical Approach to Professional Growth."
           />
         </Reveal>
-        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {FEATURES.map((feature, i) => (
             <Reveal key={feature.title} delay={0.06 * i}>
               <Card className="group h-full p-6 text-center transition-all duration-300 hover:-translate-y-1 hover:border-primary/30 hover:shadow-pop">

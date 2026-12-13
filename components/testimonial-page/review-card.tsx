@@ -74,7 +74,7 @@ export function ReviewCard({ review }: { review: TestimonialReview }) {
       </div>
 
       {text ? (
-        <p className="mt-3 flex-1 text-sm leading-6 text-ink-muted">
+        <p className="mt-3 flex-1 text-sm leading-6 text-ink">
           &ldquo;{shown}&rdquo;
           {isLong ? (
             <button
@@ -88,7 +88,7 @@ export function ReviewCard({ review }: { review: TestimonialReview }) {
           ) : null}
         </p>
       ) : (
-        <p className="mt-3 flex-1 text-sm leading-6 text-ink-muted">
+        <p className="mt-3 flex-1 text-sm leading-6 text-ink">
           Rated {review.rating ?? '—'} out of 5.
         </p>
       )}

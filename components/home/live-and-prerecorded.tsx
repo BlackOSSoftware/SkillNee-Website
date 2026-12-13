@@ -54,7 +54,7 @@ export function LiveSessionsSection() {
             View all sessions
           </ButtonLink>
         </div>
-        <div className="mt-12 grid gap-5">
+        <div className="mt-8 grid gap-5">
           {liveSessions.map((session) => (
             <SessionCard key={session.title} {...session} />
           ))}
@@ -78,7 +78,7 @@ export function PrerecordedSection() {
             View prerecorded courses
           </ButtonLink>
         </div>
-        <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {prerecordedCourses.map((course) => (
             <CourseCard key={course.href} {...course} />
           ))}

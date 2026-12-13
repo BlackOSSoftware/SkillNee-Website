@@ -1,6 +1,6 @@
 'use client';
 
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { ArrowRight, ChevronDown, LogIn, Menu, X } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -8,7 +8,6 @@ import { useEffect, useState } from 'react';
 import { Logo } from '@/components/brand/logo';
 import { studentLoginUrl, studentRegisterUrl } from '@/lib/auth';
 import { ButtonLink } from '@/components/ui/button';
-import { Container } from '@/components/ui/section';
 import { cn } from '@/lib/cn';
 import type { CourseCategory } from '@/lib/courses';
 import type { NavbarService } from '@/lib/services';
@@ -29,6 +28,90 @@ function isActive(pathname: string, item: NavItem) {
   });
 }
 
+/* ---------- Animated nav link with liquid glass styling ---------- */
+function NavLink({
+  item,
+  active,
+  onNavigate,
+}: {
+  item: NavItem;
+  active: boolean;
+  onNavigate?: () => void;
+}) {
+  const reduceMotion = useReducedMotion();
+  return (
+    <Link
+      href={item.href}
+      onClick={onNavigate}
+      aria-current={active ? 'page' : undefined}
+      className={cn(
+        'group relative inline-flex items-center gap-1.5 rounded-xl px-4 py-2.5 text-sm font-semibold transition-all duration-300',
+        'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/35',
+        active
+          ? 'bg-white/40 text-ink shadow-[inset_0_1px_0_rgb(255_255_255/0.3)] backdrop-blur-sm'
+          : 'text-ink-muted hover:bg-white/30 hover:text-ink hover:backdrop-blur-sm'
+      )}
+    >
+      <span className="relative">
+        {item.label}
+        {/* Animated underline */}
+        <motion.span
+          className="absolute -bottom-0.5 left-0 h-0.5 w-full origin-left rounded-full bg-linear-to-r from-primary to-primary-strong"
+          initial={false}
+          animate={{
+            scaleX: active ? 1 : 0,
+            opacity: active ? 1 : 0,
+          }}
+          transition={{
+            duration: reduceMotion ? 0 : 0.3,
+            ease: EASE_OUT_EXPO,
+          }}
+        />
+        {/* Hover underline */}
+        {!active && (
+          <motion.span
+            className="absolute -bottom-0.5 left-0 h-0.5 w-full origin-left rounded-full bg-ink/20"
+            initial={{ scaleX: 0 }}
+            whileHover={{ scaleX: 1 }}
+            transition={{ duration: reduceMotion ? 0 : 0.25, ease: EASE_OUT_EXPO }}
+          />
+        )}
+      </span>
+      {item.children?.length ? (
+        <ChevronDown
+          className={cn(
+            'size-3.5 opacity-60 transition-transform duration-200',
+            active && 'rotate-180 opacity-100'
+          )}
+          aria-hidden
+        />
+      ) : null}
+    </Link>
+  );
+}
+
+/* ---------- Dropdown menu item — liquid glass ---------- */
+function DropdownItem({
+  child,
+  onNavigate,
+}: {
+  child: NavItem;
+  onNavigate?: () => void;
+}) {
+  return (
+    <Link
+      href={child.href}
+      onClick={onNavigate}
+      className="group/item relative block rounded-xl px-4 py-3 text-sm font-semibold text-ink-muted transition-all duration-200 hover:bg-white/50 hover:text-ink"
+    >
+      <span className="flex items-center justify-between">
+        {child.label}
+        <ArrowRight className="size-3.5 opacity-0 transition-all duration-200 group-hover/item:translate-x-0.5 group-hover/item:opacity-60" aria-hidden />
+      </span>
+    </Link>
+  );
+}
+
 export function SiteHeader({
   categories = [],
   services = [],
@@ -41,9 +124,21 @@ export function SiteHeader({
   const [open, setOpen] = useState(false);
   const [openMenu, setOpenMenu] = useState<string | null>(null);
   const [mobileSub, setMobileSub] = useState<string | null>(null);
+  const [scrolled, setScrolled] = useState(false);
 
-  // Close any hover dropdown after client-side navigation — the pointer is
-  // often still over the nav item, so pure CSS :hover would keep it open.
+  // Scroll detection for navbar behavior
+  const { scrollY } = useScroll();
+  const headerOpacity = useTransform(scrollY, [0, 100], [1, 0.95]);
+  const headerScale = useTransform(scrollY, [0, 100], [1, 0.98]);
+
+  useEffect(() => {
+    const handleScroll = () => setScrolled(window.scrollY > 20);
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  // Close any hover dropdown after client-side navigation
   useEffect(() => {
     setOpenMenu(null);
   }, [pathname]);
@@ -63,176 +158,312 @@ export function SiteHeader({
   });
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line/70 bg-white/85 shadow-[0_1px_0_rgb(38_40_66/0.05),0_8px_24px_-16px_rgb(38_40_66/0.22)] backdrop-blur-md">
-      <Container className="flex h-[72px] items-center justify-between gap-4">
-        <Link href="/" onClick={() => setOpen(false)} className="flex items-center rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/35" aria-label="SkillBee home">
-          <Logo variant="compact" height={36} priority />
-        </Link>
-
-        <nav className="hidden items-center gap-1 lg:flex" aria-label="Primary navigation">
-          {navItems.map((item) => {
-            const active = isActive(pathname, item);
-            const linkClass = cn(
-              'inline-flex items-center gap-1 rounded-lg px-3 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/35',
-              active ? 'bg-primary/10 text-primary' : 'text-ink hover:bg-surface-2'
-            );
-            if (item.children?.length) {
-              const menuOpen = openMenu === item.href;
-              return (
-                <div
-                  key={item.href}
-                  className="relative"
-                  onMouseEnter={() => setOpenMenu(item.href)}
-                  onMouseLeave={() => setOpenMenu((current) => (current === item.href ? null : current))}
-                >
-                  <Link href={item.href} aria-current={active ? 'page' : undefined} className={linkClass}>
-                    {item.label}
-                    <ChevronDown className={cn('size-3.5 opacity-70 transition-transform duration-200', menuOpen && 'rotate-180')} aria-hidden />
-                  </Link>
-                  <div
-                    className={cn(
-                      'absolute left-0 top-full z-50 translate-y-1 pt-2 transition duration-200 ease-out',
-                      menuOpen ? 'visible translate-y-0 opacity-100' : 'invisible opacity-0'
-                    )}
-                  >
-                    <div
-                      className={cn(
-                        'rounded-2xl border border-line/80 bg-white p-2 shadow-pop',
-                        item.href === '/services' ? 'max-h-80 w-72 overflow-y-auto' : 'w-56'
-                      )}
-                    >
-                      {item.children.map((child) => (
-                        <Link
-                          key={child.href}
-                          href={child.href}
-                          className="block rounded-xl px-3.5 py-2.5 text-[13px] font-medium text-ink-muted transition-all duration-200 hover:bg-primary/5 hover:text-primary"
-                        >
-                          {child.label}
-                        </Link>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              );
-            }
-            return (
-              <Link key={item.href} href={item.href} aria-current={active ? 'page' : undefined} className={linkClass}>
-                {item.label}
-              </Link>
-            );
-          })}
-        </nav>
-
-        <div className="hidden items-center gap-2 lg:flex">
-          <ButtonLink href={studentLoginUrl} variant="secondary" size="md">
-            <LogIn className="size-4" aria-hidden />
-            Log in
-          </ButtonLink>
-          <ButtonLink href={studentRegisterUrl} target="_blank" rel="noopener noreferrer" size="md">
-            Get started
-            <ArrowRight className="size-4" aria-hidden />
-          </ButtonLink>
+    <motion.header
+      className="sticky top-0 z-40"
+      style={{
+        opacity: headerOpacity,
+      }}
+    >
+      {/* Liquid Glass Navbar */}
+      <motion.div
+        initial={reduceMotion ? false : { opacity: 0, y: -12 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6, ease: EASE_OUT_EXPO }}
+        className={cn(
+          'relative transition-all duration-500',
+          scrolled
+            ? 'border-b border-white/20 bg-white/85 shadow-[0_8px_32px_-8px_rgb(15_23_42/0.12),0_2px_8px_-2px_rgb(15_23_42/0.08)] backdrop-blur-2xl'
+            : 'border-b border-white/10 bg-white/65 backdrop-blur-xl'
+        )}
+      >
+        {/* Glass surface highlights */}
+        <div className="pointer-events-none absolute inset-0">
+          {/* Top edge highlight */}
+          <div className="absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-white/60 to-transparent" />
+          {/* Subtle inner glow */}
+          <div className="absolute inset-0 bg-linear-to-b from-white/10 to-transparent" />
+          {/* Bottom edge shadow */}
+          <div className="absolute inset-x-0 bottom-0 h-px bg-linear-to-r from-transparent via-black/5 to-transparent" />
         </div>
 
-        <button
-          type="button"
-          className="flex size-10 items-center justify-center rounded-lg text-ink transition-colors hover:bg-surface-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/35 lg:hidden"
-          onClick={() => setOpen((value) => !value)}
-          aria-expanded={open}
-          aria-label={open ? 'Close menu' : 'Open menu'}
-        >
-          {open ? <X className="size-5" aria-hidden /> : <Menu className="size-5" aria-hidden />}
-        </button>
-      </Container>
+        <div className="relative mx-auto flex h-[72px] max-w-7xl items-center justify-between gap-6 px-4 sm:px-6 lg:px-8">
+          {/* Logo */}
+          <motion.div
+            initial={reduceMotion ? false : { opacity: 0, x: -16 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.5, delay: 0.05, ease: EASE_OUT_EXPO }}
+          >
+            <Link
+              href="/"
+              onClick={() => setOpen(false)}
+              className="group flex items-center rounded-xl px-3 py-2 transition-all duration-200 hover:bg-white/50"
+              aria-label="SkillBee home"
+            >
+              <Logo variant="compact" height={36} priority />
+            </Link>
+          </motion.div>
 
-      <AnimatePresence initial={false}>
-        {open ? (
+          {/* Desktop Navigation — centered */}
+          <motion.nav
+            initial={reduceMotion ? false : { opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.15, ease: EASE_OUT_EXPO }}
+            className="hidden items-center gap-1 lg:flex"
+            aria-label="Primary navigation"
+          >
+            {navItems.map((item) => {
+              const active = isActive(pathname, item);
+              const hasChildren = Boolean(item.children?.length);
+              const menuOpen = openMenu === item.href;
+
+              if (hasChildren) {
+                return (
+                  <div
+                    key={item.href}
+                    className="relative"
+                    onMouseEnter={() => setOpenMenu(item.href)}
+                    onMouseLeave={() => setOpenMenu((current) => (current === item.href ? null : current))}
+                  >
+                    <NavLink item={item} active={active} />
+                    {/* Dropdown */}
+                    <AnimatePresence>
+                      {menuOpen && (
+                        <motion.div
+                          initial={reduceMotion ? false : { opacity: 0, y: 8, scale: 0.96 }}
+                          animate={{ opacity: 1, y: 0, scale: 1 }}
+                          exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 8, scale: 0.96 }}
+                          transition={{ duration: 0.2, ease: EASE_OUT_EXPO }}
+                          className="absolute left-1/2 top-full z-50 -translate-x-1/2 pt-3"
+                        >
+                          <div
+                            className={cn(
+                              'rounded-2xl border border-white/20 bg-white/90 p-2 shadow-[0_16px_48px_-12px_rgb(15_23_42/0.2)] backdrop-blur-2xl',
+                              item.href === '/services' ? 'max-h-80 w-72 overflow-y-auto' : 'w-60'
+                            )}
+                          >
+                            {/* Glass highlight */}
+                            <div className="pointer-events-none absolute inset-0 rounded-2xl bg-linear-to-b from-white/30 to-transparent" />
+                            {item.children!.map((child) => (
+                              <DropdownItem key={child.href} child={child} />
+                            ))}
+                          </div>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </div>
+                );
+              }
+
+              return <NavLink key={item.href} item={item} active={active} />;
+            })}
+          </motion.nav>
+
+          {/* Desktop Actions */}
+          <motion.div
+            initial={reduceMotion ? false : { opacity: 0, x: 16 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.5, delay: 0.25, ease: EASE_OUT_EXPO }}
+            className="hidden items-center gap-3 lg:flex"
+          >
+            <Link
+              href={studentLoginUrl}
+              className="group relative inline-flex items-center gap-2 rounded-xl border border-white/30 bg-white/20 px-4 py-2.5 text-sm font-semibold text-ink-muted backdrop-blur-sm transition-all duration-300 hover:border-white/50 hover:bg-white/40 hover:text-ink"
+            >
+              <LogIn className="size-4 transition-transform duration-200 group-hover:-translate-x-0.5" aria-hidden />
+              Log in
+              <motion.span
+                className="absolute inset-x-4 -bottom-0.5 h-0.5 origin-left rounded-full bg-ink/20"
+                initial={{ scaleX: 0 }}
+                whileHover={{ scaleX: 1 }}
+                transition={{ duration: 0.25, ease: EASE_OUT_EXPO }}
+              />
+            </Link>
+            <ButtonLink
+              href={studentRegisterUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              size="md"
+              className="group relative overflow-hidden rounded-xl bg-primary shadow-[0_4px_16px_-4px_rgb(37_99_235/0.4)] transition-all duration-300 hover:shadow-[0_8px_24px_-6px_rgb(37_99_235/0.5)]"
+            >
+              <span className="relative z-10 flex items-center gap-2">
+                Get started
+                <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden />
+              </span>
+              {/* Glass highlight on button */}
+              <div className="pointer-events-none absolute inset-0 bg-linear-to-b from-white/20 to-transparent" />
+              <motion.span
+                className="absolute inset-0 bg-linear-to-r from-white/25 to-transparent"
+                initial={{ x: '-100%' }}
+                whileHover={{ x: '100%' }}
+                transition={{ duration: 0.4, ease: EASE_OUT_EXPO }}
+              />
+            </ButtonLink>
+          </motion.div>
+
+          {/* Mobile Menu Button */}
+          <motion.button
+            initial={reduceMotion ? false : { opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.3, delay: 0.35 }}
+            type="button"
+            className="flex size-10 items-center justify-center rounded-xl border border-white/30 bg-white/20 text-ink backdrop-blur-sm transition-all duration-200 hover:bg-white/40 hover:scale-105 active:scale-95 lg:hidden"
+            onClick={() => setOpen((value) => !value)}
+            aria-expanded={open}
+            aria-label={open ? 'Close menu' : 'Open menu'}
+          >
+            <AnimatePresence mode="wait">
+              {open ? (
+                <motion.div
+                  key="close"
+                  initial={reduceMotion ? false : { rotate: -90, opacity: 0 }}
+                  animate={{ rotate: 0, opacity: 1 }}
+                  exit={reduceMotion ? { opacity: 0 } : { rotate: 90, opacity: 0 }}
+                  transition={{ duration: 0.2 }}
+                >
+                  <X className="size-5" aria-hidden />
+                </motion.div>
+              ) : (
+                <motion.div
+                  key="menu"
+                  initial={reduceMotion ? false : { rotate: 90, opacity: 0 }}
+                  animate={{ rotate: 0, opacity: 1 }}
+                  exit={reduceMotion ? { opacity: 0 } : { rotate: -90, opacity: 0 }}
+                  transition={{ duration: 0.2 }}
+                >
+                  <Menu className="size-5" aria-hidden />
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </motion.button>
+        </div>
+      </motion.div>
+
+      {/* Mobile Menu — Liquid Glass */}
+      <AnimatePresence>
+        {open && (
           <motion.div
             key="mobile-menu"
             initial={reduceMotion ? false : { opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={reduceMotion ? { opacity: 0 } : { opacity: 0, height: 0 }}
             transition={{ duration: 0.3, ease: EASE_OUT_EXPO }}
-            className="overflow-hidden border-t border-line bg-white lg:hidden"
+            className="overflow-hidden border-b border-white/20 bg-white/85 backdrop-blur-2xl lg:hidden"
           >
-            <Container className="py-4">
-              <nav className="grid gap-1" aria-label="Mobile navigation">
-                {navItems.map((item) => {
-                  const active = isActive(pathname, item);
-                  const hasChildren = Boolean(item.children?.length);
-                  const subOpen = mobileSub === item.href;
-                  return (
-                    <div key={item.href}>
-                      <div className="flex items-center gap-1">
-                        <Link
-                          href={item.href}
-                          onClick={() => setOpen(false)}
-                          aria-current={active ? 'page' : undefined}
-                          className={cn(
-                            'block flex-1 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors',
-                            active ? 'bg-primary/10 text-primary' : 'text-ink hover:bg-surface-2'
+            <div className="mx-auto max-w-7xl px-4 py-4 sm:px-6 lg:px-8">
+              <motion.div
+                initial={reduceMotion ? false : { opacity: 0, y: -8 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.3, delay: 0.1 }}
+                className="relative rounded-2xl border border-white/20 bg-white/90 p-4 shadow-[0_16px_48px_-12px_rgb(15_23_42/0.2)] backdrop-blur-2xl"
+              >
+                {/* Glass highlight */}
+                <div className="pointer-events-none absolute inset-0 rounded-2xl bg-linear-to-b from-white/30 to-transparent" />
+                <nav className="relative grid gap-1" aria-label="Mobile navigation">
+                  {navItems.map((item, index) => {
+                    const active = isActive(pathname, item);
+                    const hasChildren = Boolean(item.children?.length);
+                    const subOpen = mobileSub === item.href;
+
+                    return (
+                      <motion.div
+                        key={item.href}
+                        initial={reduceMotion ? false : { opacity: 0, x: -16 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        transition={{ duration: 0.3, delay: index * 0.04 }}
+                      >
+                        <div className="flex items-center gap-1">
+                          <Link
+                            href={item.href}
+                            onClick={() => setOpen(false)}
+                            aria-current={active ? 'page' : undefined}
+                            className={cn(
+                              'block flex-1 rounded-xl px-4 py-3 text-sm font-semibold transition-all duration-200',
+                              active
+                                ? 'bg-primary/10 text-ink'
+                                : 'text-ink-muted hover:bg-white/50 hover:text-ink'
+                            )}
+                          >
+                            <span className="flex items-center justify-between">
+                              {item.label}
+                              {active && (
+                                <motion.span
+                                  layoutId="mobile-active-dot"
+                                  className="size-2 rounded-full bg-primary"
+                                />
+                              )}
+                            </span>
+                          </Link>
+                          {hasChildren && (
+                            <button
+                              type="button"
+                              onClick={() => setMobileSub(subOpen ? null : item.href)}
+                              aria-expanded={subOpen}
+                              aria-label={`${subOpen ? 'Collapse' : 'Expand'} ${item.label} submenu`}
+                              className="flex size-10 shrink-0 items-center justify-center rounded-xl text-ink-muted transition-colors hover:bg-white/50 hover:text-ink"
+                            >
+                              <ChevronDown
+                                className={cn('size-4 transition-transform duration-200', subOpen && 'rotate-180')}
+                                aria-hidden
+                              />
+                            </button>
                           )}
-                        >
-                          {item.label}
-                        </Link>
-                        {hasChildren ? (
-                          <button
-                            type="button"
-                            onClick={() => setMobileSub(subOpen ? null : item.href)}
-                            aria-expanded={subOpen}
-                            aria-label={`${subOpen ? 'Collapse' : 'Expand'} ${item.label} submenu`}
-                            className="flex size-9 shrink-0 items-center justify-center rounded-lg text-ink-muted transition-colors hover:bg-surface-2 hover:text-ink"
-                          >
-                            <ChevronDown
-                              className={cn('size-4 transition-transform duration-200', subOpen && 'rotate-180')}
-                              aria-hidden
-                            />
-                          </button>
-                        ) : null}
-                      </div>
-                      <AnimatePresence initial={false}>
-                        {hasChildren && subOpen ? (
-                          <motion.div
-                            key={`sub-${item.href}`}
-                            initial={reduceMotion ? false : { opacity: 0, height: 0 }}
-                            animate={{ opacity: 1, height: 'auto' }}
-                            exit={reduceMotion ? { opacity: 0 } : { opacity: 0, height: 0 }}
-                            transition={{ duration: 0.25, ease: EASE_OUT_EXPO }}
-                            className="overflow-hidden"
-                          >
-                            <div className="ml-3 mt-1 grid gap-1 border-l border-line pl-3">
-                              {item.children!.map((child) => (
-                                <Link
-                                  key={child.href}
-                                  href={child.href}
-                                  onClick={() => setOpen(false)}
-                                  className="rounded-lg px-3 py-2 text-sm font-medium text-ink-muted transition-colors hover:bg-surface-2 hover:text-ink"
-                                >
-                                  {child.label}
-                                </Link>
-                              ))}
-                            </div>
-                          </motion.div>
-                        ) : null}
-                      </AnimatePresence>
-                    </div>
-                  );
-                })}
-              </nav>
-              <div className="mt-4 grid gap-2 sm:grid-cols-2">
-                <ButtonLink href={studentLoginUrl} variant="secondary" size="md" className="w-full" onClick={() => setOpen(false)}>
-                  <LogIn className="size-4" aria-hidden />
-                  Log in
-                </ButtonLink>
-                <ButtonLink href={studentRegisterUrl} target="_blank" rel="noopener noreferrer" size="md" className="w-full" onClick={() => setOpen(false)}>
-                  Get started
-                  <ArrowRight className="size-4" aria-hidden />
-                </ButtonLink>
-              </div>
-            </Container>
+                        </div>
+                        <AnimatePresence>
+                          {hasChildren && subOpen && (
+                            <motion.div
+                              initial={reduceMotion ? false : { opacity: 0, height: 0 }}
+                              animate={{ opacity: 1, height: 'auto' }}
+                              exit={reduceMotion ? { opacity: 0 } : { opacity: 0, height: 0 }}
+                              transition={{ duration: 0.25, ease: EASE_OUT_EXPO }}
+                              className="overflow-hidden"
+                            >
+                              <div className="ml-4 mt-1 grid gap-1 border-l-2 border-primary/20 pl-4">
+                                {item.children!.map((child) => (
+                                  <Link
+                                    key={child.href}
+                                    href={child.href}
+                                    onClick={() => setOpen(false)}
+                                    className="rounded-lg px-3 py-2 text-sm font-semibold text-ink-muted transition-colors hover:bg-white/50 hover:text-ink"
+                                  >
+                                    {child.label}
+                                  </Link>
+                                ))}
+                              </div>
+                            </motion.div>
+                          )}
+                        </AnimatePresence>
+                      </motion.div>
+                    );
+                  })}
+                </nav>
+                <div className="relative mt-4 grid gap-2 border-t border-white/20 pt-4 sm:grid-cols-2">
+                  <ButtonLink
+                    href={studentLoginUrl}
+                    variant="secondary"
+                    size="md"
+                    className="w-full"
+                    onClick={() => setOpen(false)}
+                  >
+                    <LogIn className="size-4" aria-hidden />
+                    Log in
+                  </ButtonLink>
+                  <ButtonLink
+                    href={studentRegisterUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    size="md"
+                    className="w-full"
+                    onClick={() => setOpen(false)}
+                  >
+                    Get started
+                    <ArrowRight className="size-4" aria-hidden />
+                  </ButtonLink>
+                </div>
+              </motion.div>
+            </div>
           </motion.div>
-        ) : null}
+        )}
       </AnimatePresence>
-    </header>
+    </motion.header>
   );
 }
