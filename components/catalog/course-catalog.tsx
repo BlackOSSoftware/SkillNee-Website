@@ -42,8 +42,8 @@ export async function CourseCatalog({
         >
           {courses.length ? (
             <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-3">
-              {courses.map((course) => (
-                <ApiCourseCard key={course.id} course={course} />
+              {courses.map((course, index) => (
+                <ApiCourseCard key={course.id} course={course} index={index} />
               ))}
             </div>
           ) : (

@@ -14,7 +14,6 @@ export const ABOUT_NAV: NavItem[] = [
 ];
 
 export const COURSES_NAV: NavItem[] = [
-  { label: 'All Courses', href: '/courses' },
   { label: 'Free Courses', href: '/courses?courseType=FREE' },
   { label: 'Recorded Courses', href: '/prerecorded-courses' },
   { label: 'Live Sessions', href: '/live-sessions' },

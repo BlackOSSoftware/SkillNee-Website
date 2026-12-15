@@ -12,6 +12,7 @@ import {
   getPublicServices,
   getPublicServicesSettings,
 } from '@/lib/services';
+import { mediaUrl } from '@/lib/media';
 import { SeoJsonLd } from '@/components/seo/json-ld';
 import { resolveSeo, seoToMetadata } from '@/lib/seo';
 
@@ -102,8 +103,8 @@ export default async function ServicesPage({ searchParams }: { searchParams: Sea
               <div className="overflow-hidden rounded-2xl border border-white/10 shadow-pop">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src="/services/hero-visual.jpg"
-                  alt="SkillBee professional training and consultancy team"
+                  src={mediaUrl(settings?.heroImage) || 'https://res.cloudinary.com/b70pwukh/image/upload/v1797234627/skillbee/services/hero-visual.jpg'}
+                  alt={settings?.heroImageAlt || 'SkillBee professional training and consultancy team'}
                   className="h-64 w-full object-cover sm:h-80 lg:h-96"
                   loading="eager"
                 />

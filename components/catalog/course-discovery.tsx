@@ -273,7 +273,7 @@ export function CourseDiscovery({
 
   return (
     <>
-      <div className="grid gap-8 lg:grid-cols-[minmax(0,30%)_minmax(0,70%)]">
+      <div className="grid gap-8 lg:grid-cols-[minmax(0,20%)_minmax(0,80%)]">
         {/* Mobile / tablet filter button */}
         <div className="lg:hidden">
           <button

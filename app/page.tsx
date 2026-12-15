@@ -7,6 +7,7 @@ import { StudentTestimonialsSection } from '@/components/testimonials/student-te
 import { WhyChooseSkillBeeSection } from '@/components/why-choose/why-choose-section';
 import { SeoJsonLd } from '@/components/seo/json-ld';
 import { resolveSeo, seoToMetadata } from '@/lib/seo';
+import type { CourseListParams } from '@/lib/courses';
 
 const FALLBACK_METADATA: Metadata = {
   title: 'Home',
@@ -18,14 +19,28 @@ export async function generateMetadata(): Promise<Metadata> {
   return seoToMetadata(seo, FALLBACK_METADATA);
 }
 
-export default async function HomePage() {
+type SearchParams = Promise<Record<string, string | string[] | undefined>>;
+
+function first(value: string | string[] | undefined) {
+  return Array.isArray(value) ? value[0] : value;
+}
+
+export default async function HomePage({ searchParams }: { searchParams: SearchParams }) {
   const seo = await resolveSeo('/');
+  const sp = await searchParams;
+  const courseParams: CourseListParams = {
+    search: first(sp.search) || undefined,
+    categoryId: first(sp.categoryId) || undefined,
+    level: first(sp.level) || undefined,
+    courseType: first(sp.courseType) || undefined,
+    page: Number(first(sp.page)) || 1,
+  };
   return (
     <>
       <SeoJsonLd seo={seo} />
       <HeroSection />
       <AboutSection />
-      <CoursesSection />
+      <CoursesSection params={courseParams} />
       <StudentPlacementSection />
       <WhyChooseSkillBeeSection />
       <StudentTestimonialsSection />

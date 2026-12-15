@@ -8,7 +8,7 @@ import { Reveal } from '@/components/motion/reveal';
 import { NewsletterForm } from '@/components/newsletter/newsletter-form';
 import { Container } from '@/components/ui/section';
 import type { CourseCategory } from '@/lib/courses';
-import { ABOUT_NAV, COURSES_NAV, LEGAL_NAV, type NavItem } from '@/lib/site';
+import { ABOUT_NAV, LEGAL_NAV, type NavItem } from '@/lib/site';
 import type { PublicSiteSettings, SocialLinks } from '@/lib/site-settings';
 import { cn } from '@/lib/cn';
 
@@ -183,7 +183,7 @@ export function SiteFooter({
       label: category.name,
       href: `/services/${category.slug}`,
     })),
-    COURSES_NAV[0],
+    { label: 'All Courses', href: '/courses' },
   ];
 
   return (
