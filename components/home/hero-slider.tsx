@@ -113,6 +113,58 @@ const staggerItem = {
   },
 };
 
+const TYPEWRITER_MS = 42;
+
+/** Types the slide heading character-by-character; the highlight tail renders in primary. */
+function TypewriterHeading({ slide, reduceMotion }: { slide: HeroSlide; reduceMotion: boolean | null }) {
+  const fullText = `${slide.heading} ${slide.highlight}`;
+  const highlightStart = slide.heading.length + 1;
+  const [count, setCount] = useState(() => (reduceMotion ? fullText.length : 0));
+
+  useEffect(() => {
+    if (reduceMotion) {
+      setCount(fullText.length);
+      return;
+    }
+    setCount(0);
+    const timer = setInterval(() => {
+      setCount((current) => {
+        if (current >= fullText.length) {
+          clearInterval(timer);
+          return current;
+        }
+        return current + 1;
+      });
+    }, TYPEWRITER_MS);
+    return () => clearInterval(timer);
+  }, [fullText, reduceMotion]);
+
+  const typed = fullText.slice(0, count);
+  const normalPart = typed.slice(0, Math.min(count, highlightStart));
+  const highlightPart = count > highlightStart ? typed.slice(highlightStart) : '';
+  const typing = count < fullText.length;
+
+  return (
+    <span aria-label={fullText} className="relative block">
+      {/* Invisible full text reserves the final layout — no reflow while typing */}
+      <span aria-hidden className="invisible">
+        {fullText}
+      </span>
+      <span aria-hidden className="absolute inset-0">
+        <span>{normalPart}</span>
+        {highlightPart ? <span className="text-primary">{highlightPart}</span> : null}
+        {typing ? (
+          <motion.span
+            className="ml-0.5 inline-block h-[0.85em] w-[3px] translate-y-[0.08em] rounded-full bg-primary align-baseline"
+            animate={reduceMotion ? undefined : { opacity: [1, 0, 1] }}
+            transition={{ duration: 0.9, repeat: Infinity, ease: 'easeInOut' }}
+          />
+        ) : null}
+      </span>
+    </span>
+  );
+}
+
 export function HeroSlider({ stats }: { stats: HeroStats }) {
   const reduceMotion = useReducedMotion();
   const [index, setIndex] = useState(0);
@@ -233,8 +285,7 @@ export function HeroSlider({ stats }: { stats: HeroStats }) {
                     variants={staggerItem}
                     className="mt-5 text-[clamp(2.5rem,4.5vw,3.75rem)] font-extrabold leading-[1.12] tracking-[-0.02em] text-ink"
                   >
-                    {slide.heading}{' '}
-                    <span className="text-primary">{slide.highlight}</span>
+                    <TypewriterHeading key={slide.id} slide={slide} reduceMotion={reduceMotion} />
                   </motion.h1>
 
                   <motion.p

@@ -1,3 +1,4 @@
+import { ArrowRight, GraduationCap } from 'lucide-react';
 import { EmptyState } from '@/components/ui/states';
 import { Reveal } from '@/components/motion/reveal';
 import { Container, Eyebrow, Section } from '@/components/ui/section';
@@ -56,6 +57,7 @@ export async function CoursesSection({ params }: { params: CourseListParams }) {
               </div>
             ) : (
               <EmptyState
+                icon={GraduationCap}
                 title="No courses available yet"
                 description="Paid courses will appear here once they are published."
               />
@@ -66,6 +68,7 @@ export async function CoursesSection({ params }: { params: CourseListParams }) {
         <div className="mt-10 flex justify-center">
           <ButtonLink href="/courses" variant="secondary">
             View all courses
+            <ArrowRight className="size-4" aria-hidden />
           </ButtonLink>
         </div>
       </Container>

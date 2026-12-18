@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
 import { Reveal } from '@/components/motion/reveal';
 import { ServiceFeaturedRow } from '@/components/services/service-featured';
 import { ServiceIndexItem } from '@/components/services/service-index-item';
@@ -189,6 +189,7 @@ export default async function ServicesPage({ searchParams }: { searchParams: Sea
                 <div className="mt-12 flex items-center justify-center gap-3">
                   {pagination.hasPreviousPage ? (
                     <ButtonLink href={categoryHref(category, page - 1)} variant="secondary" size="sm">
+                      <ChevronLeft className="size-4" aria-hidden />
                       Previous
                     </ButtonLink>
                   ) : (
@@ -202,6 +203,7 @@ export default async function ServicesPage({ searchParams }: { searchParams: Sea
                   {pagination.hasNextPage ? (
                     <ButtonLink href={categoryHref(category, page + 1)} variant="secondary" size="sm">
                       Next
+                      <ChevronRight className="size-4" aria-hidden />
                     </ButtonLink>
                   ) : (
                     <span className="inline-flex h-8 cursor-not-allowed items-center justify-center rounded-lg border border-field-border bg-surface px-3 text-xs font-semibold text-ink-subtle opacity-60">

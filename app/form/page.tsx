@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { BookOpen } from 'lucide-react';
 import { CourseApplicationForm } from '@/components/forms/course-application-form';
 import { PageHeader } from '@/components/ui/page-header';
 import { Container, Section } from '@/components/ui/section';
@@ -56,7 +57,10 @@ export default async function FormPage({ searchParams }: { searchParams: SearchP
             />
           ) : (
             <div className="rounded-2xl border border-dashed border-line bg-surface p-10 text-center">
-              <p className="text-base font-semibold text-ink">No courses open for applications right now</p>
+              <span className="mx-auto flex size-12 items-center justify-center rounded-2xl bg-primary/10 text-primary">
+                <BookOpen className="size-6" aria-hidden />
+              </span>
+              <p className="mt-4 text-base font-semibold text-ink">No courses open for applications right now</p>
               <p className="mt-2 text-sm text-ink-muted">
                 Please check back soon or{' '}
                 <a href="/contact" className="font-medium text-primary hover:underline">

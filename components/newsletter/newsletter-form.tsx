@@ -87,7 +87,14 @@ export function NewsletterForm() {
           {status === 'loading' ? (
             <Loader2 className="size-4 animate-spin" aria-hidden />
           ) : (
-            <Send className="size-4" aria-hidden />
+            <motion.span
+              className="inline-flex"
+              animate={reduceMotion ? undefined : { x: [0, 3, 0], y: [0, -1.5, 0] }}
+              transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}
+              aria-hidden
+            >
+              <Send className="size-4" aria-hidden />
+            </motion.span>
           )}
           {status === 'loading' ? 'Subscribing…' : 'Subscribe'}
         </button>

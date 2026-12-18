@@ -1,3 +1,4 @@
+import { MessagesSquare } from 'lucide-react';
 import { EmptyState } from '@/components/ui/states';
 import { Reveal } from '@/components/motion/reveal';
 import { Container, Section } from '@/components/ui/section';
@@ -12,8 +13,11 @@ export async function StudentTestimonialsSection() {
     return (
       <Section className="bg-canvas">
         <Container>
-          <Reveal className="mx-auto max-w-2xl text-center">
-            <h2 className="text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
+          <Reveal className="mx-auto flex max-w-2xl flex-col items-center text-center">
+            <span className="flex size-12 items-center justify-center rounded-2xl bg-primary/10 text-primary">
+              <MessagesSquare className="size-6" aria-hidden />
+            </span>
+            <h2 className="mt-4 text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
               Real Experiences. Real Success Stories.
             </h2>
           </Reveal>
@@ -30,8 +34,11 @@ export async function StudentTestimonialsSection() {
   return (
     <Section className="bg-canvas">
       <Container>
-        <Reveal className="mx-auto max-w-2xl text-center">
-          <h2 className="text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
+        <Reveal className="mx-auto flex max-w-2xl flex-col items-center text-center">
+          <span className="flex size-12 items-center justify-center rounded-2xl bg-primary/10 text-primary">
+            <MessagesSquare className="size-6" aria-hidden />
+          </span>
+          <h2 className="mt-4 text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
             Real Experiences. Real Success Stories.
           </h2>
           <p className="mt-4 text-base leading-7 text-ink-muted sm:text-lg sm:leading-8">

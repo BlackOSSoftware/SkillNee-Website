@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ArrowUpRight, Clock, Mail, MapPin, Phone } from 'lucide-react';
+import { ArrowUpRight, Clock, GraduationCap, Layers, Mail, MapPin, Phone } from 'lucide-react';
 import { FaLinkedinIn } from 'react-icons/fa';
 import { SiFacebook, SiInstagram, SiTelegram, SiWhatsapp, SiX, SiYoutube } from 'react-icons/si';
 import type { IconType } from 'react-icons';
@@ -8,7 +8,7 @@ import { Reveal } from '@/components/motion/reveal';
 import { NewsletterForm } from '@/components/newsletter/newsletter-form';
 import { Container } from '@/components/ui/section';
 import type { CourseCategory } from '@/lib/courses';
-import { ABOUT_NAV, LEGAL_NAV, type NavItem } from '@/lib/site';
+import { ABOUT_NAV, LEGAL_NAV, iconForSlug, navIconForHref, type NavItem } from '@/lib/site';
 import type { PublicSiteSettings, SocialLinks } from '@/lib/site-settings';
 import { cn } from '@/lib/cn';
 
@@ -34,8 +34,8 @@ const SOCIAL_LABELS: Record<keyof SocialLinks, string> = {
 
 const SUPPORT_LINKS: NavItem[] = [
   ...ABOUT_NAV,
-  { label: 'Services', href: '/services' },
-  { label: 'Contact Us', href: '/contact' },
+  { label: 'Services', href: '/services', icon: Layers },
+  { label: 'Contact Us', href: '/contact', icon: Phone },
   ...LEGAL_NAV,
 ];
 
@@ -53,11 +53,15 @@ function formatAddress(settings: PublicSiteSettings | null): string | null {
 }
 
 function FooterLink({ link }: { link: NavItem }) {
+  const Icon = link.icon ?? navIconForHref(link.href);
   return (
     <Link
       href={link.href}
-      className="group inline-flex items-center gap-1 text-sm text-white/65 transition-colors duration-200 hover:text-white"
+      className="group inline-flex items-center gap-2 text-sm text-white/65 transition-colors duration-200 hover:text-white"
     >
+      {Icon ? (
+        <Icon className="size-4 shrink-0 text-brand-soft/70 transition-colors duration-200 group-hover:text-brand-soft" aria-hidden />
+      ) : null}
       <span className="relative">
         {link.label}
         <span className="absolute -bottom-0.5 left-0 h-px w-0 bg-brand-soft transition-all duration-300 group-hover:w-full" aria-hidden />
@@ -179,11 +183,12 @@ export function SiteFooter({
   const year = new Date().getFullYear();
 
   const quickLinks: NavItem[] = [
-    ...categories.map((category) => ({
+    ...categories.map((category, index) => ({
       label: category.name,
       href: `/services/${category.slug}`,
+      icon: iconForSlug(category.slug, index),
     })),
-    { label: 'All Courses', href: '/courses' },
+    { label: 'All Courses', href: '/courses', icon: GraduationCap },
   ];
 
   return (
@@ -247,11 +252,19 @@ export function SiteFooter({
             © {year} SkillBee. All Rights Reserved | Powered by IndiFuture Technologies
           </p>
           <div className="flex items-center gap-5">
-            {LEGAL_NAV.map((item) => (
-              <Link key={item.href} href={item.href} className={cn('transition-colors hover:text-white/80')}>
-                {item.label}
-              </Link>
-            ))}
+            {LEGAL_NAV.map((item) => {
+              const Icon = item.icon ?? navIconForHref(item.href);
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className={cn('inline-flex items-center gap-1.5 transition-colors hover:text-white/80')}
+                >
+                  {Icon ? <Icon className="size-3.5 text-brand-soft/70" aria-hidden /> : null}
+                  {item.label}
+                </Link>
+              );
+            })}
           </div>
         </div>
       </Container>

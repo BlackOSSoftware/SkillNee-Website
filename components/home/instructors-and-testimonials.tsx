@@ -1,3 +1,4 @@
+import { Users } from 'lucide-react';
 import { ButtonLink } from '@/components/ui/button';
 import { Container, Section, SectionHeading } from '@/components/ui/section';
 import { InstructorCard } from '@/components/ui/instructor-card';
@@ -26,6 +27,7 @@ export function InstructorsSection() {
             description="Placeholder instructor cards preview the faculty layout."
           />
           <ButtonLink href="/instructors" variant="secondary" size="md" className="shrink-0">
+            <Users className="size-4" aria-hidden />
             Meet instructors
           </ButtonLink>
         </div>

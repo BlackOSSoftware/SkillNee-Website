@@ -1,3 +1,4 @@
+import { ChevronLeft, ChevronRight, SearchX } from 'lucide-react';
 import { Button, ButtonLink } from '@/components/ui/button';
 import { EmptyState } from '@/components/ui/states';
 import { ApiCourseCard } from '@/components/ui/api-course-card';
@@ -48,6 +49,7 @@ export async function CourseCatalog({
             </div>
           ) : (
             <EmptyState
+              icon={SearchX}
               title="No courses found"
               description="Try changing your search or filters to see more courses."
             />
@@ -57,6 +59,7 @@ export async function CourseCatalog({
             <div className="mt-10 flex items-center justify-center gap-2">
               {pagination.hasPreviousPage ? (
                 <ButtonLink href={buildHref(params, pagination.page - 1)} variant="secondary" size="sm">
+                  <ChevronLeft className="size-4" aria-hidden />
                   Previous
                 </ButtonLink>
               ) : (
@@ -70,6 +73,7 @@ export async function CourseCatalog({
               {pagination.hasNextPage ? (
                 <ButtonLink href={buildHref(params, pagination.page + 1)} variant="secondary" size="sm">
                   Next
+                  <ChevronRight className="size-4" aria-hidden />
                 </ButtonLink>
               ) : (
                 <Button type="button" variant="secondary" size="sm" disabled>

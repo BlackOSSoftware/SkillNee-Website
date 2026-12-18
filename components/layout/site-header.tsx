@@ -11,7 +11,7 @@ import { ButtonLink } from '@/components/ui/button';
 import { cn } from '@/lib/cn';
 import type { CourseCategory } from '@/lib/courses';
 import type { NavbarService } from '@/lib/services';
-import { PRIMARY_NAV, type NavItem } from '@/lib/site';
+import { PRIMARY_NAV, navIconForHref, type NavItem } from '@/lib/site';
 import { EASE_OUT_EXPO } from '@/lib/motion';
 
 function pathOnly(href: string) {
@@ -49,10 +49,16 @@ function NavLink({
         'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/35',
         active
           ? 'bg-white/40 text-ink shadow-[inset_0_1px_0_rgb(255_255_255/0.3)] backdrop-blur-sm'
-          : 'text-ink-muted hover:bg-white/30 hover:text-ink hover:backdrop-blur-sm'
+          : 'text-ink-muted hover:bg-primary-strong/15 hover:text-ink hover:shadow-md hover:-translate-y-px hover:backdrop-blur-sm'
       )}
     >
-      <span className="relative">
+      <span className="relative inline-flex items-center gap-1.5">
+        {item.icon ? (
+          <item.icon
+            className={cn('size-4 shrink-0 transition-colors duration-200', active ? 'text-primary' : 'text-ink-muted/70 group-hover:text-ink')}
+            aria-hidden
+          />
+        ) : null}
         {item.label}
         {/* Animated underline */}
         <motion.span
@@ -69,11 +75,9 @@ function NavLink({
         />
         {/* Hover underline */}
         {!active && (
-          <motion.span
-            className="absolute -bottom-0.5 left-0 h-0.5 w-full origin-left rounded-full bg-ink/20"
-            initial={{ scaleX: 0 }}
-            whileHover={{ scaleX: 1 }}
-            transition={{ duration: reduceMotion ? 0 : 0.25, ease: EASE_OUT_EXPO }}
+          <span
+            className="absolute -bottom-0.5 left-0 h-0.5 w-full origin-left scale-x-0 rounded-full bg-ink/20 transition-transform duration-300 ease-out group-hover:scale-x-100"
+            aria-hidden
           />
         )}
       </span>
@@ -98,15 +102,33 @@ function DropdownItem({
   child: NavItem;
   onNavigate?: () => void;
 }) {
+  const Icon = child.icon ?? navIconForHref(child.href);
   return (
     <Link
       href={child.href}
       onClick={onNavigate}
-      className="group/item relative block rounded-xl px-4 py-3 text-sm font-semibold text-ink-muted transition-all duration-200 hover:bg-white/50 hover:text-ink"
+      className="group/item relative block overflow-hidden rounded-xl px-4 py-3 text-sm font-semibold text-ink-muted transition-all duration-200 hover:bg-primary-strong/15 hover:text-ink hover:shadow-sm"
     >
-      <span className="flex items-center justify-between">
-        {child.label}
-        <ArrowRight className="size-3.5 opacity-0 transition-all duration-200 group-hover/item:translate-x-0.5 group-hover/item:opacity-60" aria-hidden />
+      {/* Left accent bar */}
+      <span
+        className="absolute left-0 top-1/2 h-7 w-1 -translate-y-1/2 rounded-r-full bg-primary-strong opacity-0 transition-all duration-200 group-hover/item:opacity-100"
+        aria-hidden
+      />
+      {/* Soft glow on hover */}
+      <span
+        className="pointer-events-none absolute inset-0 bg-linear-to-r from-primary-strong/10 to-transparent opacity-0 transition-opacity duration-200 group-hover/item:opacity-100"
+        aria-hidden
+      />
+      <span className="relative flex items-center justify-between gap-2">
+        <span className="inline-flex items-center gap-2.5">
+          {Icon ? (
+            <span className="flex size-7 items-center justify-center rounded-lg bg-ink/5 transition-colors duration-200 group-hover/item:bg-primary-strong/15">
+              <Icon className="size-4 shrink-0 text-ink-muted/60 transition-colors group-hover/item:text-primary" aria-hidden />
+            </span>
+          ) : null}
+          {child.label}
+        </span>
+        <ArrowRight className="size-3.5 opacity-0 transition-all duration-200 group-hover/item:translate-x-0.5 group-hover/item:opacity-100 group-hover/item:text-primary" aria-hidden />
       </span>
     </Link>
   );
@@ -271,12 +293,7 @@ export function SiteHeader({
             >
               <LogIn className="size-4 transition-transform duration-200 group-hover:-translate-x-0.5" aria-hidden />
               Log in
-              <motion.span
-                className="absolute inset-x-4 -bottom-0.5 h-0.5 origin-left rounded-full bg-ink/20"
-                initial={{ scaleX: 0 }}
-                whileHover={{ scaleX: 1 }}
-                transition={{ duration: 0.25, ease: EASE_OUT_EXPO }}
-              />
+              <span className="absolute inset-x-4 -bottom-0.5 h-0.5 origin-left scale-x-0 rounded-full bg-ink/20 transition-transform duration-300 ease-out group-hover:scale-x-100" aria-hidden />
             </Link>
             <ButtonLink
               href={studentRegisterUrl}
@@ -363,6 +380,7 @@ export function SiteHeader({
                     const active = isActive(pathname, item);
                     const hasChildren = Boolean(item.children?.length);
                     const subOpen = mobileSub === item.href;
+                    const ItemIcon = item.icon ?? navIconForHref(item.href);
 
                     return (
                       <motion.div
@@ -377,14 +395,22 @@ export function SiteHeader({
                             onClick={() => setOpen(false)}
                             aria-current={active ? 'page' : undefined}
                             className={cn(
-                              'block flex-1 rounded-xl px-4 py-3 text-sm font-semibold transition-all duration-200',
+                              'group block flex-1 rounded-xl px-4 py-3 text-sm font-semibold transition-all duration-200',
                               active
-                                ? 'bg-primary/10 text-ink'
-                                : 'text-ink-muted hover:bg-white/50 hover:text-ink'
+                                ? 'bg-primary-strong/15 text-ink'
+                                : 'text-ink-muted hover:bg-primary-strong/15 hover:text-ink'
                             )}
                           >
-                            <span className="flex items-center justify-between">
-                              {item.label}
+                            <span className="flex items-center justify-between gap-2">
+                              <span className="inline-flex items-center gap-2.5">
+                                {ItemIcon ? (
+                                  <ItemIcon
+                                    className={cn('size-4 shrink-0 transition-colors', active ? 'text-primary' : 'text-ink-muted/60 group-hover:text-primary')}
+                                    aria-hidden
+                                  />
+                                ) : null}
+                                {item.label}
+                              </span>
                               {active && (
                                 <motion.span
                                   layoutId="mobile-active-dot"
@@ -418,16 +444,20 @@ export function SiteHeader({
                               className="overflow-hidden"
                             >
                               <div className="ml-4 mt-1 grid gap-1 border-l-2 border-primary/20 pl-4">
-                                {item.children!.map((child) => (
-                                  <Link
-                                    key={child.href}
-                                    href={child.href}
-                                    onClick={() => setOpen(false)}
-                                    className="rounded-lg px-3 py-2 text-sm font-semibold text-ink-muted transition-colors hover:bg-white/50 hover:text-ink"
-                                  >
-                                    {child.label}
-                                  </Link>
-                                ))}
+                                {item.children!.map((child) => {
+                                  const ChildIcon = navIconForHref(child.href);
+                                  return (
+                                    <Link
+                                      key={child.href}
+                                      href={child.href}
+                                      onClick={() => setOpen(false)}
+                                      className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-semibold text-ink-muted transition-all duration-200 hover:bg-primary-strong/15 hover:text-ink"
+                                    >
+                                      {ChildIcon ? <ChildIcon className="size-4 shrink-0 text-ink-muted/50" aria-hidden /> : null}
+                                      {child.label}
+                                    </Link>
+                                  );
+                                })}
                               </div>
                             </motion.div>
                           )}

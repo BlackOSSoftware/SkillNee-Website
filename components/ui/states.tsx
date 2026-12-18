@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import type { LucideIcon } from 'lucide-react';
 import { cn } from '@/lib/cn';
 
 export function LoadingPlaceholder({
@@ -28,16 +29,23 @@ export function EmptyState({
   title,
   description,
   action,
+  icon: Icon,
   className,
 }: {
   title: string;
   description?: string;
   action?: ReactNode;
+  icon?: LucideIcon;
   className?: string;
 }) {
   return (
     <div className={cn('rounded-xl border border-dashed border-line bg-surface px-6 py-12 text-center shadow-card', className)}>
-      <h3 className="text-lg font-semibold text-ink">{title}</h3>
+      {Icon ? (
+        <span className="mx-auto flex size-12 items-center justify-center rounded-2xl bg-primary/10 text-primary">
+          <Icon className="size-6" aria-hidden />
+        </span>
+      ) : null}
+      <h3 className={cn('text-lg font-semibold text-ink', Icon && 'mt-4')}>{title}</h3>
       {description ? <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-ink-muted">{description}</p> : null}
       {action ? <div className="mt-5 flex justify-center">{action}</div> : null}
     </div>

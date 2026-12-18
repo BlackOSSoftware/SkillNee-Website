@@ -2,16 +2,17 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { useInView, useReducedMotion } from 'framer-motion';
+import { BookOpen, Briefcase, CalendarDays, GraduationCap, Presentation, UserCheck, type LucideIcon } from 'lucide-react';
 import { env } from '@/lib/env';
 import type { CompanyStatistics } from '@/lib/company-statistics';
 
-const STAT_ITEMS: { key: keyof Omit<CompanyStatistics, 'updatedAt'>; label: string }[] = [
-  { key: 'yearsInBusiness', label: 'Years in Business' },
-  { key: 'students', label: 'Students' },
-  { key: 'placements', label: 'Placements' },
-  { key: 'lecturers', label: 'Lecturers' },
-  { key: 'staff', label: 'Staff' },
-  { key: 'courses', label: 'Courses' },
+const STAT_ITEMS: { key: keyof Omit<CompanyStatistics, 'updatedAt'>; label: string; icon: LucideIcon }[] = [
+  { key: 'yearsInBusiness', label: 'Years in Business', icon: CalendarDays },
+  { key: 'students', label: 'Students', icon: GraduationCap },
+  { key: 'placements', label: 'Placements', icon: Briefcase },
+  { key: 'lecturers', label: 'Lecturers', icon: Presentation },
+  { key: 'staff', label: 'Staff', icon: UserCheck },
+  { key: 'courses', label: 'Courses', icon: BookOpen },
 ];
 
 function formatNumber(value: number): string {
@@ -79,7 +80,8 @@ export function CompanyStats() {
           key={item.key}
           className="rounded-2xl border border-white/10 bg-white/5 px-5 py-6 text-center backdrop-blur-sm"
         >
-          <p className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
+          <item.icon className="mx-auto size-5 text-brand-soft" aria-hidden />
+          <p className="mt-3 text-3xl font-bold tracking-tight text-white sm:text-4xl">
             {loaded && stats ? <Counter value={stats[item.key]} started={inView} /> : <span className="inline-block h-9 w-16 animate-pulse rounded-md bg-white/15" aria-hidden />}
           </p>
           <p className="mt-2 text-sm font-medium text-white/60">{item.label}</p>

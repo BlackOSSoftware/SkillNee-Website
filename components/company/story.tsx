@@ -1,5 +1,12 @@
+import { GraduationCap, Handshake, Rocket } from 'lucide-react';
 import { Reveal } from '@/components/motion/reveal';
 import { Container, Section, SectionHeading } from '@/components/ui/section';
+
+const FOCUS_AREAS = [
+  { icon: GraduationCap, label: 'Professional Training' },
+  { icon: Handshake, label: 'Industry Consultancy' },
+  { icon: Rocket, label: 'Career Support' },
+];
 
 export function CompanyStory() {
   return (
@@ -27,6 +34,17 @@ export function CompanyStory() {
               businesses all work from the same standard of quality.
             </p>
           </div>
+          <ul className="mt-8 flex flex-wrap gap-3">
+            {FOCUS_AREAS.map((area) => (
+              <li
+                key={area.label}
+                className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-4 py-2 text-sm font-medium text-ink"
+              >
+                <area.icon className="size-4 text-primary" aria-hidden />
+                {area.label}
+              </li>
+            ))}
+          </ul>
         </Reveal>
 
         <Reveal delay={0.15}>

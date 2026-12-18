@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { ChevronLeft, ChevronRight, Newspaper, Search } from 'lucide-react';
 import { BlogCard } from '@/components/blog/blog-card';
 import { Button, ButtonLink } from '@/components/ui/button';
 import { PageHeader } from '@/components/ui/page-header';
@@ -49,6 +50,7 @@ export default async function BlogsPage({ searchParams }: { searchParams: Search
               className="h-10 w-56 rounded-lg border border-field-border bg-field px-3 text-sm text-ink shadow-sm transition placeholder:text-ink-subtle focus:border-primary focus:outline-none focus:ring-4 focus:ring-primary/15"
             />
             <Button type="submit" variant="secondary" size="md">
+              <Search className="size-4" aria-hidden />
               Search
             </Button>
           </form>
@@ -63,13 +65,14 @@ export default async function BlogsPage({ searchParams }: { searchParams: Search
               ))}
             </div>
           ) : (
-            <EmptyState title="No blogs yet" description="Published blogs will appear here." />
+            <EmptyState icon={Newspaper} title="No blogs yet" description="Published blogs will appear here." />
           )}
 
           {pagination && pagination.totalPages > 1 ? (
             <div className="mt-10 flex items-center justify-center gap-2">
               {pagination.hasPreviousPage ? (
                 <ButtonLink href={pageHref(pagination.page - 1, search)} variant="secondary" size="sm">
+                  <ChevronLeft className="size-4" aria-hidden />
                   Previous
                 </ButtonLink>
               ) : (
@@ -83,6 +86,7 @@ export default async function BlogsPage({ searchParams }: { searchParams: Search
               {pagination.hasNextPage ? (
                 <ButtonLink href={pageHref(pagination.page + 1, search)} variant="secondary" size="sm">
                   Next
+                  <ChevronRight className="size-4" aria-hidden />
                 </ButtonLink>
               ) : (
                 <Button type="button" variant="secondary" size="sm" disabled>

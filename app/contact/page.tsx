@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Building2, Clock, Mail, Phone } from 'lucide-react';
+import { Building2, Clock, Mail, Phone, Send } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { FaLinkedinIn } from 'react-icons/fa';
 import { SiFacebook, SiInstagram, SiTelegram, SiWhatsapp, SiX, SiYoutube } from 'react-icons/si';
@@ -237,6 +237,7 @@ export default async function ContactPage() {
               </div>
               <div className="sm:col-span-2">
                 <Button type="button" size="md" className="w-full sm:w-auto">
+                  <Send className="size-4" aria-hidden />
                   Send message
                 </Button>
               </div>

@@ -1,3 +1,4 @@
+import { Send } from 'lucide-react';
 import { ButtonLink } from '@/components/ui/button';
 import { cn } from '@/lib/cn';
 
@@ -17,6 +18,7 @@ export function ApplyNowButton({
   return (
     <ButtonLink href={applyNowHref(courseId)} variant="primary" size="sm" className={cn('w-full', className)}>
       {children}
+      <Send className="size-4" aria-hidden />
     </ButtonLink>
   );
 }
