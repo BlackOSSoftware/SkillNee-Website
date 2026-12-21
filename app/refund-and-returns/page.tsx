@@ -20,7 +20,7 @@ export default function RefundAndReturnsPage() {
       />
       <Section>
         <Container className="max-w-3xl">
-          <div className="space-y-12">
+          <div className="space-y-8">
             <LegalSection heading="Return and Refund Policy Overview">
               <h3 className="text-xl font-semibold tracking-tight text-ink">Overview</h3>
               <p>Last updated on Nov 28th 2023</p>

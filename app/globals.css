@@ -8,10 +8,10 @@
      Secondary Soft Lavender White #E9E8F8
      Accent    Warm Sunset Peach  #F5B69E
   ─────────────────────────────────────────────────────────── */
-  --canvas: #f6f5fb;
+  --canvas: #e9e8f8;
   --surface: #ffffff;
-  --surface-2: #f0eef9;
-  --line: #e2dff0;
+  --surface-2: #f3f2fc;
+  --line: #d8d5ee;
   --field: #ffffff;
   --field-border: #d4d0e6;
   --field-border-hover: #b6b0d4;
@@ -19,12 +19,13 @@
   --ink-muted: #374151;
   --ink-subtle: #475569;
   --primary: #8db9f0;
-  --primary-strong: #2563eb;
+  --primary-strong: #2f5a94;
   --primary-hover: #6f9cdc;
   --primary-fg: #16233f;
   --brand: #8db9f0;
   --brand-soft: #a9c8f5;
   --accent: #f5b69e;
+  --accent-strong: #a8492b;
   --success: #0e6b45;
   --warning: #7a5200;
   --danger: #9e2b40;
@@ -57,6 +58,7 @@
   --brand: #8db9f0;
   --brand-soft: #a9c8f5;
   --accent: #f5b69e;
+  --accent-strong: #f5b69e;
   --success: #5fce9a;
   --warning: #e8b96e;
   --danger: #ef8b98;
@@ -182,45 +184,75 @@ h3 {
   .group:hover .group-hover\:text-primary {
     color: var(--primary-strong) !important;
   }
+  .text-accent,
+  .hover\:text-accent:hover {
+    color: var(--accent-strong) !important;
+  }
 }
 
-@keyframes announcement-in {
-  from {
+/* ---------- Navbar: utility rail aurora, CTA shine, live pulse ---------- */
+@keyframes nav-aurora {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes nav-shine {
+  0%,
+  60% {
+    transform: translateX(-120%) skewX(-20deg);
+  }
+  100% {
+    transform: translateX(260%) skewX(-20deg);
+  }
+}
+
+@keyframes nav-live {
+  0% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(2.6);
     opacity: 0;
-    filter: blur(10px);
-    transform: translateY(14px);
-  }
-  to {
-    opacity: 1;
-    filter: blur(0);
-    transform: translateY(0);
   }
 }
 
-@keyframes announcement-out {
-  from {
-    opacity: 1;
-    filter: blur(0);
-    transform: translateY(0);
-  }
-  to {
-    opacity: 0;
-    filter: blur(10px);
-    transform: translateY(-12px);
-  }
+.nav-aurora {
+  background-image: linear-gradient(110deg, #141a33 0%, #1c2340 22%, #2c3a6e 45%, #3a3f72 62%, #1c2340 80%, #141a33 100%);
+  background-size: 260% 100%;
+  animation: nav-aurora 18s ease-in-out infinite;
 }
 
-.announcement-enter {
-  animation: announcement-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+.nav-shine::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 40%;
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.45), transparent);
+  animation: nav-shine 3.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  pointer-events: none;
 }
 
-.announcement-exit {
-  animation: announcement-out 0.5s cubic-bezier(0.4, 0, 1, 1) both;
+.nav-live::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: currentColor;
+  animation: nav-live 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .announcement-enter,
-  .announcement-exit {
+  .nav-aurora,
+  .nav-shine::after,
+  .nav-live::before {
     animation: none;
   }
 }

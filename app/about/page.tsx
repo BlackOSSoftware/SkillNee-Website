@@ -7,8 +7,7 @@ import { LiveProjects } from '@/components/about/live-projects';
 import { OurMission } from '@/components/about/mission';
 import { ServicesOverview } from '@/components/about/services';
 import { OurAim, WhoWeAre } from '@/components/about/who-we-are';
-import { Reveal } from '@/components/motion/reveal';
-import { Container, Section } from '@/components/ui/section';
+import { PremiumHeading, PremiumSection } from '@/components/about-kit/primitives';
 import { SeoJsonLd } from '@/components/seo/json-ld';
 import { resolveSeo, seoToMetadata } from '@/lib/seo';
 
@@ -33,21 +32,17 @@ export default async function AboutPage() {
       <OurAim />
       <OurMission />
 
-      <Section className="bg-surface">
-        <Container>
-          <Reveal className="mx-auto max-w-2xl text-center">
-            <h2 className="text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
-              Our Core Values
-            </h2>
-            <p className="mt-4 text-base leading-7 text-ink-muted sm:text-lg">
-              The principles that guide our relationships, decisions and commitment to quality.
-            </p>
-          </Reveal>
-          <Reveal delay={0.12} className="mt-8">
-            <CoreValues />
-          </Reveal>
-        </Container>
-      </Section>
+      <PremiumSection tone="surface">
+        <PremiumHeading
+          align="center"
+          eyebrow="Our Core Values"
+          title="Principles That *Guide Us.*"
+          description="The principles that guide our relationships, decisions and commitment to quality."
+        />
+        <div className="mt-8">
+          <CoreValues />
+        </div>
+      </PremiumSection>
 
       <ServicesOverview />
       <LiveProjects />

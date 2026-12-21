@@ -1,8 +1,7 @@
-import { Briefcase, CheckCircle2, GraduationCap, MonitorPlay, Target, type LucideIcon } from 'lucide-react';
-import { Reveal } from '@/components/motion/reveal';
-import { ButtonLink } from '@/components/ui/button';
-import { Card } from '@/components/ui/card';
-import { Container, Section } from '@/components/ui/section';
+import { ArrowRight, Briefcase, CheckCircle2, GraduationCap, MonitorPlay, Target, type LucideIcon } from 'lucide-react';
+import { Stagger, StaggerItem } from '@/components/about-kit/motion';
+import { IconTile, PremiumHeading, PremiumLink, PremiumSection } from '@/components/about-kit/primitives';
+import { SpotlightCard } from '@/components/about-kit/spotlight-card';
 import { ABOUT_SERVICES, type AboutServiceIconName } from '@/lib/about';
 
 const ICONS: Record<AboutServiceIconName, LucideIcon> = {
@@ -12,59 +11,51 @@ const ICONS: Record<AboutServiceIconName, LucideIcon> = {
   monitor: MonitorPlay,
 };
 
+const TONES = ['brand', 'accent', 'violet', 'emerald'] as const;
+
 export function ServicesOverview() {
   return (
-    <Section className="bg-surface">
-      <Container>
-        <Reveal className="mx-auto max-w-2xl text-center">
-          <h2 className="text-3xl font-semibold tracking-tight text-ink sm:text-4xl">What We Do</h2>
-          <p className="mt-4 text-base leading-7 text-ink-muted sm:text-lg">
-            We provide specialized training and consultancy solutions across pharmaceutical,
-            clinical research, medical device and information technology sectors.
-          </p>
-        </Reveal>
+    <PremiumSection>
+      <PremiumHeading
+        align="center"
+        eyebrow="What We Do"
+        title="Training & Consultancy *Built for Industry.*"
+        description="We provide specialized training and consultancy solutions across pharmaceutical, clinical research, medical device and information technology sectors."
+      />
 
-        <div className="mt-8 grid gap-6 lg:grid-cols-2">
-          {ABOUT_SERVICES.map((service, i) => {
-            const Icon = ICONS[service.icon];
-            return (
-              <Reveal key={service.title} delay={(i % 2) * 0.1} className="h-full">
-                <Card className="flex h-full flex-col p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-pop">
-                  <div className="flex items-center gap-4">
-                    <span className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
-                      <Icon className="size-6" aria-hidden />
-                    </span>
-                    <h3 className="text-xl font-semibold text-ink">{service.title}</h3>
-                  </div>
-                  <p className="mt-4 text-sm leading-6 text-ink-muted">{service.description}</p>
-                  <div className="mt-5">
-                    <p className="text-sm font-medium text-ink-subtle">
-                      {service.highlightLabel}
-                    </p>
-                    <ul className="mt-3 grid gap-2 sm:grid-cols-2">
-                      {service.highlights.map((item) => (
-                        <li key={item} className="flex items-start gap-2 text-sm text-ink-muted">
-                          <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden />
-                          <span>{item}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                  <div className="mt-6">
-                    <ButtonLink
-                      href={service.title === 'Industry Consultancy' ? '/services' : '/courses'}
-                      variant="secondary"
-                      size="sm"
-                    >
-                      Learn more
-                    </ButtonLink>
-                  </div>
-                </Card>
-              </Reveal>
-            );
-          })}
-        </div>
-      </Container>
-    </Section>
+      <Stagger className="mt-8 grid gap-5 lg:grid-cols-2">
+        {ABOUT_SERVICES.map((service, i) => {
+          const Icon = ICONS[service.icon];
+          return (
+            <StaggerItem key={service.title}>
+              <SpotlightCard className="flex h-full flex-col p-6" glow={i % 2 ? 'rgb(245 182 158 / 0.3)' : undefined}>
+                <div className="flex items-center gap-4">
+                  <IconTile tone={TONES[i % TONES.length]}>
+                    <Icon className="size-5" aria-hidden />
+                  </IconTile>
+                  <h3 className="text-xl font-bold text-slate-950">{service.title}</h3>
+                </div>
+                <p className="mt-4 text-sm leading-6 text-slate-700">{service.description}</p>
+                <p className="mt-4 text-xs font-bold uppercase tracking-[0.14em] text-slate-500">{service.highlightLabel}</p>
+                <ul className="mt-2.5 grid flex-1 gap-2 sm:grid-cols-2">
+                  {service.highlights.map((item) => (
+                    <li key={item} className="flex items-start gap-2 text-sm text-slate-800">
+                      <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-[#2f5a94]" aria-hidden />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+                <div className="mt-5">
+                  <PremiumLink href={service.title === 'Industry Consultancy' ? '/services' : '/courses'} variant="outline" className="h-10 px-5 text-sm">
+                    Learn more
+                    <ArrowRight className="size-4 transition-transform group-hover/btn:translate-x-1" aria-hidden />
+                  </PremiumLink>
+                </div>
+              </SpotlightCard>
+            </StaggerItem>
+          );
+        })}
+      </Stagger>
+    </PremiumSection>
   );
 }

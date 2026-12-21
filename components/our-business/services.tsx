@@ -1,10 +1,8 @@
 import Link from 'next/link';
-import { ArrowRight, Award, Briefcase, GraduationCap } from 'lucide-react';
-import { Reveal } from '@/components/motion/reveal';
-import { Container, Section, SectionHeading } from '@/components/ui/section';
-import { Card } from '@/components/ui/card';
-import { cn } from '@/lib/cn';
-import type { LucideIcon } from 'lucide-react';
+import { ArrowRight, Award, Briefcase, GraduationCap, type LucideIcon } from 'lucide-react';
+import { Stagger, StaggerItem } from '@/components/about-kit/motion';
+import { IconTile, PremiumHeading, PremiumSection } from '@/components/about-kit/primitives';
+import { SpotlightCard } from '@/components/about-kit/spotlight-card';
 
 interface Service {
   icon: LucideIcon;
@@ -21,13 +19,13 @@ const SERVICES: Service[] = [
     icon: GraduationCap,
     title: 'Online Training & Certification',
     description:
-      'Develop practical knowledge through structured online training programs designed around relevant industry requirements. SkillBee supports professional learning in areas such as Computer System Validation (CSV), helping candidates understand important concepts, processes and industry practices.',
+      'Develop practical knowledge through structured online training programs designed around relevant industry requirements. SkillBee supports professional learning in areas such as Computer System Validation (CSV).',
     highlights: [
       'Online professional training',
       'Computer System Validation (CSV) learning',
       'Industry-oriented course content',
       'Structured learning experience',
-      'Certification according to the applicable program and its requirements',
+      'Certification according to the applicable program',
     ],
     cta: { label: 'Explore Courses', href: '/courses' },
     visual: '/our-business/service-training.jpg',
@@ -37,7 +35,7 @@ const SERVICES: Service[] = [
     icon: Briefcase,
     title: 'Industry Consultancy Services',
     description:
-      'We provide professional consultancy support through industry-focused expertise, helping organizations address relevant operational, quality and compliance requirements. Our consultancy approach focuses on understanding project requirements, applying suitable professional knowledge and supporting organizations in achieving their defined objectives.',
+      'Professional consultancy support through industry-focused expertise, helping organizations address relevant operational, quality and compliance requirements.',
     highlights: [
       'Computer System Validation',
       'Pharmaceutical industry consultancy',
@@ -53,14 +51,8 @@ const SERVICES: Service[] = [
     icon: Award,
     title: 'Career & Job Placement Support',
     description:
-      'We help candidates prepare for professional opportunities by connecting relevant skills, career guidance and recruitment-related support. Our focus is on understanding candidate capabilities and professional requirements to support suitable career opportunities.',
-    highlights: [
-      'Career guidance',
-      'Candidate preparation',
-      'Industry-oriented skill development',
-      'Recruitment-related assistance',
-      'Professional opportunity connections',
-    ],
+      'Helping candidates prepare for professional opportunities by connecting relevant skills, career guidance and recruitment-related support.',
+    highlights: ['Career guidance', 'Candidate preparation', 'Industry-oriented skill development', 'Recruitment-related assistance', 'Professional opportunity connections'],
     cta: { label: 'Connect With Us', href: '/contact' },
     visual: '/our-business/service-placement.jpg',
     visualAlt: 'Career guidance and professional job placement support',
@@ -69,62 +61,58 @@ const SERVICES: Service[] = [
 
 export function Services() {
   return (
-    <Section className="bg-surface">
-      <Container>
-        <Reveal>
-          <SectionHeading
-            align="center"
-            eyebrow="What We Offer"
-            title="Three Core Services. One Purpose: Professional Growth."
-            description="Training, consultancy and career support — each designed around real industry needs."
-          />
-        </Reveal>
+    <PremiumSection tone="surface">
+      <PremiumHeading
+        align="center"
+        eyebrow="What We Offer"
+        title="Three Core Services. *One Purpose: Professional Growth.*"
+        description="Training, consultancy and career support — each designed around real industry needs."
+      />
 
-        <div className="mt-8 grid gap-6 lg:grid-cols-3">
-          {SERVICES.map((service, i) => (
-            <Reveal key={service.title} delay={0.08 * i}>
-              <Card className="group flex h-full flex-col overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:shadow-pop">
-                <div className="relative overflow-hidden border-b border-line/60">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={service.visual}
-                    alt={service.visualAlt}
-                    width={800}
-                    height={600}
-                    loading="lazy"
-                    className="h-44 w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
-                  <span className="absolute left-4 top-4 flex size-11 items-center justify-center rounded-xl bg-navy/85 text-white shadow-pop backdrop-blur-sm transition-transform duration-300 group-hover:scale-110">
+      <Stagger className="mt-8 grid gap-6 lg:grid-cols-3">
+        {SERVICES.map((service) => (
+          <StaggerItem key={service.title}>
+            <SpotlightCard className="flex h-full flex-col overflow-hidden">
+              <div className="relative">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={service.visual}
+                  alt={service.visualAlt}
+                  width={800}
+                  height={600}
+                  loading="lazy"
+                  className="h-48 w-full object-cover transition-transform duration-700 group-hover/spot:scale-105"
+                />
+                <div className="pointer-events-none absolute inset-0 bg-linear-to-t from-white via-white/10 to-transparent" aria-hidden />
+                <span className="absolute bottom-0 left-6 translate-y-1/2">
+                  <IconTile>
                     <service.icon className="size-5" aria-hidden />
-                  </span>
-                </div>
-                <div className="flex flex-1 flex-col p-6">
-                  <h3 className="text-lg font-semibold tracking-tight text-ink">{service.title}</h3>
-                  <p className="mt-2 text-sm leading-6 text-ink-muted">{service.description}</p>
-                  <ul className="mt-4 flex-1 space-y-2">
-                    {service.highlights.map((item) => (
-                      <li key={item} className="flex items-start gap-2 text-sm text-ink-muted">
-                        <span className="mt-1.5 size-1.5 shrink-0 rounded-full bg-primary" aria-hidden />
-                        {item}
-                      </li>
-                    ))}
-                  </ul>
-                  <Link
-                    href={service.cta.href}
-                    className={cn(
-                      'mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-primary',
-                      'transition-colors hover:text-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/35 rounded-sm'
-                    )}
-                  >
-                    {service.cta.label}
-                    <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden />
-                  </Link>
-                </div>
-              </Card>
-            </Reveal>
-          ))}
-        </div>
-      </Container>
-    </Section>
+                  </IconTile>
+                </span>
+              </div>
+              <div className="flex flex-1 flex-col p-7 pt-9">
+                <h3 className="text-lg font-extrabold tracking-tight text-slate-950">{service.title}</h3>
+                <p className="mt-2 text-sm leading-6 text-slate-600">{service.description}</p>
+                <ul className="mt-5 flex-1 space-y-2.5">
+                  {service.highlights.map((item) => (
+                    <li key={item} className="flex items-start gap-2.5 text-sm text-slate-700">
+                      <span className="mt-2 size-1.5 shrink-0 rounded-full bg-linear-to-r from-[#8DB9F0] to-[#F5B69E]" aria-hidden />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+                <Link
+                  href={service.cta.href}
+                  className="group/link mt-7 inline-flex items-center gap-1.5 text-sm font-bold text-[#2f5a94] transition-colors hover:text-[#16233f]"
+                >
+                  {service.cta.label}
+                  <ArrowRight className="size-4 transition-transform duration-300 group-hover/link:translate-x-1" aria-hidden />
+                </Link>
+              </div>
+            </SpotlightCard>
+          </StaggerItem>
+        ))}
+      </Stagger>
+    </PremiumSection>
   );
 }

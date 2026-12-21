@@ -47,7 +47,7 @@ export default function InstructorsPage() {
       <section className="relative overflow-hidden bg-navy text-white">
         <div className="pointer-events-none absolute -top-32 right-0 h-96 w-96 rounded-full bg-brand/20 blur-3xl" aria-hidden />
         <div className="pointer-events-none absolute -bottom-40 -left-24 h-96 w-96 rounded-full bg-accent/20 blur-3xl" aria-hidden />
-        <Container className="relative grid items-center gap-12 py-10 sm:py-12 lg:grid-cols-[1.05fr_0.95fr] lg:py-14">
+        <Container className="relative grid items-center gap-8 py-10 sm:py-12 lg:grid-cols-[1.05fr_0.95fr] lg:py-12">
           <Reveal>
             <Eyebrow tone="brand">Join our instructor community</Eyebrow>
             <h1 className="mt-5 text-4xl font-bold leading-[1.08] tracking-tight text-balance sm:text-5xl">
@@ -100,7 +100,7 @@ export default function InstructorsPage() {
               community that values practical, real-world skills.
             </p>
           </Reveal>
-          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
+          <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
             {BENEFITS.map((benefit, i) => (
               <Reveal key={benefit.title} delay={i * 0.06} className="h-full">
                 <div className="flex h-full flex-col rounded-2xl border border-line/70 bg-surface p-5 shadow-card">

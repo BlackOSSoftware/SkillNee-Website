@@ -3,8 +3,8 @@
 import { useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ChevronDown, Mail, MapPin, Phone } from 'lucide-react';
-import { Reveal } from '@/components/motion/reveal';
-import { Container, Section, SectionHeading } from '@/components/ui/section';
+import { Stagger, StaggerItem } from '@/components/about-kit/motion';
+import { PremiumHeading, PremiumSection } from '@/components/about-kit/primitives';
 import { EASE_OUT_EXPO } from '@/lib/motion';
 import { cn } from '@/lib/cn';
 
@@ -183,29 +183,32 @@ export function OpenPositions() {
   const reduceMotion = useReducedMotion();
 
   return (
-    <Section id="open-positions" className="bg-surface">
-      <Container>
-        <Reveal>
-          <SectionHeading
-            align="center"
-            eyebrow="Open Opportunities"
-            title="Find Your Next Professional Opportunity."
-            description="Explore the current openings at SkillBee Solution and review the qualifications, responsibilities and experience requirements before applying."
-          />
-        </Reveal>
+    <PremiumSection tone="surface" id="open-positions">
+      <PremiumHeading
+        align="center"
+        eyebrow="Open Opportunities"
+        title="Find Your Next *Professional Opportunity.*"
+        description="Explore the current openings at SkillBee Solution and review the qualifications, responsibilities and experience requirements before applying."
+      />
 
-        <div className="mx-auto mt-8 max-w-4xl space-y-5">
-          {JOBS.map((job, i) => {
-            const isOpen = openId === job.id;
-            return (
-              <Reveal key={job.id} delay={0.06 * i}>
-                <article className="overflow-hidden rounded-2xl border border-line/80 bg-surface shadow-card">
+      <Stagger className="mx-auto mt-8 max-w-4xl space-y-5">
+        {JOBS.map((job) => {
+          const isOpen = openId === job.id;
+          return (
+            <StaggerItem key={job.id}>
+              <article
+                className={`group/job overflow-hidden rounded-[26px] border bg-white/90 backdrop-blur-xl transition-all duration-500 ${
+                  isOpen
+                    ? 'border-[#8DB9F0] shadow-[0_40px_80px_-40px_rgb(70_110_180/0.45)]'
+                    : 'border-slate-200/80 shadow-[0_12px_32px_-20px_rgb(15_23_42/0.25)] hover:-translate-y-0.5 hover:border-[#8DB9F0]/70'
+                }`}
+              >
                   <button
                     type="button"
                     onClick={() => setOpenId(isOpen ? null : job.id)}
                     aria-expanded={isOpen}
                     aria-controls={`job-panel-${job.id}`}
-                    className="flex w-full items-start justify-between gap-4 px-6 py-5 text-left transition-colors hover:bg-surface-2/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary/40 sm:px-8"
+                    className="flex w-full items-start justify-between gap-4 px-6 py-6 text-left transition-colors hover:bg-[#E9E8F8]/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#8DB9F0]/60 sm:px-8"
                   >
                     <div className="min-w-0">
                       <p className="flex items-center gap-2 text-sm font-medium text-primary">
@@ -246,12 +249,11 @@ export function OpenPositions() {
                       </motion.div>
                     ) : null}
                   </AnimatePresence>
-                </article>
-              </Reveal>
-            );
-          })}
-        </div>
-      </Container>
-    </Section>
+              </article>
+            </StaggerItem>
+          );
+        })}
+      </Stagger>
+    </PremiumSection>
   );
 }

@@ -1,7 +1,8 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { useInView, useReducedMotion } from 'framer-motion';
+import { motion, useInView, useReducedMotion } from 'framer-motion';
+import { EASE_OUT_EXPO } from '@/lib/motion';
 import { BookOpen, Briefcase, CalendarDays, GraduationCap, Presentation, UserCheck, type LucideIcon } from 'lucide-react';
 import { env } from '@/lib/env';
 import type { CompanyStatistics } from '@/lib/company-statistics';
@@ -25,10 +26,7 @@ function Counter({ value, started }: { value: number; started: boolean }) {
 
   useEffect(() => {
     if (!started) return;
-    if (reduceMotion) {
-      setDisplay(value);
-      return;
-    }
+    if (reduceMotion) return;
     const duration = 1400;
     const start = performance.now();
     let raf = 0;
@@ -42,12 +40,13 @@ function Counter({ value, started }: { value: number; started: boolean }) {
     return () => cancelAnimationFrame(raf);
   }, [started, value, reduceMotion]);
 
-  return <>{formatNumber(display)}</>;
+  return <>{formatNumber(reduceMotion ? value : display)}</>;
 }
 
 export function CompanyStats() {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, margin: '-80px' });
+  const reduceMotion = useReducedMotion();
   const [stats, setStats] = useState<CompanyStatistics | null>(null);
   const [failed, setFailed] = useState(false);
   const [loaded, setLoaded] = useState(false);
@@ -74,18 +73,24 @@ export function CompanyStats() {
   if (failed) return null;
 
   return (
-    <div ref={ref} className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
-      {STAT_ITEMS.map((item) => (
-        <div
+    <div ref={ref} className="grid grid-cols-2 gap-3 sm:gap-4 sm:grid-cols-3 lg:grid-cols-6">
+      {STAT_ITEMS.map((item, i) => (
+        <motion.div
           key={item.key}
-          className="rounded-2xl border border-white/10 bg-white/5 px-5 py-6 text-center backdrop-blur-sm"
+          initial={reduceMotion ? false : { opacity: 0, y: 24, scale: 0.94 }}
+          whileInView={{ opacity: 1, y: 0, scale: 1 }}
+          viewport={{ once: true, margin: '-60px' }}
+          transition={{ duration: 0.7, delay: i * 0.07, ease: EASE_OUT_EXPO }}
+          className="group relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.05] px-4 py-6 text-center backdrop-blur-xl transition-all duration-500 hover:-translate-y-1 hover:border-[#8DB9F0]/30 hover:bg-white/[0.09]"
         >
-          <item.icon className="mx-auto size-5 text-brand-soft" aria-hidden />
-          <p className="mt-3 text-3xl font-bold tracking-tight text-white sm:text-4xl">
+          <span className="mx-auto flex size-10 items-center justify-center rounded-xl bg-linear-to-br from-[#8DB9F0]/25 to-[#F5B69E]/20 text-[#8DB9F0] ring-1 ring-inset ring-white/10 transition-transform duration-500 group-hover:scale-110">
+            <item.icon className="size-[18px]" aria-hidden />
+          </span>
+          <p className="mt-4 bg-linear-to-b from-white to-[#8DB9F0] bg-clip-text text-3xl font-extrabold tracking-tight text-transparent sm:text-4xl">
             {loaded && stats ? <Counter value={stats[item.key]} started={inView} /> : <span className="inline-block h-9 w-16 animate-pulse rounded-md bg-white/15" aria-hidden />}
           </p>
-          <p className="mt-2 text-sm font-medium text-white/60">{item.label}</p>
-        </div>
+          <p className="mt-2 text-[13px] font-medium text-white/60">{item.label}</p>
+        </motion.div>
       ))}
     </div>
   );

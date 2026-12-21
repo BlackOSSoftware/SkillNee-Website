@@ -1,42 +1,27 @@
 import Image from 'next/image';
-import { Reveal } from '@/components/motion/reveal';
-import { Container, Section } from '@/components/ui/section';
+import { Stagger, StaggerItem } from '@/components/about-kit/motion';
+import { PremiumHeading, PremiumSection } from '@/components/about-kit/primitives';
 import { ABOUT_CLIENTS } from '@/lib/about';
-import { cn } from '@/lib/cn';
 
 export function ClientLogos() {
   return (
-    <Section className="bg-surface">
-      <Container>
-        <Reveal className="mx-auto max-w-2xl text-center">
-          <h2 className="text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
-            Trusted by Industry Leaders
-          </h2>
-          <p className="mt-4 text-base leading-7 text-ink-muted sm:text-lg">
-            Building professional connections across the pharmaceutical, life sciences and
-            healthcare industries.
-          </p>
-        </Reveal>
+    <PremiumSection>
+      <PremiumHeading
+        align="center"
+        eyebrow="Our Network"
+        title="Trusted by *Industry Leaders.*"
+        description="Building professional connections across the pharmaceutical, life sciences and healthcare industries."
+      />
 
-        <Reveal delay={0.12}>
-          <ul className="mt-8 flex flex-wrap items-center justify-center gap-x-10 gap-y-8 sm:gap-x-14">
-            {ABOUT_CLIENTS.map((client) => (
-              <li
-                key={client.name}
-                className="flex h-14 w-36 items-center justify-center rounded-xl border border-line/70 bg-white px-5 transition-all duration-300 hover:-translate-y-1 hover:border-primary/30 hover:shadow-card sm:h-16 sm:w-44"
-              >
-                <Image
-                  src={client.logo}
-                  alt={client.alt}
-                  width={700}
-                  height={300}
-                  className={cn('h-8 w-auto max-w-full object-contain sm:h-9')}
-                />
-              </li>
-            ))}
-          </ul>
-        </Reveal>
-      </Container>
-    </Section>
+      <Stagger as="ul" className="mt-8 flex flex-wrap items-center justify-center gap-3 sm:gap-4">
+        {ABOUT_CLIENTS.map((client) => (
+          <StaggerItem as="li" key={client.name}>
+            <div className="flex h-16 w-36 items-center justify-center rounded-2xl border border-[#d8d5ee] bg-white px-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#8DB9F0] hover:shadow-[0_20px_40px_-24px_rgb(47_90_148/0.6)] sm:h-[72px] sm:w-44">
+              <Image src={client.logo} alt={client.alt} width={700} height={300} className="h-8 w-auto max-w-full object-contain sm:h-9" />
+            </div>
+          </StaggerItem>
+        ))}
+      </Stagger>
+    </PremiumSection>
   );
 }

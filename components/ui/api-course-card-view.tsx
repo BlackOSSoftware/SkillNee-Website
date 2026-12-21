@@ -10,7 +10,7 @@ import { mediaUrl } from '@/lib/media';
 import type { CourseCardData } from '@/lib/courses';
 import { cn } from '@/lib/cn';
 import { EASE_OUT_EXPO } from '@/lib/motion';
-import { formatDuration, formatPrice, LEVEL_LABELS, TYPE_LABELS, typeBadgeTone } from './api-course-card-helpers';
+import { formatDuration, LEVEL_LABELS, TYPE_LABELS } from './api-course-card-helpers';
 
 function PriceBlock({ course }: { course: CourseCardData }) {
   const pricing = course.pricing;
@@ -281,14 +281,14 @@ export function ApiCourseCardView({
   const card = variant === 'horizontal' ? horizontalCard : (
     <article
       className={cn(
-        'group relative flex h-full flex-col overflow-hidden rounded-2xl border border-line/70 bg-surface shadow-card transition-all duration-300 ease-out hover:-translate-y-1 hover:border-primary/30 hover:shadow-pop',
+        'group relative flex h-full flex-col overflow-hidden rounded-[22px] border border-white bg-white shadow-[0_18px_40px_-28px_rgb(30_41_80/0.55)] ring-1 ring-transparent transition-all duration-500 ease-out hover:-translate-y-1.5 hover:shadow-[0_30px_60px_-30px_rgb(47_90_148/0.65)] hover:ring-[#8DB9F0]',
         className
       )}
     >
       <Link
         href={detailHref}
         aria-label={`View ${course.title}`}
-        className="absolute inset-0 z-[1] rounded-2xl"
+        className="absolute inset-0 z-[1] rounded-[22px]"
       />
 
       {/* Thumbnail */}
@@ -301,11 +301,21 @@ export function ApiCourseCardView({
           duration={duration}
           level={level}
         />
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-linear-to-t from-black/20 to-transparent" />
-        <div className="absolute left-3 top-3 flex flex-wrap gap-1.5">
-          {category ? <Badge tone="primary">{category}</Badge> : null}
-          {typeLabel ? <Badge tone={typeBadgeTone(course.courseType)}>{typeLabel}</Badge> : null}
+        <div className="pointer-events-none absolute inset-0 bg-linear-to-t from-slate-950/40 via-transparent to-transparent" />
+        <div className="absolute left-3 top-3 flex max-w-[80%] flex-wrap gap-1.5">
+          {category ? (
+            <span className="inline-flex max-w-full items-center gap-1 truncate rounded-full bg-white/95 px-2.5 py-1 text-[11px] font-bold text-slate-900 shadow-sm backdrop-blur">
+              <GraduationCap className="size-3.5 shrink-0 text-[#2f5a94]" aria-hidden />
+              <span className="truncate">{category}</span>
+            </span>
+          ) : null}
         </div>
+        {typeLabel ? (
+          <span className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-slate-950/55 px-2.5 py-1 text-[11px] font-semibold text-white backdrop-blur-md">
+            {course.courseType === 'LIVE_SESSION' ? <span className="size-1.5 animate-pulse rounded-full bg-[#F5B69E]" aria-hidden /> : null}
+            {typeLabel}
+          </span>
+        ) : null}
         {isFree ? (
           <span className="absolute right-3 top-3 rounded-md bg-emerald-500 px-2 py-0.5 text-[11px] font-bold text-white shadow-sm">
             FREE
@@ -314,42 +324,42 @@ export function ApiCourseCardView({
       </div>
 
       {/* Body */}
-      <div className="flex flex-1 flex-col p-5">
-        <h3 className="text-base font-bold leading-snug tracking-tight text-ink transition-colors duration-300 group-hover:text-primary-strong">
+      <div className="flex flex-1 flex-col p-4 sm:p-5">
+        <h3 className="line-clamp-2 text-base font-bold leading-snug tracking-tight text-slate-950 transition-colors duration-300 group-hover:text-[#2f5a94]">
           {course.title}
         </h3>
         {course.shortDescription ? (
-          <p className="mt-2 line-clamp-2 text-sm leading-6 text-ink-muted">{course.shortDescription}</p>
+          <p className="mt-1.5 line-clamp-2 text-sm leading-6 text-slate-600">{course.shortDescription}</p>
         ) : null}
 
         {/* Meta */}
         {(level || duration || language || rating) ? (
-          <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs font-medium text-ink-subtle">
-            {level ? (
-              <span className="inline-flex items-center gap-1.5">
-                <Layers className="size-3.5" aria-hidden />
-                {level}
-              </span>
-            ) : null}
+          <div className="mt-3 flex flex-wrap items-center gap-1.5 text-[12px] font-semibold text-slate-800">
             {duration ? (
-              <span className="inline-flex items-center gap-1.5">
-                <Clock className="size-3.5" aria-hidden />
+              <span className="inline-flex items-center gap-1.5 rounded-lg bg-[#E9E8F8] px-2.5 py-1">
+                <Clock className="size-3.5 text-[#2f5a94]" aria-hidden />
                 {duration}
               </span>
             ) : null}
-            {language ? <span className="capitalize">{language}</span> : null}
+            {level ? (
+              <span className="inline-flex items-center gap-1.5 rounded-lg bg-[#fdeee8] px-2.5 py-1">
+                <Layers className="size-3.5 text-[#a8492b]" aria-hidden />
+                {level}
+              </span>
+            ) : null}
+            {language ? <span className="rounded-lg bg-[#eaf2fd] px-2.5 py-1 capitalize">{language}</span> : null}
             {rating ? (
-              <span className="inline-flex items-center gap-1.5">
+              <span className="inline-flex items-center gap-1 rounded-lg bg-amber-50 px-2.5 py-1">
                 <Star className="size-3.5 fill-amber-400 text-amber-400" aria-hidden />
-                <span className="font-semibold text-ink">{rating}</span>
-                {reviews ? <span>({reviews})</span> : null}
+                {rating}
+                {reviews ? <span className="font-medium text-slate-500">({reviews})</span> : null}
               </span>
             ) : null}
           </div>
         ) : null}
 
         {/* Footer: price + CTA */}
-        <div className="mt-auto flex flex-wrap items-center justify-between gap-x-3 gap-y-3 border-t border-line/60 pt-4">
+        <div className="mt-auto flex flex-wrap items-center justify-between gap-x-3 gap-y-3 border-t border-[#E9E8F8] pt-4">
           <PriceBlock course={course} />
           {ctas}
         </div>

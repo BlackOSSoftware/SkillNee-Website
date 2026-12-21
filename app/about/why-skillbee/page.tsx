@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { PremiumHeading, PremiumSection } from '@/components/about-kit/primitives';
 import { WhySkillBeeHero } from '@/components/why-skillbee/hero';
 import { OurStory } from '@/components/why-skillbee/story';
 import { OurPurpose } from '@/components/why-skillbee/purpose';
@@ -9,8 +10,7 @@ import { Services } from '@/components/why-skillbee/services';
 import { Transparency } from '@/components/why-skillbee/transparency';
 import { WhySkillBeeCta } from '@/components/why-skillbee/cta';
 import { CompanyStats } from '@/components/why-skillbee/company-stats';
-import { Reveal } from '@/components/motion/reveal';
-import { Container, Eyebrow, Section } from '@/components/ui/section';
+import { FadeIn } from '@/components/about-kit/motion';
 
 export const metadata: Metadata = {
   title: 'Why Choose SkillBee Solution | Professional Training & Consultancy',
@@ -19,8 +19,7 @@ export const metadata: Metadata = {
   alternates: { canonical: '/about/why-skillbee' },
   openGraph: {
     title: 'Why Choose SkillBee Solution | Professional Training & Consultancy',
-    description:
-      'Professional training and consultancy for pharmaceutical, clinical research, medical device and IT professionals.',
+    description: 'Professional training and consultancy for pharmaceutical, clinical research, medical device and IT professionals.',
     url: '/about/why-skillbee',
     type: 'website',
   },
@@ -39,23 +38,17 @@ export default function WhySkillBeePage() {
       <Services />
       <Transparency />
 
-      <Section className="bg-navy">
-        <Container>
-          <Reveal className="mx-auto max-w-3xl text-center">
-            <Eyebrow tone="brand" className="text-center">Our Journey in Numbers</Eyebrow>
-            <h2 className="mt-4 text-3xl font-semibold tracking-tight text-white sm:text-4xl">
-              Our Journey in Numbers.
-            </h2>
-            <p className="mt-4 text-base leading-7 text-white/65">
-              Every number represents the people, learning experiences and professional
-              relationships that contribute to the SkillBee journey.
-            </p>
-          </Reveal>
-          <Reveal delay={0.15} className="mt-8">
-            <CompanyStats />
-          </Reveal>
-        </Container>
-      </Section>
+      <PremiumSection>
+        <PremiumHeading
+          align="center"
+          eyebrow="Our Journey in Numbers"
+          title="Every Number Tells a *Story of Growth.*"
+          description="Each figure represents the people, learning experiences and professional relationships that make up the SkillBee journey."
+        />
+        <FadeIn delay={0.15} className="mt-8">
+          <CompanyStats />
+        </FadeIn>
+      </PremiumSection>
 
       <WhySkillBeeCta />
     </>

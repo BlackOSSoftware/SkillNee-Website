@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { CourseCatalog } from '@/components/catalog/course-catalog';
-import { PageHeader } from '@/components/ui/page-header';
+import { CoursesHero } from '@/components/catalog/courses-hero';
 import { getPublicCategories, type CourseListParams } from '@/lib/courses';
 import { SeoJsonLd } from '@/components/seo/json-ld';
 import { resolveSeo, seoToMetadata } from '@/lib/seo';
@@ -37,11 +37,7 @@ export default async function CoursesPage({ searchParams }: { searchParams: Sear
   return (
     <>
       <SeoJsonLd seo={seo} />
-      <PageHeader
-        title="All Courses"
-        description="Explore every SkillBee course — filter by category, level or type."
-        breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'All Courses' }]}
-      />
+      <CoursesHero categoryCount={categories.length} />
       <CourseCatalog params={params} categories={categories} />
     </>
   );

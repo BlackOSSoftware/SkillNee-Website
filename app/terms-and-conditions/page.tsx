@@ -20,7 +20,7 @@ export default function TermsAndConditionsPage() {
       />
       <Section>
         <Container className="max-w-3xl">
-          <div className="space-y-12">
+          <div className="space-y-8">
             <LegalSection heading="Introduction">
               <p>
                 The Website Owner, including subsidiaries and affiliates (&ldquo;Website&rdquo; or &ldquo;Website

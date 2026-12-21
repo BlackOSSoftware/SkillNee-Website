@@ -12,7 +12,7 @@ interface AuthShellProps {
 export function AuthShell({ title, description, children, footer }: AuthShellProps) {
   return (
     <Section className="bg-canvas">
-      <Container className="flex justify-center py-10 sm:py-14">
+      <Container className="flex justify-center py-10 sm:py-10">
         <Card className="w-full max-w-md p-6 sm:p-8">
           <h1 className="text-2xl font-bold tracking-tight text-ink">{title}</h1>
           <p className="mt-2 text-sm leading-6 text-ink-muted">{description}</p>

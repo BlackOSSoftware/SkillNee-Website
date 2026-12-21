@@ -4,7 +4,7 @@ import { EmptyState } from '@/components/ui/states';
 import { ApiCourseCard } from '@/components/ui/api-course-card';
 import { CourseDiscovery } from '@/components/catalog/course-discovery';
 import { getPublicCourses, type CourseCategory, type CourseListParams } from '@/lib/courses';
-import { Container, Section } from '@/components/ui/section';
+import { Container } from '@/components/ui/section';
 
 function buildHref(params: CourseListParams, page: number) {
   const sp = new URLSearchParams();
@@ -33,8 +33,11 @@ export async function CourseCatalog({
   const total = pagination?.total ?? courses.length;
 
   return (
-    <Section>
-      <Container>
+    <section className="relative overflow-hidden bg-[#f3f2fc] py-8 sm:py-10 lg:py-12">
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(rgb(47_90_148/0.07)_1px,transparent_1px)] bg-size-[22px_22px]" aria-hidden />
+      <div className="pointer-events-none absolute -left-40 top-20 size-[420px] rounded-full bg-[#8DB9F0]/25 blur-[110px]" aria-hidden />
+      <div className="pointer-events-none absolute -right-40 bottom-10 size-[420px] rounded-full bg-[#F5B69E]/20 blur-[110px]" aria-hidden />
+      <Container className="relative">
         <CourseDiscovery
           categories={categories}
           params={params}
@@ -42,7 +45,7 @@ export async function CourseCatalog({
           total={total}
         >
           {courses.length ? (
-            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-3">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
               {courses.map((course, index) => (
                 <ApiCourseCard key={course.id} course={course} index={index} />
               ))}
@@ -56,9 +59,9 @@ export async function CourseCatalog({
           )}
 
           {pagination && pagination.totalPages > 1 ? (
-            <div className="mt-10 flex items-center justify-center gap-2">
+            <div className="mx-auto mt-8 flex w-fit items-center justify-center gap-2 rounded-full border border-white bg-white/80 p-1.5 shadow-[0_18px_40px_-30px_rgb(30_41_80/0.5)] backdrop-blur-xl">
               {pagination.hasPreviousPage ? (
-                <ButtonLink href={buildHref(params, pagination.page - 1)} variant="secondary" size="sm">
+                <ButtonLink href={buildHref(params, pagination.page - 1)} variant="secondary" size="sm" className="rounded-full!">
                   <ChevronLeft className="size-4" aria-hidden />
                   Previous
                 </ButtonLink>
@@ -67,11 +70,11 @@ export async function CourseCatalog({
                   Previous
                 </Button>
               )}
-              <span className="px-2 text-sm text-ink-muted">
+              <span className="px-2 text-sm font-semibold text-slate-700">
                 Page {pagination.page} of {pagination.totalPages}
               </span>
               {pagination.hasNextPage ? (
-                <ButtonLink href={buildHref(params, pagination.page + 1)} variant="secondary" size="sm">
+                <ButtonLink href={buildHref(params, pagination.page + 1)} variant="secondary" size="sm" className="rounded-full!">
                   Next
                   <ChevronRight className="size-4" aria-hidden />
                 </ButtonLink>
@@ -84,6 +87,6 @@ export async function CourseCatalog({
           ) : null}
         </CourseDiscovery>
       </Container>
-    </Section>
+    </section>
   );
 }

@@ -61,13 +61,12 @@ function Avatar({ review }: { review: TestimonialReview }) {
 
 export function ReviewCard({ review }: { review: TestimonialReview }) {
   const [expanded, setExpanded] = useState(false);
-  const reduceMotion = useReducedMotion();
   const text = review.reviewText?.trim() || '';
   const isLong = text.length > 320;
   const shown = isLong && !expanded ? `${text.slice(0, 320).trimEnd()}…` : text;
 
   return (
-    <Card className="flex h-full flex-col p-6 transition-shadow duration-300 hover:shadow-pop">
+    <div className="group flex h-full flex-col rounded-[24px] border border-slate-200/80 bg-white/90 p-6 shadow-[0_12px_32px_-22px_rgb(15_23_42/0.3)] backdrop-blur-xl transition-all duration-500 hover:-translate-y-1 hover:border-[#8DB9F0]/70 hover:shadow-[0_30px_60px_-30px_rgb(70_110_180/0.35)]">
       <div className="flex items-start justify-between gap-3">
         <Quote className="size-6 text-primary/30" aria-hidden />
         <Stars rating={review.rating} />
@@ -129,7 +128,7 @@ export function ReviewCard({ review }: { review: TestimonialReview }) {
           </a>
         ) : null}
       </div>
-    </Card>
+    </div>
   );
 }
 

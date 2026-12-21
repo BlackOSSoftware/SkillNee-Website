@@ -47,7 +47,7 @@ export async function StudentTestimonialsSection() {
           </p>
         </Reveal>
 
-        <Reveal delay={0.15} className="mt-12">
+        <Reveal delay={0.15} className="mt-8">
           <TestimonialsSlider testimonials={testimonials} />
         </Reveal>
       </Container>

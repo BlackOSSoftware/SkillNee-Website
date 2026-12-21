@@ -45,21 +45,23 @@ export interface NavItem {
   label: string;
   href: string;
   icon?: LucideIcon;
+  /** One-line summary shown in the header mega menu. */
+  description?: string;
   children?: NavItem[];
 }
 
 export const ABOUT_NAV: NavItem[] = [
-  { label: 'Why SkillBee', href: '/about/why-skillbee', icon: Sparkles },
-  { label: 'Company', href: '/about/company', icon: Building2 },
-  { label: 'Our Business', href: '/about/our-business', icon: Handshake },
-  { label: 'Career', href: '/about/career', icon: Rocket },
-  { label: 'Testimonials', href: '/about/testimonials', icon: Star },
+  { label: 'Why SkillBee', href: '/about/why-skillbee', icon: Sparkles, description: 'What makes our training different' },
+  { label: 'Company', href: '/about/company', icon: Building2, description: 'Our story, mission and team' },
+  { label: 'Our Business', href: '/about/our-business', icon: Handshake, description: 'Industries and partners we serve' },
+  { label: 'Career', href: '/about/career', icon: Rocket, description: 'Open roles — grow with us' },
+  { label: 'Testimonials', href: '/about/testimonials', icon: Star, description: 'Hear it from our learners' },
 ];
 
 export const COURSES_NAV: NavItem[] = [
-  { label: 'Free Courses', href: '/courses?courseType=FREE', icon: Gift },
-  { label: 'Recorded Courses', href: '/prerecorded-courses', icon: MonitorPlay },
-  { label: 'Live Sessions', href: '/live-sessions', icon: Video },
+  { label: 'Free Courses', href: '/courses?courseType=FREE', icon: Gift, description: 'Start learning at zero cost' },
+  { label: 'Recorded Courses', href: '/prerecorded-courses', icon: MonitorPlay, description: 'Learn at your own pace, anytime' },
+  { label: 'Live Sessions', href: '/live-sessions', icon: Video, description: 'Instructor-led classes in real time' },
 ];
 
 export const PRIMARY_NAV: NavItem[] = [

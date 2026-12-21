@@ -1,61 +1,36 @@
-import { ArrowRight, Phone } from 'lucide-react';
-import { ButtonLink } from '@/components/ui/button';
-import { Reveal } from '@/components/motion/reveal';
-import { Container, Eyebrow } from '@/components/ui/section';
+import { ArrowRight, Briefcase, GraduationCap, LineChart } from 'lucide-react';
+import { GlassBadge, HeroChip, PremiumHero } from '@/components/about-kit/premium-hero';
+import { PremiumLink } from '@/components/about-kit/primitives';
 
 export function CompanyHero() {
   return (
-    <section className="relative overflow-hidden bg-navy text-white">
-      <div className="pointer-events-none absolute -top-32 right-0 h-96 w-96 rounded-full bg-brand/20 blur-3xl" aria-hidden />
-      <div className="pointer-events-none absolute -bottom-40 -left-24 h-96 w-96 rounded-full bg-accent/20 blur-3xl" aria-hidden />
-
-      <Container className="relative grid items-center gap-12 py-10 sm:py-12 lg:grid-cols-[1.05fr_0.95fr] lg:py-14">
-        <div>
-          <Reveal>
-            <Eyebrow tone="brand">The Company</Eyebrow>
-            <h1 className="mt-5 text-4xl font-bold leading-[1.1] tracking-tight sm:text-5xl">
-              SkillBee Solution — Learning, Industry Expertise and Career Growth Under One Roof.
-            </h1>
-            <p className="mt-6 max-w-xl text-base leading-7 text-white/70 sm:text-lg sm:leading-8">
-              We are a professional training and consultancy organization helping individuals and
-              businesses across pharmaceutical, clinical research and medical device industries.
-            </p>
-            <p className="mt-4 max-w-xl text-sm leading-6 text-white/55 sm:text-base">
-              From structured certification programs to hands-on industry consultancy and placement
-              support, our work is guided by practical knowledge, quality and long-term outcomes.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <ButtonLink href="/about/our-business" size="lg">
-                Explore Our Business
-                <ArrowRight className="size-4" aria-hidden />
-              </ButtonLink>
-              <ButtonLink href="/contact" variant="outline-light" size="lg">
-                <Phone className="size-4" aria-hidden />
-                Talk to Our Team
-              </ButtonLink>
-            </div>
-          </Reveal>
-        </div>
-
-        <Reveal delay={0.15}>
-          <div className="relative">
-            <div className="overflow-hidden rounded-3xl border border-white/10 shadow-pop">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/company/hero-visual.jpg"
-                alt="SkillBee's learning, consultancy and career support team at work"
-                width={1200}
-                height={800}
-                className="h-full w-full object-cover"
-              />
-            </div>
-            <div className="absolute -bottom-5 -left-4 rounded-2xl border border-white/10 bg-navy-2/90 px-5 py-4 shadow-pop backdrop-blur sm:-left-8">
-              <p className="text-2xl font-bold text-brand-soft">SkillBee Solution</p>
-              <p className="text-xs text-white/60">Training · Consultancy · Career Support</p>
-            </div>
-          </div>
-        </Reveal>
-      </Container>
-    </section>
+    <PremiumHero
+      breadcrumb="Company"
+      eyebrow="The Company"
+      title="Learning, Industry Expertise and *Career Growth* Under One Roof."
+      description="We are a professional training and consultancy organization helping individuals and businesses across pharmaceutical, clinical research and medical device industries."
+      note="From structured certification programs to hands-on industry consultancy and placement support, our work is guided by practical knowledge, quality and long-term outcomes."
+      actions={
+        <>
+          <PremiumLink href="/about/our-business">
+            Explore Our Business
+            <ArrowRight className="size-4 transition-transform group-hover/btn:translate-x-1" aria-hidden />
+          </PremiumLink>
+          <PremiumLink href="/contact" variant="glass">
+            Talk to Our Team
+          </PremiumLink>
+        </>
+      }
+      chips={
+        <>
+          <HeroChip icon={<GraduationCap className="size-4 text-[#8DB9F0]" aria-hidden />}>Training</HeroChip>
+          <HeroChip icon={<LineChart className="size-4 text-[#F5B69E]" aria-hidden />}>Consultancy</HeroChip>
+          <HeroChip icon={<Briefcase className="size-4 text-[#F5B69E]" aria-hidden />}>Career Support</HeroChip>
+        </>
+      }
+      image={{ src: '/company/hero-visual.jpg', alt: "SkillBee's learning, consultancy and career support team at work" }}
+      badge={{ title: 'SkillBee Solution', subtitle: 'Training · Consultancy · Career Support' }}
+      topBadge={<GlassBadge icon={<LineChart className="size-4" aria-hidden />} title="Three connected pillars" subtitle="One standard of quality" />}
+    />
   );
 }

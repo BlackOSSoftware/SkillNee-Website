@@ -1,13 +1,12 @@
 'use client';
 
 import { useCallback, useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowRight, Loader2, RefreshCw, Star } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Container, Section } from '@/components/ui/section';
 import { cn } from '@/lib/cn';
 import { env } from '@/lib/env';
-import { EASE_OUT_EXPO } from '@/lib/motion';
 import type {
   TestimonialFilter,
   TestimonialReview,
@@ -54,9 +53,9 @@ function SummaryBar({ summary }: { summary: TestimonialsSummary }) {
       {items.map((item) => (
         <div
           key={item.label}
-          className="flex items-center gap-4 rounded-2xl border border-line/70 bg-surface px-5 py-4 shadow-card"
+          className="group flex items-center gap-4 rounded-[22px] border border-white bg-white/80 px-6 py-5 shadow-[0_20px_50px_-30px_rgb(15_23_42/0.35)] backdrop-blur-xl transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_30px_60px_-30px_rgb(70_110_180/0.4)]"
         >
-          <span className="flex size-11 items-center justify-center rounded-xl bg-primary/10 text-primary">
+          <span className="flex size-12 items-center justify-center rounded-2xl bg-linear-to-br from-[#8DB9F0] to-[#b3cdf4] text-[#16233f] shadow-[0_12px_24px_-12px_rgb(70_110_180/0.8)] transition-transform duration-500 group-hover:scale-110 group-hover:-rotate-6">
             <Star className="size-5" aria-hidden />
           </span>
           <div>
@@ -73,7 +72,6 @@ function SummaryBar({ summary }: { summary: TestimonialsSummary }) {
 }
 
 export function FeedBrowser({ initial }: { initial: TestimonialsFeed | null }) {
-  const reduceMotion = useReducedMotion();
   const [filter, setFilter] = useState<TestimonialFilter>('all');
   const [reviews, setReviews] = useState<TestimonialReview[]>(initial?.reviews ?? []);
   const [summary, setSummary] = useState<TestimonialsSummary | null>(initial?.summary ?? null);
@@ -116,7 +114,7 @@ export function FeedBrowser({ initial }: { initial: TestimonialsFeed | null }) {
   const hasMore = page < totalPages;
 
   return (
-    <Section>
+    <Section className="relative overflow-hidden bg-canvas pt-12">
       <Container>
         {summary ? <SummaryBar summary={summary} /> : null}
 
@@ -130,10 +128,10 @@ export function FeedBrowser({ initial }: { initial: TestimonialsFeed | null }) {
               aria-selected={filter === f.value}
               onClick={() => changeFilter(f.value)}
               className={cn(
-                'rounded-full border px-4 py-2 text-sm font-medium transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40',
+                'rounded-full px-5 py-2.5 text-sm font-semibold transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8DB9F0]/60',
                 filter === f.value
-                  ? 'border-primary bg-primary text-white shadow-pop'
-                  : 'border-line/80 bg-surface text-ink-muted hover:border-primary/40 hover:text-ink'
+                  ? 'bg-linear-to-r from-[#8DB9F0] via-[#b7c8f3] to-[#F5B69E] text-[#16233f] shadow-[0_14px_30px_-12px_rgb(70_110_180/0.8)]'
+                  : 'border border-slate-200 bg-white text-slate-600 hover:-translate-y-0.5 hover:border-[#8DB9F0] hover:text-slate-950'
               )}
             >
               {f.label}
@@ -143,7 +141,7 @@ export function FeedBrowser({ initial }: { initial: TestimonialsFeed | null }) {
 
         {/* States */}
         {error ? (
-          <div className="mt-8 flex flex-col items-center gap-4 rounded-2xl border border-dashed border-line bg-surface-2/40 px-6 py-14 text-center">
+          <div className="mt-8 flex flex-col items-center gap-4 rounded-2xl border border-dashed border-line bg-surface-2/40 px-6 py-10 text-center">
             <p className="text-sm text-ink-muted">{error}</p>
             <Button variant="secondary" onClick={retry}>
               <RefreshCw className="size-4" aria-hidden />
@@ -157,7 +155,7 @@ export function FeedBrowser({ initial }: { initial: TestimonialsFeed | null }) {
             ))}
           </div>
         ) : reviews.length === 0 ? (
-          <div className="mt-8 rounded-2xl border border-dashed border-line bg-surface-2/40 px-6 py-14 text-center">
+          <div className="mt-8 rounded-2xl border border-dashed border-line bg-surface-2/40 px-6 py-10 text-center">
             <p className="text-sm text-ink-muted">
               {filter === 'google'
                 ? 'No Google reviews are available yet.'

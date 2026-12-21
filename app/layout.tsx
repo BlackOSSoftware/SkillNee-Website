@@ -1,10 +1,9 @@
 import type { Metadata } from 'next';
 import { Plus_Jakarta_Sans } from 'next/font/google';
 import type { ReactNode } from 'react';
-import { AnnouncementBar } from '@/components/layout/announcement-bar';
 import { SiteFooter } from '@/components/layout/site-footer';
 import { SiteHeader } from '@/components/layout/site-header';
-import { SiteTopBar } from '@/components/layout/site-top-bar';
+import { SiteUtilityBar } from '@/components/layout/site-utility-bar';
 import { getPublicAnnouncements } from '@/lib/announcements';
 import { getPublicCategories } from '@/lib/courses';
 import { getNavbarServices } from '@/lib/services';
@@ -38,9 +37,12 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
   return (
     <html lang="en" className={`${plusJakartaSans.variable} h-full scroll-smooth antialiased`}>
       <body className="flex min-h-full flex-col bg-canvas font-sans text-ink">
-        <SiteTopBar settings={siteSettings} />
-        <AnnouncementBar key={announcements.map((item) => item.id).join('|')} announcements={announcements} />
-        <SiteHeader categories={categories} services={navbarServices} />
+        <SiteUtilityBar key={announcements.map((item) => item.id).join('|')} settings={siteSettings} announcements={announcements} />
+        <SiteHeader
+          categories={categories}
+          services={navbarServices}
+          contact={{ phone: siteSettings?.contact?.phone, email: siteSettings?.contact?.email }}
+        />
         <main className="flex-1">{children}</main>
         <SiteFooter settings={siteSettings} categories={categories} />
       </body>

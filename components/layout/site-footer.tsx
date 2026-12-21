@@ -199,7 +199,7 @@ export function SiteFooter({
 
       <Container className="relative">
         {/* Brand + columns */}
-        <div className="grid gap-12 py-12 sm:grid-cols-2 lg:grid-cols-[1.3fr_0.9fr_1fr_1.1fr] lg:gap-10 lg:py-14">
+        <div className="grid gap-8 py-12 sm:grid-cols-2 lg:grid-cols-[1.3fr_0.9fr_1fr_1.1fr] lg:gap-10 lg:py-12">
           <Reveal>
             <div className="max-w-sm">
               <Link href="/" className="inline-flex items-center gap-3 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-soft/60" aria-label="SkillBee home">

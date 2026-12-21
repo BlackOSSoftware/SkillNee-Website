@@ -17,7 +17,7 @@ export function WhyChooseSkillBeeSection() {
           </p>
         </Reveal>
 
-        <Reveal delay={0.15} className="mt-12">
+        <Reveal delay={0.15} className="mt-8">
           <FeatureGrid features={WHY_CHOOSE_FEATURES} />
         </Reveal>
       </Container>

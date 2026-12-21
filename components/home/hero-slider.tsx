@@ -306,8 +306,8 @@ export function HeroSlider({ stats }: { stats: HeroStats }) {
         <path d="M0 95C300 60 560 120 840 100C1080 82 1260 70 1440 90V120H0Z" className="fill-canvas" />
       </svg>
 
-      <Container className="relative pb-20 pt-10 sm:pb-24 sm:pt-12 lg:pb-28 lg:pt-14">
-        <div className="grid items-center gap-12 lg:grid-cols-[50fr_50fr] lg:gap-8">
+      <Container className="relative pb-14 pt-6 sm:pb-16 sm:pt-8 lg:pb-20 lg:pt-10">
+        <div className="grid items-center gap-8 lg:grid-cols-[50fr_50fr] lg:gap-8">
           {/* ── LEFT: content ─────────────────────────────────── */}
           <div className="relative z-10 max-w-xl">
             <AnimatePresence mode="wait" custom={direction}>

@@ -248,7 +248,7 @@ export default async function ServicesPage({ searchParams }: { searchParams: Sea
               </div>
 
               {pagination && pagination.totalPages > 1 ? (
-                <div className="mt-12 flex items-center justify-center gap-3">
+                <div className="mt-8 flex items-center justify-center gap-3">
                   {pagination.hasPreviousPage ? (
                     <ButtonLink href={categoryHref(category, page - 1)} variant="secondary" size="sm">
                       <ChevronLeft className="size-4" aria-hidden />

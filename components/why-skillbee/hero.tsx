@@ -1,62 +1,36 @@
-import { ArrowRight, Phone } from 'lucide-react';
-import { ButtonLink } from '@/components/ui/button';
-import { Reveal } from '@/components/motion/reveal';
-import { Container, Eyebrow } from '@/components/ui/section';
+import { ArrowRight, BadgeCheck, CalendarDays, MapPin, Phone } from 'lucide-react';
+import { GlassBadge, HeroChip, PremiumHero } from '@/components/about-kit/premium-hero';
+import { PremiumLink } from '@/components/about-kit/primitives';
 
 export function WhySkillBeeHero() {
   return (
-    <section className="relative overflow-hidden bg-navy text-white">
-      <div className="pointer-events-none absolute -top-32 right-0 h-96 w-96 rounded-full bg-brand/20 blur-3xl" aria-hidden />
-      <div className="pointer-events-none absolute -bottom-40 -left-24 h-96 w-96 rounded-full bg-accent/20 blur-3xl" aria-hidden />
-
-      <Container className="relative grid items-center gap-12 py-10 sm:py-12 lg:grid-cols-[1.05fr_0.95fr] lg:py-14">
-        <div>
-          <Reveal>
-            <Eyebrow tone="brand">Why SkillBee</Eyebrow>
-            <h1 className="mt-5 text-4xl font-bold leading-[1.1] tracking-tight sm:text-5xl">
-              Building Skills. Creating Opportunities. Empowering Futures.
-            </h1>
-            <p className="mt-6 max-w-xl text-base leading-7 text-white/70 sm:text-lg sm:leading-8">
-              SkillBee brings professional education, industry expertise and career-focused learning
-              together to help individuals develop practical skills and prepare for meaningful
-              professional opportunities.
-            </p>
-            <p className="mt-4 max-w-xl text-sm leading-6 text-white/55 sm:text-base">
-              From industry-oriented training to professional consultancy, we focus on delivering
-              knowledge that creates real value for individuals and organizations.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <ButtonLink href="/courses" size="lg">
-                Explore Our Courses
-                <ArrowRight className="size-4" aria-hidden />
-              </ButtonLink>
-              <ButtonLink href="/contact" variant="outline-light" size="lg">
-                <Phone className="size-4" aria-hidden />
-                Contact Our Team
-              </ButtonLink>
-            </div>
-          </Reveal>
-        </div>
-
-        <Reveal delay={0.15}>
-          <div className="relative">
-            <div className="overflow-hidden rounded-3xl border border-white/10 shadow-pop">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/why-skillbee/hero-visual.jpg"
-                alt="Professionals collaborating and growing their careers together"
-                width={1200}
-                height={800}
-                className="h-full w-full object-cover"
-              />
-            </div>
-            <div className="absolute -bottom-5 -left-4 rounded-2xl border border-white/10 bg-navy-2/90 px-5 py-4 shadow-pop backdrop-blur sm:-left-8">
-              <p className="text-2xl font-bold text-brand-soft">SkillBee Solution</p>
-              <p className="text-xs text-white/60">Professional learning, made practical</p>
-            </div>
-          </div>
-        </Reveal>
-      </Container>
-    </section>
+    <PremiumHero
+      breadcrumb="Why SkillBee"
+      eyebrow="Why SkillBee"
+      title="Building Skills. Creating Opportunities. *Empowering Futures.*"
+      description="SkillBee brings professional education, industry expertise and career-focused learning together to help individuals develop practical skills and prepare for meaningful professional opportunities."
+      note="From industry-oriented training to professional consultancy, we focus on delivering knowledge that creates real value for individuals and organizations."
+      actions={
+        <>
+          <PremiumLink href="/courses">
+            Explore Our Courses
+            <ArrowRight className="size-4 transition-transform group-hover/btn:translate-x-1" aria-hidden />
+          </PremiumLink>
+          <PremiumLink href="/contact" variant="glass">
+            <Phone className="size-4" aria-hidden />
+            Contact Our Team
+          </PremiumLink>
+        </>
+      }
+      chips={
+        <>
+          <HeroChip icon={<CalendarDays className="size-4 text-[#8DB9F0]" aria-hidden />}>Since 2023</HeroChip>
+          <HeroChip icon={<MapPin className="size-4 text-[#F5B69E]" aria-hidden />}>Hyderabad · Indore · Bangalore</HeroChip>
+        </>
+      }
+      image={{ src: '/why-skillbee/hero-visual.jpg', alt: 'Professionals collaborating and growing their careers together' }}
+      badge={{ title: 'SkillBee Solution', subtitle: 'Professional learning, made practical' }}
+      topBadge={<GlassBadge icon={<BadgeCheck className="size-4" aria-hidden />} title="ISO 9001:2015" subtitle="Quality-aligned practices" />}
+    />
   );
 }

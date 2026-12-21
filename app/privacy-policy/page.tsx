@@ -20,7 +20,7 @@ export default function PrivacyPolicyPage() {
       />
       <Section>
         <Container className="max-w-3xl">
-          <div className="space-y-12">
+          <div className="space-y-8">
             <LegalSection heading="Introduction">
               <p>
                 This privacy policy sets out how SkillBee Solution uses and protects any information that you give

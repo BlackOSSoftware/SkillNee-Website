@@ -45,11 +45,14 @@ function serialize(params: CourseListParams, page = 1) {
   return sp.toString();
 }
 
-function FilterGroup({ title, children }: { title: string; children: ReactNode }) {
+function FilterGroup({ title, icon: Icon, children }: { title: string; icon: typeof Layers; children: ReactNode }) {
   return (
-    <div className="border-t border-line/70 pt-5 first:border-t-0 first:pt-0">
-      <h3 className="text-xs font-bold uppercase tracking-wide text-ink-subtle">{title}</h3>
-      <div className="mt-3 space-y-1">{children}</div>
+    <div className="border-t border-[#d8d5ee] pt-4 first:border-t-0 first:pt-0">
+      <h3 className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.16em] text-slate-500">
+        <Icon className="size-3.5 text-[#2f5a94]" aria-hidden />
+        {title}
+      </h3>
+      <div className="mt-2.5 space-y-0.5">{children}</div>
     </div>
   );
 }
@@ -69,20 +72,20 @@ function FilterOption({
       onClick={onClick}
       aria-pressed={active}
       className={cn(
-        'group flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm transition-colors',
+        'group relative flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-left text-sm transition-all duration-200',
         active
-          ? 'bg-primary/10 font-semibold text-ink'
-          : 'font-medium text-ink-muted hover:bg-surface-2 hover:text-ink'
+          ? 'bg-linear-to-r from-[#8DB9F0]/45 via-[#E9E8F8] to-[#F5B69E]/35 font-bold text-slate-950 shadow-[inset_0_0_0_1px_rgb(141_185_240/0.6)]'
+          : 'font-medium text-slate-700 hover:translate-x-0.5 hover:bg-[#f3f2fc] hover:text-slate-950'
       )}
     >
       <span
         className={cn(
-          'flex size-4 shrink-0 items-center justify-center rounded-full border transition-colors',
-          active ? 'border-primary bg-primary text-white' : 'border-line bg-surface'
+          'flex size-[18px] shrink-0 items-center justify-center rounded-md border transition-colors',
+          active ? 'border-transparent bg-linear-to-br from-[#8DB9F0] to-[#F5B69E] text-[#16233f]' : 'border-[#cfcbe8] bg-white group-hover:border-[#8DB9F0]'
         )}
         aria-hidden
       >
-        {active ? <Check className="size-2.5" strokeWidth={3} /> : null}
+        {active ? <Check className="size-3" strokeWidth={3} /> : null}
       </span>
       <span className="truncate">{label}</span>
     </button>
@@ -105,7 +108,7 @@ function FilterPanel({
 }) {
   return (
     <div className="space-y-6">
-      <FilterGroup title="Categories">
+      <FilterGroup title="Categories" icon={Layers}>
         <FilterOption
           label="All Categories"
           active={!values.categoryId}
@@ -121,7 +124,7 @@ function FilterPanel({
         ))}
       </FilterGroup>
 
-      <FilterGroup title="Course Level">
+      <FilterGroup title="Course Level" icon={ChartColumn}>
         {LEVEL_OPTIONS.map((option) => (
           <FilterOption
             key={option.value || 'all'}
@@ -133,7 +136,7 @@ function FilterPanel({
       </FilterGroup>
 
       {showTypeFilter ? (
-        <FilterGroup title="Course Type">
+        <FilterGroup title="Course Type" icon={MonitorPlay}>
           {TYPE_OPTIONS.map((option) => (
             <FilterOption
               key={option.value || 'all'}
@@ -355,8 +358,17 @@ export function CourseDiscovery({
   const [filtersOpen, setFiltersOpen] = useState(false);
   const [searchValue, setSearchValue] = useState(params.search ?? '');
   const [draft, setDraft] = useState<FilterValues>({ categoryId: '', level: '', courseType: '' });
+  const [syncedSearch, setSyncedSearch] = useState(params.search);
   const paramsRef = useRef(params);
-  paramsRef.current = params;
+  useEffect(() => {
+    paramsRef.current = params;
+  });
+
+  // Keep the search box in sync when filters change elsewhere (clear-all, pagination).
+  if (params.search !== syncedSearch) {
+    setSyncedSearch(params.search);
+    setSearchValue(params.search ?? '');
+  }
 
   const navigate = useCallback(
     (updates: Partial<CourseListParams>) => {
@@ -369,11 +381,6 @@ export function CourseDiscovery({
     },
     [pathname, router]
   );
-
-  // Keep the search box in sync when filters change elsewhere (clear-all, pagination).
-  useEffect(() => {
-    setSearchValue(params.search ?? '');
-  }, [params.search]);
 
   // Debounced server-side search.
   useEffect(() => {
@@ -477,12 +484,12 @@ export function CourseDiscovery({
       type="button"
       onClick={openDrawer}
       aria-expanded={filtersOpen}
-      className="inline-flex h-10 items-center gap-2 rounded-lg border border-field-border bg-surface px-4 text-sm font-semibold text-ink shadow-sm transition hover:border-field-border-hover hover:bg-surface-2"
+      className="inline-flex h-11 items-center gap-2 rounded-full border border-[#8DB9F0] bg-white px-5 text-sm font-semibold text-slate-900 shadow-sm transition hover:shadow-[0_12px_24px_-14px_rgb(47_90_148/0.6)]"
     >
-      <SlidersHorizontal className="size-4" aria-hidden />
+      <SlidersHorizontal className="size-4 text-[#2f5a94]" aria-hidden />
       Filters
       {activeFilterCount > 0 ? (
-        <span className="ml-0.5 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-primary px-1.5 text-[11px] font-bold text-white">
+        <span className="ml-0.5 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-linear-to-r from-[#8DB9F0] to-[#F5B69E] px-1.5 text-[11px] font-bold text-[#16233f]">
           {activeFilterCount}
         </span>
       ) : null}
@@ -491,17 +498,14 @@ export function CourseDiscovery({
 
   const searchBox = (
     <div className={cn('relative w-full sm:max-w-sm', isTopbar && 'sm:max-w-xs lg:max-w-sm')}>
-      <Search className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-ink-subtle" aria-hidden />
+      <Search className="pointer-events-none absolute left-4 top-1/2 size-4 -translate-y-1/2 text-[#2f5a94]" aria-hidden />
       <input
         type="search"
         value={searchValue}
         onChange={(event) => setSearchValue(event.target.value)}
         placeholder={isTopbar ? 'Search courses (e.g. CSV, Node.js...)' : 'Search courses by title, category or keyword...'}
         aria-label="Search courses"
-        className={cn(
-          'h-11 w-full border border-field-border bg-surface pl-10 pr-9 text-sm text-ink shadow-sm transition placeholder:text-ink-subtle hover:border-field-border-hover focus:border-primary focus:outline-none focus:ring-4 focus:ring-primary/15',
-          isTopbar ? 'rounded-full' : 'rounded-lg'
-        )}
+        className="h-12 w-full rounded-full border border-[#d8d5ee] bg-white pl-11 pr-10 text-sm text-slate-900 shadow-[0_10px_24px_-18px_rgb(30_41_80/0.5)] transition placeholder:text-slate-500 hover:border-[#8DB9F0] focus:border-[#8DB9F0] focus:outline-none focus:ring-4 focus:ring-[#8DB9F0]/25"
       />
       {searchValue ? (
         <button
@@ -511,7 +515,7 @@ export function CourseDiscovery({
             navigate({ search: undefined });
           }}
           aria-label="Clear search"
-          className="absolute right-2 top-1/2 inline-flex size-7 -translate-y-1/2 items-center justify-center rounded-md text-ink-subtle transition hover:bg-surface-2 hover:text-ink"
+          className="absolute right-2.5 top-1/2 inline-flex size-7 -translate-y-1/2 items-center justify-center rounded-full text-slate-500 transition hover:bg-[#E9E8F8] hover:text-slate-900"
         >
           <X className="size-4" aria-hidden />
         </button>
@@ -588,14 +592,14 @@ export function CourseDiscovery({
                 <button
                   type="button"
                   onClick={clearDraft}
-                  className="inline-flex h-11 flex-1 items-center justify-center rounded-lg border border-field-border bg-surface text-sm font-semibold text-ink transition hover:border-field-border-hover hover:bg-surface-2"
+                  className="inline-flex h-11 flex-1 items-center justify-center rounded-full border border-field-border bg-surface text-sm font-semibold text-ink transition hover:border-field-border-hover hover:bg-surface-2"
                 >
                   Clear Filters
                 </button>
                 <button
                   type="button"
                   onClick={applyFilters}
-                  className="inline-flex h-11 flex-[1.4] items-center justify-center rounded-lg bg-primary text-sm font-bold text-white shadow-sm transition hover:bg-primary-hover"
+                  className="inline-flex h-11 flex-[1.4] items-center justify-center rounded-full bg-linear-to-r from-[#8DB9F0] to-[#F5B69E] text-sm font-bold text-[#16233f] shadow-sm transition hover:brightness-105"
                 >
                   Apply Filters
                 </button>
@@ -648,40 +652,58 @@ export function CourseDiscovery({
 
   return (
     <>
-      <div className="grid gap-8 lg:grid-cols-[minmax(0,20%)_minmax(0,80%)]">
-        {/* Mobile / tablet filter button */}
-        <div className="lg:hidden">{filterButton}</div>
-
+      <div className="grid gap-6 lg:grid-cols-[minmax(0,270px)_minmax(0,1fr)] lg:gap-8">
         {/* Desktop sidebar */}
-        <aside className="hidden lg:sticky lg:top-24 lg:block lg:self-start">
-          <div className="rounded-2xl border border-line/70 bg-surface p-5 shadow-card">
-            <FilterPanel
-              categories={categories}
-              showTypeFilter={showTypeFilter}
-              values={desktopValues}
-              onSelect={desktopSelect}
-            />
+        <motion.aside
+          initial={reduceMotion ? false : { opacity: 0, x: -24 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.7, ease: EASE_OUT_EXPO }}
+          className="hidden lg:sticky lg:top-24 lg:block lg:self-start"
+        >
+          <div className="overflow-hidden rounded-3xl border border-white bg-white/80 shadow-[0_24px_50px_-30px_rgb(30_41_80/0.45)] backdrop-blur-xl">
+            <div className="nav-aurora relative overflow-hidden px-5 py-4 text-white">
+              <div className="pointer-events-none absolute -right-8 -top-10 size-28 rounded-full bg-[#F5B69E]/30 blur-2xl" aria-hidden />
+              <p className="relative flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.18em] text-white/70">
+                <SlidersHorizontal className="size-3.5 text-[#F5B69E]" aria-hidden />
+                Refine results
+              </p>
+              <p className="relative mt-1 text-lg font-bold">Course Categories</p>
+            </div>
+            <div className="max-h-[calc(100vh-14rem)] overflow-y-auto p-4 [scrollbar-width:thin]">
+              <FilterPanel
+                categories={categories}
+                showTypeFilter={showTypeFilter}
+                values={desktopValues}
+                onSelect={desktopSelect}
+              />
+            </div>
             {hasActiveFilters ? (
-              <button
-                type="button"
-                onClick={clearAll}
-                className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-primary-strong transition-colors hover:text-primary"
-              >
-                <X className="size-4" aria-hidden />
-                Clear all filters
-              </button>
+              <div className="border-t border-[#d8d5ee] p-3">
+                <button
+                  type="button"
+                  onClick={clearAll}
+                  className="flex w-full items-center justify-center gap-1.5 rounded-xl bg-slate-950 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#1c2340]"
+                >
+                  <X className="size-4" aria-hidden />
+                  Clear all filters
+                </button>
+              </div>
             ) : null}
           </div>
-        </aside>
+        </motion.aside>
 
         {/* Content */}
         <div className="min-w-0">
           {/* Toolbar */}
-          <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div className="mb-5 flex flex-col gap-3 rounded-3xl border border-white bg-white/70 p-3 shadow-[0_18px_40px_-30px_rgb(30_41_80/0.5)] backdrop-blur-xl sm:flex-row sm:items-center sm:justify-between sm:pl-5">
+            <div className="flex items-center justify-between gap-3">
+              <p className="flex items-baseline gap-2 text-sm font-semibold text-slate-700" aria-live="polite">
+                <span className="bg-linear-to-r from-[#2f5f9e] to-[#b5583a] bg-clip-text text-2xl font-extrabold leading-none text-transparent">{total}</span>
+                {total === 1 ? 'course' : 'courses'} found
+              </p>
+              <div className="lg:hidden">{filterButton}</div>
+            </div>
             {searchBox}
-            <p className="text-sm text-ink-muted" aria-live="polite">
-              <span className="font-semibold text-ink">{total}</span> {total === 1 ? 'course' : 'courses'} found
-            </p>
           </div>
 
           {/* Grid + pagination (server-rendered children) */}

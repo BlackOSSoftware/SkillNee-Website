@@ -56,7 +56,7 @@ function CorporateHero({ service }: { service: PublicServiceDetail }) {
     <section className="relative overflow-hidden bg-navy text-white">
       <div className="pointer-events-none absolute -top-32 right-0 h-96 w-96 rounded-full bg-brand/20 blur-3xl" aria-hidden />
       <div className="pointer-events-none absolute -bottom-40 -left-24 h-96 w-96 rounded-full bg-accent/20 blur-3xl" aria-hidden />
-      <Container className="relative grid items-center gap-12 py-10 sm:py-12 lg:grid-cols-[1.05fr_0.95fr] lg:py-14">
+      <Container className="relative grid items-center gap-8 py-10 sm:py-12 lg:grid-cols-[1.05fr_0.95fr] lg:py-12">
         <Reveal>
           {service.heroSubtitle ? <Eyebrow tone="brand">{service.heroSubtitle}</Eyebrow> : null}
           <h1 className="mt-5 text-4xl font-bold leading-[1.1] tracking-tight text-balance sm:text-5xl">{service.title}</h1>
@@ -220,7 +220,7 @@ function HealthcareHero({ service }: { service: PublicServiceDetail }) {
 function ConsultingHero({ service }: { service: PublicServiceDetail }) {
   return (
     <section className="border-b border-line bg-white">
-      <Container className="py-10 sm:py-12 lg:py-14">
+      <Container className="py-10 sm:py-12 lg:py-12">
         <div className="grid items-end gap-10 lg:grid-cols-[1.2fr_0.8fr]">
           <Reveal>
             {service.heroSubtitle ? <Eyebrow>{service.heroSubtitle}</Eyebrow> : null}
@@ -257,7 +257,7 @@ function ConsultingHero({ service }: { service: PublicServiceDetail }) {
 function MinimalHero({ service }: { service: PublicServiceDetail }) {
   return (
     <section className="bg-white">
-      <Container className="py-10 sm:py-12 lg:py-14">
+      <Container className="py-10 sm:py-12 lg:py-12">
         <Reveal className="mx-auto max-w-3xl text-center">
           {service.heroSubtitle ? <Eyebrow className="text-center">{service.heroSubtitle}</Eyebrow> : null}
           <h1 className="mt-6 text-4xl font-bold leading-[1.05] tracking-tight text-balance text-ink sm:text-6xl">{service.title}</h1>
@@ -271,7 +271,7 @@ function MinimalHero({ service }: { service: PublicServiceDetail }) {
           <CtaButtons primary={service.primaryCTA} secondary={service.secondaryCTA} onDark={false} />
         </Reveal>
         {heroImg(service) ? (
-          <Reveal delay={0.15} className="mx-auto mt-16 max-w-4xl">
+          <Reveal delay={0.15} className="mx-auto mt-10 max-w-4xl">
             <HeroImage
               src={heroImg(service)}
               alt={service.heroImageAlt || service.title}
@@ -289,7 +289,7 @@ function ProcessHero({ service }: { service: PublicServiceDetail }) {
   return (
     <section className="relative overflow-hidden bg-navy text-white">
       <div className="pointer-events-none absolute -top-32 right-0 h-96 w-96 rounded-full bg-brand/20 blur-3xl" aria-hidden />
-      <Container className="relative grid items-center gap-12 py-10 sm:py-12 lg:grid-cols-[1fr_0.9fr] lg:py-14">
+      <Container className="relative grid items-center gap-8 py-10 sm:py-12 lg:grid-cols-[1fr_0.9fr] lg:py-12">
         <Reveal>
           {service.heroSubtitle ? <Eyebrow tone="brand">{service.heroSubtitle}</Eyebrow> : null}
           <h1 className="mt-5 text-4xl font-bold leading-[1.1] tracking-tight text-balance sm:text-5xl">{service.title}</h1>
