@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Smile } from 'lucide-react';
 import { Reveal } from '@/components/motion/reveal';
 import { ServiceFeaturedRow } from '@/components/services/service-featured';
 import { ServiceIndexItem } from '@/components/services/service-index-item';
@@ -70,51 +70,113 @@ export default async function ServicesPage({ searchParams }: { searchParams: Sea
       <SeoJsonLd seo={seo} />
 
       {/* Editorial hero */}
-      <section className="relative overflow-hidden bg-navy text-white">
-        <div className="pointer-events-none absolute inset-0 opacity-[0.06]" aria-hidden>
-          <div
-            className="absolute inset-0"
-            style={{
-              backgroundImage: 'radial-gradient(circle at 1px 1px, rgb(255 255 255 / 0.4) 1px, transparent 0)',
-              backgroundSize: '32px 32px',
-            }}
-          />
-        </div>
-        <div className="pointer-events-none absolute -top-32 right-0 h-96 w-96 rounded-full bg-brand/20 blur-3xl" aria-hidden />
-        <Container className="relative grid items-center gap-12 py-10 sm:py-12 lg:grid-cols-[1.1fr_0.9fr] lg:py-14">
-          <Reveal>
-            <Eyebrow tone="brand">What we do</Eyebrow>
-            <h1 className="mt-5 text-4xl font-bold leading-[1.08] tracking-tight text-balance sm:text-5xl lg:text-6xl">
-              {heroHeading}
-            </h1>
-            <p className="mt-6 max-w-xl text-base leading-8 text-white/70 sm:text-lg">{heroDescription}</p>
-            <div className="mt-7 flex flex-wrap gap-3">
-              <ButtonLink href="#services-directory" size="lg">
-                Explore services
-                <ArrowRight className="size-4" aria-hidden />
-              </ButtonLink>
-              <ButtonLink href="/contact" variant="secondary" size="lg">
-                Talk to an expert
-              </ButtonLink>
-            </div>
-          </Reveal>
-          <Reveal delay={0.15}>
-            <div className="relative">
-              <div className="overflow-hidden rounded-2xl border border-white/10 shadow-pop">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={mediaUrl(settings?.heroImage) || 'https://res.cloudinary.com/b70pwukh/image/upload/v1797234627/skillbee/services/hero-visual.jpg'}
-                  alt={settings?.heroImageAlt || 'SkillBee professional training and consultancy team'}
-                  className="h-64 w-full object-cover sm:h-80 lg:h-96"
-                  loading="eager"
-                />
+      <section className="relative overflow-hidden border-b border-line/60 bg-white text-ink">
+        <Container className="relative pt-10 pb-8 sm:pt-12 sm:pb-10 lg:pt-14 lg:pb-10">
+          <div className="grid items-center gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-12">
+            <Reveal>
+              <h1 className="max-w-xl text-4xl font-extrabold uppercase leading-[1.06] tracking-[-0.025em] text-ink sm:text-5xl lg:text-[3.5rem]">
+                {heroHeading}
+              </h1>
+              <p className="mt-4 max-w-lg text-sm leading-6 text-ink-muted sm:text-base sm:leading-7">
+                {heroDescription}
+              </p>
+            </Reveal>
+
+            <Reveal delay={0.12} className="relative flex flex-col items-start lg:items-end">
+              {/* Speech-bubble CTA card */}
+              <div className="relative z-10 w-full max-w-[300px] rounded-2xl border-[1.5px] border-ink/80 bg-white px-6 py-5 shadow-sm lg:mr-20">
+                <p className="text-sm font-bold leading-snug text-ink sm:text-[15px]">
+                  Validation &amp; compliance for regulated teams?
+                </p>
+                <div className="mt-3.5 flex flex-wrap items-center gap-x-4 gap-y-2">
+                  <Link
+                    href="#services-directory"
+                    className="group inline-flex items-center gap-2 text-sm font-semibold text-ink transition-colors hover:text-primary-strong"
+                  >
+                    <span className="inline-flex size-6 items-center justify-center rounded-full border border-ink/70 bg-[#E9E8F8] text-ink transition-colors group-hover:border-primary group-hover:bg-primary/25">
+                      <ChevronRight className="size-3.5" aria-hidden />
+                    </span>
+                    See our services
+                  </Link>
+                  <Link
+                    href="/contact"
+                    className="text-xs font-semibold text-ink-subtle underline underline-offset-4 transition-colors hover:text-primary-strong"
+                  >
+                    Talk to an expert
+                  </Link>
+                </div>
+                {/* Speech-bubble pointer */}
+                <svg
+                  className="pointer-events-none absolute -bottom-[15px] right-10 h-4 w-6 text-white"
+                  viewBox="0 0 24 16"
+                  fill="none"
+                  aria-hidden
+                >
+                  <path d="M2 0L16 14L20 0" fill="white" />
+                  <path d="M2 0L16 14L20 0" stroke="currentColor" className="text-ink/80" strokeWidth="1.5" strokeLinejoin="round" />
+                </svg>
               </div>
-              <div className="absolute -bottom-5 -left-5 hidden rounded-xl border border-white/10 bg-navy-2/90 px-5 py-4 backdrop-blur-sm sm:block">
-                <p className="text-2xl font-bold text-white">{pagination?.total ?? services.length}</p>
-                <p className="text-xs font-medium text-white/60">Specialist services</p>
+
+              {/* Minimal editorial line-art illustration */}
+              <div className="mt-2 w-full max-w-[340px] self-end">
+                <svg
+                  viewBox="0 0 360 220"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                  className="h-auto w-full"
+                  aria-hidden
+                >
+                  {/* Round table */}
+                  <ellipse cx="268" cy="148" rx="48" ry="12" fill="#E9E8F8" stroke="#1c2340" strokeWidth="1.6" />
+                  <path d="M268 160V200" stroke="#1c2340" strokeWidth="1.6" />
+                  <ellipse cx="268" cy="202" rx="22" ry="6" fill="#E9E8F8" stroke="#1c2340" strokeWidth="1.6" />
+
+                  {/* Laptop on table */}
+                  <path d="M235 120L244 144H286L294 120H235Z" fill="#ffffff" stroke="#1c2340" strokeWidth="1.6" strokeLinejoin="round" />
+                  <path d="M230 144H296" stroke="#1c2340" strokeWidth="1.8" strokeLinecap="round" />
+                  <path d="M248 128H278M250 134H270" stroke="#8DB9F0" strokeWidth="2" strokeLinecap="round" />
+
+                  {/* Right specialist standing */}
+                  <circle cx="294" cy="48" r="14" fill="#ffffff" stroke="#1c2340" strokeWidth="1.6" />
+                  <path d="M283 41C286 33 302 33 306 42" stroke="#1c2340" strokeWidth="1.6" strokeLinecap="round" />
+                  <circle cx="290" cy="47" r="1.4" fill="#1c2340" />
+                  <circle cx="298" cy="47" r="1.4" fill="#1c2340" />
+                  <path d="M291 53C293 55 296 55 298 53" stroke="#1c2340" strokeWidth="1.4" strokeLinecap="round" />
+                  <path d="M266 74C272 64 282 62 294 62C308 62 318 68 324 84L332 104L312 108L306 94V120H276V92L262 96L266 74Z" fill="#E9E8F8" stroke="#1c2340" strokeWidth="1.6" strokeLinejoin="round" />
+
+                  {/* Validation checklist sheet */}
+                  <path d="M214 54C224 50 236 52 246 50L238 100C228 102 216 100 206 104L214 54Z" fill="#ffffff" stroke="#1c2340" strokeWidth="1.6" strokeLinejoin="round" />
+                  <circle cx="225" cy="82" r="9" fill="#8DB9F0" fillOpacity="0.35" stroke="#1c2340" strokeWidth="1.5" />
+                  <path d="M221 82L224 85L230 78" stroke="#1c2340" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+                  <path d="M218 63H236M216 69H232" stroke="#1c2340" strokeWidth="1.4" strokeLinecap="round" />
+
+                  {/* Left specialist seated */}
+                  <path d="M96 108H126L138 186H104L96 108Z" fill="#ffffff" stroke="#1c2340" strokeWidth="1.6" strokeLinejoin="round" />
+                  <path d="M112 186L106 208M132 186L142 208" stroke="#1c2340" strokeWidth="1.6" strokeLinecap="round" />
+                  <circle cx="152" cy="80" r="14" fill="#ffffff" stroke="#1c2340" strokeWidth="1.6" />
+                  <path d="M138 78C136 66 150 60 162 66C168 70 168 80 162 84" fill="#E9E8F8" stroke="#1c2340" strokeWidth="1.6" />
+                  <path d="M126 102C132 94 144 92 156 94C166 96 176 102 186 112L198 104L204 114L184 128L164 118V140H122L116 124C116 114 120 106 126 102Z" fill="#E9E8F8" stroke="#1c2340" strokeWidth="1.6" strokeLinejoin="round" />
+                  <path d="M122 140H174C186 140 194 148 194 160L188 194L174 192L176 164H132L122 140Z" fill="#ffffff" stroke="#1c2340" strokeWidth="1.6" strokeLinejoin="round" />
+                  <path d="M188 194L204 202L200 210L174 204L174 192" fill="#E9E8F8" stroke="#1c2340" strokeWidth="1.6" strokeLinejoin="round" />
+                </svg>
               </div>
+            </Reveal>
+          </div>
+
+          {/* Bottom horizontal editorial trust bar */}
+          <div className="mt-6 flex items-center gap-4">
+            <div className="h-px w-6 shrink-0 bg-ink/25" aria-hidden />
+            <div className="flex items-center gap-3">
+              <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-full border-[1.5px] border-ink/80 text-ink">
+                <Smile className="size-5" aria-hidden />
+              </span>
+              <p className="text-xs font-medium leading-snug text-ink-muted sm:text-sm">
+                We&rsquo;ve guided pharma &amp; clinical teams — with{' '}
+                <span className="font-bold text-ink">{pagination?.total ?? services.length}+ specialist services</span>.
+              </p>
             </div>
-          </Reveal>
+            <div className="h-px flex-1 bg-ink/25" aria-hidden />
+          </div>
         </Container>
       </section>
 

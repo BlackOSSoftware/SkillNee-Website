@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { ArrowRight, Check } from 'lucide-react';
 import { ButtonLink } from '@/components/ui/button';
 import { Reveal } from '@/components/motion/reveal';
-import { Container, Eyebrow, Section } from '@/components/ui/section';
+import { Container, Eyebrow } from '@/components/ui/section';
 import { mediaUrl } from '@/lib/media';
 import { serviceSectionImage } from '@/lib/service-images';
 import type { PublicServiceSection } from '@/lib/services';
@@ -31,7 +31,7 @@ function SectionShell({
   const subColor = dark || section.background === 'navy' ? 'text-white/60' : 'text-ink-muted';
 
   return (
-    <Section className={bg}>
+    <section className={`border-t border-line/40 py-7 sm:py-9 ${bg}`}>
       <Container>
         {!hideHeading && (section.heading || section.subtitle) ? (
           <Reveal className={section.align === 'center' ? 'mx-auto max-w-2xl text-center' : 'max-w-2xl'}>
@@ -41,18 +41,18 @@ function SectionShell({
               </Eyebrow>
             ) : null}
             {section.heading ? (
-              <h2 className={`mt-3 text-balance text-2xl font-semibold tracking-tight sm:text-3xl ${headingColor}`}>
+              <h2 className={`mt-1.5 text-balance text-2xl font-bold tracking-tight sm:text-[1.75rem] ${headingColor}`}>
                 {section.heading}
               </h2>
             ) : null}
             {section.description ? (
-              <p className={`mt-4 whitespace-pre-line text-base leading-7 ${subColor}`}>{section.description}</p>
+              <p className={`mt-2.5 whitespace-pre-line text-sm leading-6 sm:text-base sm:leading-7 ${subColor}`}>{section.description}</p>
             ) : null}
           </Reveal>
         ) : null}
-        <div className={!hideHeading && (section.heading || section.subtitle || section.description) ? 'mt-8' : ''}>{children}</div>
+        <div className={!hideHeading && (section.heading || section.subtitle || section.description) ? 'mt-6' : ''}>{children}</div>
       </Container>
-    </Section>
+    </section>
   );
 }
 
@@ -60,28 +60,30 @@ function TextImage({ section, serviceSlug }: { section: PublicServiceSection; se
   const imageFirst = section.imagePosition === 'left';
   const imageSrc = mediaUrl(serviceSectionImage(section.image, serviceSlug ?? ''));
   const image = imageSrc ? (
-    // eslint-disable-next-line @next/next/no-img-element
-    <img
-      src={imageSrc}
-      alt={section.imageAlt || section.heading || 'Service section image'}
-      className="aspect-[4/3] w-full rounded-3xl border border-line/60 object-cover shadow-card"
-      loading="lazy"
-    />
+    <div className="overflow-hidden rounded-2xl border border-line/70 bg-surface-2 shadow-card">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={imageSrc}
+        alt={section.imageAlt || section.heading || 'Service section image'}
+        className="aspect-[16/10] max-h-[300px] w-full object-cover"
+        loading="lazy"
+      />
+    </div>
   ) : null;
   const text = (
     <div className="flex flex-col justify-center">
+      {section.subtitle ? <Eyebrow>{section.subtitle}</Eyebrow> : null}
       {section.heading ? (
-        <h2 className="text-balance text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{section.heading}</h2>
+        <h2 className="mt-1.5 text-balance text-2xl font-bold tracking-tight text-ink sm:text-[1.75rem]">{section.heading}</h2>
       ) : null}
-      {section.subtitle ? <p className="mt-2 text-sm font-medium text-primary">{section.subtitle}</p> : null}
       {section.description ? (
-        <p className="mt-4 whitespace-pre-line text-base leading-7 text-ink-muted">{section.description}</p>
+        <p className="mt-3 whitespace-pre-line text-sm leading-6 text-ink-muted sm:text-base sm:leading-7">{section.description}</p>
       ) : null}
     </div>
   );
   if (!image) return <div>{text}</div>;
   return (
-    <div className="grid items-center gap-10 lg:grid-cols-2">
+    <div className="grid items-center gap-6 lg:grid-cols-[1.15fr_0.85fr] lg:gap-8">
       {imageFirst ? <>{image}{text}</> : <>{text}{image}</>}
     </div>
   );
@@ -90,18 +92,24 @@ function TextImage({ section, serviceSlug }: { section: PublicServiceSection; se
 function ItemCard({ item, dark }: { item: PublicServiceSection['items'][number]; dark: boolean }) {
   const bullets = item.bullets ?? [];
   return (
-    <div className={`flex h-full flex-col rounded-2xl border p-6 ${dark ? 'border-white/10 bg-white/5' : 'border-line/70 bg-white shadow-card'}`}>
+    <div
+      className={`group flex h-full flex-col rounded-2xl border p-5 transition-all duration-200 hover:-translate-y-0.5 ${
+        dark
+          ? 'border-white/10 bg-white/5 hover:border-white/25'
+          : 'border-line/70 bg-white shadow-card hover:border-primary/40 hover:shadow-pop'
+      }`}
+    >
       {item.icon ? (
-        <span className={`flex size-11 items-center justify-center rounded-xl ${dark ? 'bg-white/10 text-brand-soft' : 'bg-primary/10 text-primary'}`}>
+        <span className={`flex size-10 items-center justify-center rounded-xl ${dark ? 'bg-white/10 text-brand-soft' : 'bg-primary/12 text-primary ring-1 ring-primary/20'}`}>
           <ServiceIcon name={item.icon} className="size-5" />
         </span>
       ) : null}
-      {itemTitle(item) ? <h3 className={`mt-4 text-base font-semibold ${dark ? 'text-white' : 'text-ink'}`}>{itemTitle(item)}</h3> : null}
+      {itemTitle(item) ? <h3 className={`${item.icon ? 'mt-3' : ''} text-[15px] font-bold leading-snug ${dark ? 'text-white' : 'text-ink'}`}>{itemTitle(item)}</h3> : null}
       {itemDescription(item) ? (
-        <p className={`mt-2 text-sm leading-6 ${dark ? 'text-white/65' : 'text-ink-muted'}`}>{itemDescription(item)}</p>
+        <p className={`mt-1.5 text-sm leading-6 ${dark ? 'text-white/65' : 'text-ink-muted'}`}>{itemDescription(item)}</p>
       ) : null}
       {bullets.length ? (
-        <ul className="mt-4 space-y-2">
+        <ul className="mt-3 space-y-1.5 border-t border-line/50 pt-3">
           {bullets.map((b) => (
             <li key={b} className={`flex items-start gap-2 text-sm ${dark ? 'text-white/75' : 'text-ink'}`}>
               <Check className={`mt-0.5 size-4 shrink-0 ${dark ? 'text-brand-soft' : 'text-primary'}`} aria-hidden />
@@ -111,9 +119,9 @@ function ItemCard({ item, dark }: { item: PublicServiceSection['items'][number];
         </ul>
       ) : null}
       {item.link ? (
-        <Link href={item.link} className={`mt-auto inline-flex items-center gap-1 pt-4 text-sm font-medium ${dark ? 'text-brand-soft hover:text-white' : 'text-primary hover:text-primary/80'}`}>
+        <Link href={item.link} className={`mt-auto inline-flex items-center gap-1 pt-3 text-sm font-semibold ${dark ? 'text-brand-soft hover:text-white' : 'text-primary hover:text-primary/80'}`}>
           {item.linkText || 'Learn more'}
-          <ArrowRight className="size-3.5" aria-hidden />
+          <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden />
         </Link>
       ) : null}
     </div>
@@ -122,9 +130,9 @@ function ItemCard({ item, dark }: { item: PublicServiceSection['items'][number];
 
 function FeaturesGrid({ section, dark }: { section: PublicServiceSection; dark: boolean }) {
   return (
-    <div className={`grid gap-5 sm:grid-cols-2 ${section.items.length > 2 ? 'lg:grid-cols-3' : ''}`}>
+    <div className={`grid gap-4 sm:grid-cols-2 ${section.items.length > 2 ? 'lg:grid-cols-3' : ''}`}>
       {section.items.map((item, i) => (
-        <Reveal key={i} delay={i * 0.06} className="h-full">
+        <Reveal key={i} delay={i * 0.05} className="h-full">
           <ItemCard item={item} dark={dark} />
         </Reveal>
       ))}
@@ -135,9 +143,9 @@ function FeaturesGrid({ section, dark }: { section: PublicServiceSection; dark: 
 function IconGrid({ section, dark }: { section: PublicServiceSection; dark: boolean }) {
   const cols = section.layout === 'timeline' ? 'lg:grid-cols-4' : section.items.length <= 3 ? 'lg:grid-cols-3' : 'lg:grid-cols-4';
   return (
-    <div className={`grid gap-5 sm:grid-cols-2 ${cols}`}>
+    <div className={`grid gap-4 sm:grid-cols-2 ${cols}`}>
       {section.items.map((item, i) => (
-        <Reveal key={i} delay={i * 0.05} className="h-full">
+        <Reveal key={i} delay={i * 0.04} className="h-full">
           <ItemCard item={item} dark={dark} />
         </Reveal>
       ))}
@@ -146,35 +154,49 @@ function IconGrid({ section, dark }: { section: PublicServiceSection; dark: bool
 }
 
 function ProcessSteps({ section, dark }: { section: PublicServiceSection; dark: boolean }) {
+  const cols = section.items.length === 2 ? 'lg:grid-cols-2' : section.items.length >= 4 ? 'lg:grid-cols-4' : 'lg:grid-cols-3';
   return (
-    <div className="relative">
-      <div className="absolute left-[27px] top-4 bottom-4 w-px bg-line/70 lg:hidden" aria-hidden />
-      <ol className="space-y-8">
-        {section.items.map((item, i) => (
-          <Reveal key={i} delay={i * 0.1}>
-            <li className="relative flex gap-5">
-              <span className={`relative z-10 flex size-14 shrink-0 items-center justify-center rounded-2xl border text-lg font-bold ${dark ? 'border-white/15 bg-white/10 text-brand-soft' : 'border-line bg-white text-primary shadow-card'}`}>
+    <ol className={`grid gap-4 sm:grid-cols-2 ${cols}`}>
+      {section.items.map((item, i) => (
+        <Reveal key={i} delay={i * 0.06} className="h-full">
+          <li
+            className={`flex h-full flex-col rounded-2xl border p-5 transition-all duration-200 hover:-translate-y-0.5 ${
+              dark
+                ? 'border-white/10 bg-white/5 hover:border-white/25'
+                : 'border-line/70 bg-white shadow-card hover:border-primary/40 hover:shadow-pop'
+            }`}
+          >
+            <div className="flex items-center gap-3">
+              <span
+                className={`flex size-9 shrink-0 items-center justify-center rounded-xl text-sm font-extrabold ${
+                  dark
+                    ? 'bg-white/10 text-brand-soft ring-1 ring-white/15'
+                    : 'bg-primary/15 text-primary ring-1 ring-primary/25'
+                }`}
+              >
                 {item.step || i + 1}
               </span>
-              <div className="pt-1">
-                <h3 className={`text-lg font-semibold ${dark ? 'text-white' : 'text-ink'}`}>{itemTitle(item)}</h3>
-                {itemDescription(item) ? (
-                  <p className={`mt-1.5 max-w-2xl text-sm leading-6 ${dark ? 'text-white/65' : 'text-ink-muted'}`}>{itemDescription(item)}</p>
-                ) : null}
-              </div>
-            </li>
-          </Reveal>
-        ))}
-      </ol>
-    </div>
+              <h3 className={`text-[15px] font-bold leading-snug ${dark ? 'text-white' : 'text-ink'}`}>
+                {itemTitle(item)}
+              </h3>
+            </div>
+            {itemDescription(item) ? (
+              <p className={`mt-3 text-sm leading-6 ${dark ? 'text-white/65' : 'text-ink-muted'}`}>
+                {itemDescription(item)}
+              </p>
+            ) : null}
+          </li>
+        </Reveal>
+      ))}
+    </ol>
   );
 }
 
 function ServicesGrid({ section, dark }: { section: PublicServiceSection; dark: boolean }) {
   return (
-    <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
       {section.items.map((item, i) => (
-        <Reveal key={i} delay={i * 0.06} className="h-full">
+        <Reveal key={i} delay={i * 0.05} className="h-full">
           <ItemCard item={item} dark={dark} />
         </Reveal>
       ))}
@@ -185,30 +207,10 @@ function ServicesGrid({ section, dark }: { section: PublicServiceSection; dark: 
 function Columns({ section, dark }: { section: PublicServiceSection; dark: boolean }) {
   const cols = section.items.length <= 2 ? 'lg:grid-cols-2' : section.items.length === 3 ? 'lg:grid-cols-3' : 'lg:grid-cols-4';
   return (
-    <div className={`grid gap-6 ${cols}`}>
+    <div className={`grid gap-4 sm:grid-cols-2 ${cols}`}>
       {section.items.map((item, i) => (
-        <Reveal key={i} delay={i * 0.07} className="h-full">
-          <div className={`flex h-full flex-col rounded-2xl border p-6 ${dark ? 'border-white/10 bg-white/5' : 'border-line/70 bg-white shadow-card'}`}>
-            {item.icon ? (
-              <span className={`flex size-10 items-center justify-center rounded-xl ${dark ? 'bg-white/10 text-brand-soft' : 'bg-primary/10 text-primary'}`}>
-                <ServiceIcon name={item.icon} className="size-5" />
-              </span>
-            ) : null}
-            <h3 className={`mt-4 text-base font-semibold ${dark ? 'text-white' : 'text-ink'}`}>{itemTitle(item)}</h3>
-            {itemDescription(item) ? (
-              <p className={`mt-2 text-sm leading-6 ${dark ? 'text-white/65' : 'text-ink-muted'}`}>{itemDescription(item)}</p>
-            ) : null}
-            {(item.bullets ?? []).length ? (
-              <ul className="mt-4 space-y-2">
-                {(item.bullets ?? []).map((b) => (
-                  <li key={b} className={`flex items-start gap-2 text-sm ${dark ? 'text-white/75' : 'text-ink'}`}>
-                    <Check className={`mt-0.5 size-4 shrink-0 ${dark ? 'text-brand-soft' : 'text-primary'}`} aria-hidden />
-                    {b}
-                  </li>
-                ))}
-              </ul>
-            ) : null}
-          </div>
+        <Reveal key={i} delay={i * 0.05} className="h-full">
+          <ItemCard item={item} dark={dark} />
         </Reveal>
       ))}
     </div>
@@ -217,18 +219,23 @@ function Columns({ section, dark }: { section: PublicServiceSection; dark: boole
 
 function Checklist({ section, dark }: { section: PublicServiceSection; dark: boolean }) {
   return (
-    <div className={`rounded-3xl border p-6 sm:p-8 ${dark ? 'border-white/10 bg-white/5' : 'border-line/70 bg-surface shadow-card'}`}>
-      <ul className="grid gap-3 sm:grid-cols-2">
-        {section.items.map((item, i) => (
-          <li key={i} className={`flex items-center gap-3 text-sm font-medium ${dark ? 'text-white/85' : 'text-ink'}`}>
-            <span className={`flex size-6 shrink-0 items-center justify-center rounded-full ${dark ? 'bg-brand-soft/20 text-brand-soft' : 'bg-primary/10 text-primary'}`}>
-              <Check className="size-3.5" aria-hidden />
-            </span>
-            {itemTitle(item)}
-          </li>
-        ))}
-      </ul>
-    </div>
+    <ul className="grid gap-3 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+      {section.items.map((item, i) => (
+        <li
+          key={i}
+          className={`flex items-center gap-2.5 rounded-xl border px-4 py-3 text-sm font-semibold ${
+            dark
+              ? 'border-white/10 bg-white/5 text-white/90'
+              : 'border-line/70 bg-white text-ink shadow-sm'
+          }`}
+        >
+          <span className={`flex size-5 shrink-0 items-center justify-center rounded-full ${dark ? 'bg-brand-soft/20 text-brand-soft' : 'bg-primary/15 text-primary'}`}>
+            <Check className="size-3" strokeWidth={3} aria-hidden />
+          </span>
+          {itemTitle(item)}
+        </li>
+      ))}
+    </ul>
   );
 }
 

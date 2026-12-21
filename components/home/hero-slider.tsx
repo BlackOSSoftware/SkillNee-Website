@@ -1,6 +1,18 @@
 'use client';
 
-import { ArrowRight, BookOpen, Compass, GraduationCap, Sparkles } from 'lucide-react';
+import {
+  ArrowRight,
+  Award,
+  BookOpen,
+  ChartColumn,
+  CirclePlay,
+  Compass,
+  GraduationCap,
+  LayoutGrid,
+  Sparkles,
+  TrendingUp,
+  Trophy,
+} from 'lucide-react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import Image from 'next/image';
 import { useCallback, useEffect, useRef, useState } from 'react';
@@ -23,6 +35,8 @@ interface HeroSlide {
   description: string;
   image: string;
   imageAlt: string;
+  /** Tailwind object-position class used to keep the character framed in the arch. */
+  imagePosition: string;
   icon: typeof Sparkles;
 }
 
@@ -34,8 +48,9 @@ const SLIDES: HeroSlide[] = [
     highlight: 'Shape Your Career Tomorrow.',
     description:
       'Explore industry-focused courses and develop the skills that help you move confidently towards your career goals.',
-    image: '/hero/career-growth.jpg',
-    imageAlt: 'Young professionals collaborating around a laptop',
+    image: '/hero/professional-tablet.png',
+    imageAlt: 'Confident professional holding a tablet',
+    imagePosition: 'object-top',
     icon: GraduationCap,
   },
   {
@@ -45,9 +60,22 @@ const SLIDES: HeroSlide[] = [
     highlight: 'That Set You Apart.',
     description:
       'Discover AI, programming, data science and emerging technologies through practical learning experiences.',
-    image: '/hero/technology-ai.jpg',
-    imageAlt: 'Code displayed on a computer screen',
+    image: '/hero/tech-student.png',
+    imageAlt: 'Friendly tech student holding a laptop',
+    imagePosition: 'object-top',
     icon: Sparkles,
+  },
+  {
+    id: 'clinical',
+    eyebrow: 'Clinical Research',
+    heading: 'Build Your Career in',
+    highlight: 'Clinical Research.',
+    description:
+      'Learn clinical research, pharmacovigilance and life-science skills that top healthcare companies look for.',
+    image: '/hero/clinical-researcher.png',
+    imageAlt: 'Smiling clinical researcher holding a clipboard',
+    imagePosition: 'object-top',
+    icon: Award,
   },
   {
     id: 'professional',
@@ -56,8 +84,9 @@ const SLIDES: HeroSlide[] = [
     highlight: 'Professional Success.',
     description:
       'Upgrade your knowledge, strengthen your expertise and unlock exciting opportunities with SkillBee.',
-    image: '/hero/professional-dev.jpg',
-    imageAlt: 'Professional taking notes and studying',
+    image: '/hero/business-presentation.png',
+    imageAlt: 'Professional presenting business infographics',
+    imagePosition: 'object-[30%_top]',
     icon: BookOpen,
   },
   {
@@ -67,8 +96,9 @@ const SLIDES: HeroSlide[] = [
     highlight: 'Your Pace. Your Future.',
     description:
       'Access quality learning experiences, learn new skills and take the next step towards your ambitions.',
-    image: '/hero/learn-anywhere.jpg',
-    imageAlt: 'Student learning with a laptop',
+    image: '/hero/digital-marketing.png',
+    imageAlt: 'Student showing digital marketing analytics on a phone',
+    imagePosition: 'object-top',
     icon: Compass,
   },
 ];
@@ -226,7 +256,19 @@ export function HeroSlider({ stats }: { stats: HeroStats }) {
     touchStartX.current = null;
   };
 
-  const hasStats = stats.courses > 0 || stats.categories > 0;
+  const statItems = [
+    stats.courses > 0 ? { icon: BookOpen, value: `${stats.courses}+`, label: 'Courses' } : null,
+    stats.categories > 0 ? { icon: LayoutGrid, value: `${stats.categories}+`, label: 'Categories' } : null,
+    { icon: Award, value: 'Free & Premium', label: 'Learning Paths' },
+  ].filter((item): item is { icon: typeof BookOpen; value: string; label: string } => item !== null);
+
+  const float = (distance: number, duration: number, delay = 0) =>
+    reduceMotion
+      ? {}
+      : {
+          animate: { y: [0, -distance, 0] },
+          transition: { duration, repeat: Infinity, ease: 'easeInOut' as const, delay },
+        };
 
   return (
     <section
@@ -249,13 +291,23 @@ export function HeroSlider({ stats }: { stats: HeroStats }) {
         className="pointer-events-none absolute -right-24 bottom-0 size-[420px] rounded-full bg-[#F5B69E]/20 blur-3xl"
         aria-hidden
       />
-      <div
-        className="pointer-events-none absolute left-1/2 top-1/3 size-[360px] -translate-x-1/2 rounded-full bg-[#E9E8F8]/60 blur-3xl"
-        aria-hidden
-      />
 
-      <Container className="relative py-10 sm:py-12 lg:py-14">
-        <div className="grid items-center gap-12 lg:grid-cols-[48fr_52fr] lg:gap-10">
+      {/* Bottom wave */}
+      <svg
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-16 w-full sm:h-24"
+        viewBox="0 0 1440 120"
+        preserveAspectRatio="none"
+        aria-hidden
+      >
+        <path
+          d="M0 70C240 20 480 110 720 80C960 50 1200 10 1440 60V120H0Z"
+          className="fill-primary/15"
+        />
+        <path d="M0 95C300 60 560 120 840 100C1080 82 1260 70 1440 90V120H0Z" className="fill-canvas" />
+      </svg>
+
+      <Container className="relative pb-20 pt-10 sm:pb-24 sm:pt-12 lg:pb-28 lg:pt-14">
+        <div className="grid items-center gap-12 lg:grid-cols-[50fr_50fr] lg:gap-8">
           {/* ── LEFT: content ─────────────────────────────────── */}
           <div className="relative z-10 max-w-xl">
             <AnimatePresence mode="wait" custom={direction}>
@@ -274,16 +326,18 @@ export function HeroSlider({ stats }: { stats: HeroStats }) {
                   animate="show"
                   className="flex flex-col"
                 >
-                  <motion.div variants={staggerItem} className="flex items-center gap-3">
-                    <span className="inline-flex size-9 items-center justify-center rounded-xl bg-primary/15 text-primary ring-1 ring-primary/25">
-                      <SlideIcon className="size-5" aria-hidden />
+                  <motion.div variants={staggerItem}>
+                    <span className="inline-flex items-center gap-2 rounded-full border border-primary/40 bg-surface/80 py-1.5 pl-1.5 pr-4 shadow-sm backdrop-blur">
+                      <span className="inline-flex size-7 items-center justify-center rounded-full bg-primary/20 text-primary">
+                        <SlideIcon className="size-4" aria-hidden />
+                      </span>
+                      <span className="text-sm font-bold text-ink">{slide.eyebrow}</span>
                     </span>
-                    <span className="text-sm font-bold text-ink">{slide.eyebrow}</span>
                   </motion.div>
 
                   <motion.h1
                     variants={staggerItem}
-                    className="mt-5 text-[clamp(2.5rem,4.5vw,3.75rem)] font-extrabold leading-[1.12] tracking-[-0.02em] text-ink"
+                    className="mt-6 text-[clamp(2.6rem,5vw,4.1rem)] font-extrabold leading-[1.06] tracking-[-0.03em] text-ink"
                   >
                     <TypewriterHeading key={slide.id} slide={slide} reduceMotion={reduceMotion} />
                   </motion.h1>
@@ -304,7 +358,7 @@ export function HeroSlider({ stats }: { stats: HeroStats }) {
                       target="_blank"
                       rel="noopener noreferrer"
                       size="lg"
-                      className="group h-12 px-7 text-base"
+                      className="group h-13! rounded-full! px-8! text-base"
                     >
                       Start Learning for Free
                       <ArrowRight
@@ -316,35 +370,36 @@ export function HeroSlider({ stats }: { stats: HeroStats }) {
                       href="/courses"
                       variant="secondary"
                       size="lg"
-                      className="h-12 px-7 text-base"
+                      className="group h-13! rounded-full! border-primary/50! px-7! text-base"
                     >
+                      <CirclePlay
+                        className="size-5 text-primary transition-transform group-hover:scale-110"
+                        aria-hidden
+                      />
                       Explore Courses
                     </ButtonLink>
                   </motion.div>
 
-                  {hasStats ? (
-                    <motion.div
-                      variants={staggerItem}
-                      className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4 border-t border-line/70 pt-6"
-                    >
-                      {stats.courses > 0 ? (
+                  <motion.div
+                    variants={staggerItem}
+                    className="mt-10 flex flex-wrap items-center gap-y-4"
+                  >
+                    {statItems.map(({ icon: StatIcon, value, label }, i) => (
+                      <div
+                        key={label}
+                        className={cn(
+                          'flex items-center gap-3 pr-6',
+                          i > 0 && 'border-l border-line pl-6'
+                        )}
+                      >
+                        <StatIcon className="size-7 shrink-0 text-primary" aria-hidden />
                         <div>
-                          <p className="text-2xl font-extrabold text-ink">{stats.courses}+</p>
-                          <p className="text-xs font-semibold text-ink-subtle">Courses</p>
+                          <p className="text-lg font-extrabold leading-tight text-ink">{value}</p>
+                          <p className="text-xs font-semibold text-ink-subtle">{label}</p>
                         </div>
-                      ) : null}
-                      {stats.categories > 0 ? (
-                        <div>
-                          <p className="text-2xl font-extrabold text-ink">{stats.categories}+</p>
-                          <p className="text-xs font-semibold text-ink-subtle">Categories</p>
-                        </div>
-                      ) : null}
-                      <div>
-                        <p className="text-2xl font-extrabold text-ink">Free &amp; Premium</p>
-                        <p className="text-xs font-semibold text-ink-subtle">Learning Paths</p>
                       </div>
-                    </motion.div>
-                  ) : null}
+                    ))}
+                  </motion.div>
                 </motion.div>
               </motion.div>
             </AnimatePresence>
@@ -370,29 +425,31 @@ export function HeroSlider({ stats }: { stats: HeroStats }) {
 
           {/* ── RIGHT: visual ─────────────────────────────────── */}
           <div className="relative">
-            <div className="relative mx-auto aspect-[4/3.4] w-full max-w-[560px] sm:aspect-[4/3] lg:max-w-none">
-              {/* Abstract background shapes */}
-              <motion.div
-                className="absolute -left-6 -top-6 size-40 rounded-full bg-[#8DB9F0]/30 blur-2xl"
-                animate={reduceMotion ? undefined : { scale: [1, 1.15, 1], opacity: [0.5, 0.8, 0.5] }}
-                transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
+            <div className="relative mx-auto aspect-square w-full max-w-[540px]">
+              {/* Layered circular backdrop */}
+              <div
+                className="absolute left-1/2 top-1/2 size-[92%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary/15"
                 aria-hidden
               />
               <motion.div
-                className="absolute -bottom-8 -right-6 size-48 rounded-full bg-[#F5B69E]/30 blur-2xl"
-                animate={reduceMotion ? undefined : { scale: [1, 1.2, 1], opacity: [0.4, 0.7, 0.4] }}
-                transition={{ duration: 7, repeat: Infinity, ease: 'easeInOut', delay: 1 }}
-                aria-hidden
-              />
-              <motion.div
-                className="absolute left-1/2 top-1/2 size-64 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#E9E8F8]/80 blur-3xl"
-                animate={reduceMotion ? undefined : { scale: [1, 1.1, 1] }}
+                className="absolute left-1/2 top-1/2 size-[74%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-gradient-to-br from-brand-soft/70 to-primary/50"
+                animate={reduceMotion ? undefined : { scale: [1, 1.04, 1] }}
                 transition={{ duration: 8, repeat: Infinity, ease: 'easeInOut' }}
                 aria-hidden
               />
 
-              {/* Image frame — all slides mounted, crossfade active one */}
-              <div className="relative h-full w-full overflow-hidden rounded-[2rem] shadow-pop ring-1 ring-line">
+              {/* Dot grids */}
+              <div
+                className="pointer-events-none absolute left-[18%] top-[4%] size-24 bg-[radial-gradient(var(--primary)_1.5px,transparent_1.5px)] bg-size-[14px_14px] opacity-70"
+                aria-hidden
+              />
+              <div
+                className="pointer-events-none absolute right-0 top-[52%] size-20 bg-[radial-gradient(var(--primary)_1.5px,transparent_1.5px)] bg-size-[14px_14px] opacity-70"
+                aria-hidden
+              />
+
+              {/* Image frame (arch) — all slides mounted, crossfade active one */}
+              <div className="absolute bottom-0 left-1/2 h-[92%] w-[70%] -translate-x-1/2 overflow-hidden rounded-t-full rounded-b-[2.5rem] bg-gradient-to-b from-surface to-surface-2 shadow-pop ring-4 ring-surface/80">
                 {SLIDES.map((s, i) => (
                   <motion.div
                     key={s.id}
@@ -411,49 +468,51 @@ export function HeroSlider({ stats }: { stats: HeroStats }) {
                       alt={i === index ? s.imageAlt : ''}
                       fill
                       priority={i === 0}
-                      sizes="(max-width: 1024px) 90vw, 52vw"
-                      className="object-cover"
+                      sizes="(max-width: 1024px) 70vw, 36vw"
+                      className={cn('object-cover', s.imagePosition)}
                     />
                   </motion.div>
                 ))}
-
-                {/* Gradient overlay for depth */}
-                <div
-                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#1c2340]/25 via-transparent to-transparent"
-                  aria-hidden
-                />
               </div>
 
-              {/* Floating glass card */}
-              <motion.div
-                className="absolute -bottom-5 left-4 right-4 sm:left-6 sm:right-auto sm:w-64"
-                animate={reduceMotion ? undefined : { y: [0, -10, 0] }}
-                transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}
-              >
-                <div className="rounded-2xl border border-white/60 bg-white/70 p-4 shadow-pop backdrop-blur-md">
-                  <div className="flex items-center gap-3">
-                    <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary/15 text-primary ring-1 ring-primary/25">
-                      <BookOpen className="size-5" aria-hidden />
-                    </span>
-                    <div className="min-w-0">
-                      <p className="text-sm font-semibold text-ink">
-                        {stats.courses > 0 ? `${stats.courses}+ Courses` : 'Quality Courses'}
-                      </p>
-                      <p className="text-xs text-ink-muted">Learn at your own pace</p>
-                    </div>
-                  </div>
+              {/* Floating cards */}
+              <motion.div className="absolute left-0 top-[22%] sm:left-[2%]" {...float(10, 5)}>
+                <div className="flex items-center gap-3 rounded-2xl border border-white/70 bg-surface/85 px-4 py-3 shadow-pop backdrop-blur-md">
+                  <span className="inline-flex size-9 items-center justify-center rounded-full bg-primary text-primary-fg">
+                    <CirclePlay className="size-5" aria-hidden />
+                  </span>
+                  <p className="text-sm font-bold leading-tight text-ink">
+                    Learn Anytime
+                    <br />
+                    Anywhere
+                  </p>
                 </div>
               </motion.div>
 
-              {/* Decorative ring */}
-              <div
-                className="pointer-events-none absolute -right-4 -top-4 size-24 rounded-full border-2 border-primary/30"
-                aria-hidden
-              />
-              <div
-                className="pointer-events-none absolute -left-3 -bottom-3 size-16 rounded-full border-2 border-accent/40"
-                aria-hidden
-              />
+              <motion.div className="absolute right-0 top-[14%]" {...float(12, 6, 0.6)}>
+                <div className="relative flex items-center gap-3 rounded-2xl border border-white/70 bg-surface/85 px-4 py-3 shadow-pop backdrop-blur-md">
+                  <ChartColumn className="size-7 text-primary" aria-hidden />
+                  <p className="text-sm font-bold leading-tight text-ink">
+                    Track Your
+                    <br />
+                    Progress
+                  </p>
+                  <TrendingUp className="absolute -right-2 -top-3 size-5 text-success" aria-hidden />
+                </div>
+              </motion.div>
+
+              <motion.div className="absolute bottom-[22%] left-0 sm:-left-[2%]" {...float(9, 5.5, 1.2)}>
+                <div className="flex items-center gap-3 rounded-2xl border border-white/70 bg-surface/85 px-4 py-3 shadow-pop backdrop-blur-md">
+                  <span className="inline-flex size-10 items-center justify-center rounded-xl bg-accent/35 text-ink">
+                    <Trophy className="size-5" aria-hidden />
+                  </span>
+                  <p className="text-sm font-bold leading-tight text-ink">
+                    Achieve
+                    <br />
+                    Your Goals
+                  </p>
+                </div>
+              </motion.div>
             </div>
           </div>
         </div>
