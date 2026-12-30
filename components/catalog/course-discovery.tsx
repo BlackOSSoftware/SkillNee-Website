@@ -669,7 +669,7 @@ export function CourseDiscovery({
               </p>
               <p className="relative mt-1 text-lg font-bold">Course Categories</p>
             </div>
-            <div className="max-h-[calc(100vh-14rem)] overflow-y-auto p-4 [scrollbar-width:thin]">
+            <div className="p-4">
               <FilterPanel
                 categories={categories}
                 showTypeFilter={showTypeFilter}

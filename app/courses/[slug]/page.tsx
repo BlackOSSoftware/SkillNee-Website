@@ -9,7 +9,7 @@ import { PageHeader } from '@/components/ui/page-header';
 import { Container, Section } from '@/components/ui/section';
 import { formatDuration, formatPrice, LEVEL_LABELS, TYPE_LABELS } from '@/components/ui/api-course-card';
 import { getCourseBySlug, getCourseCurriculum } from '@/lib/courses';
-import { studentLoginUrl, studentRegisterUrl } from '@/lib/auth';
+import { studentCourseUrl, studentLoginUrl, studentRegisterUrl } from '@/lib/auth';
 import { mediaUrl } from '@/lib/media';
 import { SeoJsonLd } from '@/components/seo/json-ld';
 import { resolveSeo, seoToMetadata } from '@/lib/seo';
@@ -181,20 +181,33 @@ export default async function CourseDetailsPage(props: { params: Promise<{ slug:
               <h3 className="text-lg font-semibold text-ink">Enrollment</h3>
               <p className="mt-2 text-2xl font-semibold text-ink">{formatPrice(course)}</p>
               <div className="mt-5 space-y-3">
-                {course.courseType === 'LIVE_SESSION' || course.courseType === 'PRE_RECORDED' ? (
+                {course.courseType === 'LIVE_SESSION' && course.enrollmentEligibility === 'application' ? (
                   <ButtonLink href={`/form/?courseId=${encodeURIComponent(course.id)}`} className="w-full">
                     Apply Now
                   </ButtonLink>
+                ) : course.courseType === 'LIVE_SESSION' ? (
+                  <>
+                    <ButtonLink href={`/form/?courseId=${encodeURIComponent(course.id)}`} className="w-full">
+                      Apply Now
+                    </ButtonLink>
+                    <ButtonLink href={studentCourseUrl(course.slug)} target="_blank" rel="noopener noreferrer" variant="secondary" className="w-full">
+                      Buy Now
+                    </ButtonLink>
+                  </>
+                ) : course.courseType === 'PRE_RECORDED' ? (
+                  <>
+                    <ButtonLink href={`/form/?courseId=${encodeURIComponent(course.id)}`} className="w-full">
+                      Apply Now
+                    </ButtonLink>
+                    <ButtonLink href={registerHref} target="_blank" rel="noopener noreferrer" variant="secondary" className="w-full">
+                      Buy Now
+                    </ButtonLink>
+                  </>
                 ) : (
                   <ButtonLink href={registerHref} target="_blank" rel="noopener noreferrer" className="w-full">
                     {course.actionLabel || 'Enroll now'}
                   </ButtonLink>
                 )}
-                {course.courseType === 'PRE_RECORDED' ? (
-                  <ButtonLink href={registerHref} target="_blank" rel="noopener noreferrer" variant="secondary" className="w-full">
-                    Buy Now
-                  </ButtonLink>
-                ) : null}
                 <ButtonLink href={loginHref} variant="secondary" className="w-full">
                   Log in to continue
                 </ButtonLink>

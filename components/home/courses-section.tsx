@@ -16,7 +16,7 @@ export async function CoursesSection({ params }: { params: CourseListParams }) {
   const courses = (result?.data ?? []).filter(isPaidCourse);
 
   return (
-    <section className="relative overflow-hidden bg-[#f3f2fc] py-10 sm:py-12 lg:py-14">
+    <section className="relative overflow-x-clip bg-[#f3f2fc] py-10 sm:py-12 lg:py-14">
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(rgb(47_90_148/0.07)_1px,transparent_1px)] bg-size-[22px_22px]" aria-hidden />
       <div className="pointer-events-none absolute -left-40 -top-32 size-[460px] rounded-full bg-[#8DB9F0]/30 blur-[110px]" aria-hidden />
       <div className="pointer-events-none absolute -right-40 bottom-0 size-[420px] rounded-full bg-[#F5B69E]/25 blur-[110px]" aria-hidden />

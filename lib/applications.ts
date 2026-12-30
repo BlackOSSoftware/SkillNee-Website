@@ -56,6 +56,7 @@ export async function submitCourseApplication(
   const res = await fetch(`${env.apiBaseUrl}/live-course-applications`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+    credentials: 'include',
     body: JSON.stringify(input),
   });
   const json = (await res.json().catch(() => null)) as

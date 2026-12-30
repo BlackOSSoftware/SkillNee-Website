@@ -161,6 +161,9 @@ export function ApiCourseCardView({
   const isFree = course.courseType === 'FREE' || course.pricing?.type === 'free';
   const detailHref = `/courses/${course.slug}`;
   const applyHref = `/form/?courseId=${encodeURIComponent(course.id)}`;
+  // Started live batches need an application; upcoming ones are bought directly.
+  const liveNeedsApplication =
+    course.courseType === 'LIVE_SESSION' && course.enrollmentEligibility !== 'payment_required';
 
   const ctas = (
     <div className="relative z-10 flex flex-wrap items-center gap-2">
@@ -169,13 +172,22 @@ export function ApiCourseCardView({
           Buy Now
         </CtaLink>
       ) : null}
+      {course.courseType === 'LIVE_SESSION' && !liveNeedsApplication ? (
+        <CtaLink href={applyHref} variant="secondary">
+          Apply Now
+        </CtaLink>
+      ) : null}
       {isFree ? (
         <CtaLink href={detailHref} variant="primary">
           Enroll Now
         </CtaLink>
-      ) : (
+      ) : liveNeedsApplication ? (
         <CtaLink href={applyHref} variant="primary">
-          {course.actionLabel === 'Buy Now' ? 'Apply Now' : course.actionLabel || 'Apply Now'}
+          {course.actionLabel || 'Apply Now'}
+        </CtaLink>
+      ) : (
+        <CtaLink href={detailHref} variant="primary">
+          {course.actionLabel === 'Buy Now' ? 'Buy Now' : course.actionLabel || 'Buy Now'}
         </CtaLink>
       )}
     </div>
