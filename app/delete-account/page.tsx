@@ -28,15 +28,27 @@ export default function DeleteAccountPage() {
                 <a href="mailto:info@skillbee.co.in">info@skillbee.co.in</a> from the email address
                 registered on your SkillBee account.
               </p>
-              <p>Please include the following in your request:</p>
-              <ul>
-                <li>Your registered email address</li>
-                <li>Your full name</li>
-                <li>The subject line: &ldquo;Account Deletion Request&rdquo;</li>
-              </ul>
+              <p>Follow these steps to request deletion of your SkillBee account:</p>
+              <ol>
+                <li>
+                  Open your email app and compose a new email to{' '}
+                  <a href="mailto:info@skillbee.co.in">info@skillbee.co.in</a>
+                </li>
+                <li>
+                  Send the email <strong className="font-semibold text-ink">from the email address registered
+                  on your SkillBee account</strong>
+                </li>
+                <li>Use the subject line: &ldquo;Account Deletion Request&rdquo;</li>
+                <li>
+                  In the body, mention your registered email address and full name so we can locate your account
+                </li>
+                <li>Send the email — no login or app access is needed</li>
+              </ol>
               <p>
                 For security, we may ask you to verify ownership of the account before processing the request.
-                We will confirm once the deletion has been completed, usually within 30 days.
+                Once verified, your account and associated personal data will be permanently deleted
+                <strong className="font-semibold text-ink"> within 90 days</strong> of your request.
+                We will confirm by email once the deletion has been completed.
               </p>
             </LegalSection>
 
@@ -75,8 +87,9 @@ export default function DeleteAccountPage() {
               <p>
                 You can also request deletion of specific data — such as your profile photo or chat history —
                 without deleting your account by emailing{' '}
-                <a href="mailto:info@skillbee.co.in">info@skillbee.co.in</a> with the details of what you
-                would like removed.
+                <a href="mailto:info@skillbee.co.in">info@skillbee.co.in</a> with the subject
+                &ldquo;Data Deletion Request&rdquo; and the details of what you would like removed.
+                Requested data is deleted within 90 days.
               </p>
             </LegalSection>
 
